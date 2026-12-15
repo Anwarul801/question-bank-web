@@ -1,0 +1,204 @@
+// Shapes of the Laravel API v1 (docs/api-v1.md).
+
+export type Option = { key: string; text: string };
+
+export type Question = {
+  id: number;
+  slug?: string;
+  type: "mcq" | "written" | "viva";
+  text: string;
+  image?: string | null;
+  options: Option[];
+  correct: string | null;
+  answer: string | null;
+  explanation: string | null;
+  marks?: number | null;
+  difficulty?: "easy" | "medium" | "hard" | null;
+  subject?: { id: number; name: string } | null;
+  topic?: { id: number; name: string } | null;
+  sub_topic?: { id: number; name: string } | null;
+  is_time_sensitive?: boolean;
+  is_cancelled?: boolean;
+  asked_in?: { id: number; label: string; year: number | null }[];
+  comments_count?: number;
+  meta?: { title: string; description: string };
+  // in a paper / result
+  number?: number;
+  section?: string | null;
+  selected?: string | null;
+  is_correct?: boolean | null;
+};
+
+export type SubjectRow = { id: number; name: string; name_bn?: string | null; topics: number; questions: number; mcq: number; written: number; viva: number };
+export type TrackDetail = { id: number; name: string; name_bn?: string | null; path?: string; subjects: SubjectRow[] };
+export type SubjectDetail = {
+  id: number;
+  name: string;
+  topics: { id: number; name: string; questions: number; sub_topics: { id: number; name: string; questions: number }[] }[];
+};
+
+export type Institution = { id: number; name: string; short_name: string | null; type: string | null; logo: string | null; past_exams: number };
+
+export type PastExamCard = {
+  id: number;
+  title: string;
+  label: string | null;
+  type: string | null;
+  year: number | null;
+  date: string | null;
+  total_marks: number | null;
+  duration_minutes: number | null;
+  questions_count: number | null;
+  type_counts: Record<string, number> | null;
+  institution: { id: number; name: string; short_name: string | null } | null;
+  post: { id: number; name: string } | null;
+};
+export type PastExamDetail = PastExamCard & { description: string | null; pdf: string | null; questions: Question[] };
+
+export type ExamMe = {
+  registered: boolean;
+  attempts_used: number;
+  open_attempt_id: number | null;
+  last_attempt: { id: number; score: number } | null;
+  can_start: boolean;
+  blocked_reason: string | null;
+};
+
+export type ExamCard = {
+  id: number;
+  slug: string;
+  title: string;
+  mode: "practice" | "model_test" | "live";
+  type: string;
+  access: "free" | "premium";
+  track: { id: number; name: string } | null;
+  questions_count: number;
+  total_marks: number;
+  duration_minutes: number;
+  negative_mark: number;
+  starts_at: string | null;
+  ends_at: string | null;
+  result_at: string | null;
+  state: "upcoming" | "running" | "ended" | "always";
+  registration_required: boolean;
+  registration_ends_at: string | null;
+  seat_limit: number | null;
+  me?: ExamMe;
+};
+export type ExamDetail = ExamCard & {
+  description: string | null;
+  instructions: string | null;
+  pass_mark: number | null;
+  max_attempts: number | null;
+  sections: { name: string; questions: number }[];
+  registered_count: number;
+  guest_allowed: boolean;
+  guest_blocker: string | null;
+};
+
+export type PaperExam = { id: number; title: string; mode: string; negative_mark: number; mark_per_question: number; duration_minutes?: number; instructions: string | null };
+export type Paper = {
+  attempt_id?: number;
+  guest?: boolean;
+  exam: PaperExam;
+  seconds_left?: number;
+  questions: Question[];
+};
+
+export type Result = {
+  attempt_id?: number;
+  guest?: boolean;
+  exam?: PaperExam;
+  result_published?: boolean;
+  result_at?: string | null;
+  message?: string;
+  time_taken_seconds?: number;
+  score: number;
+  total_marks: number;
+  percent: number;
+  correct: number;
+  wrong: number;
+  skipped: number;
+  total_questions: number;
+  passed?: boolean | null;
+  rank?: number | null;
+  participants?: number | null;
+  answers_visible?: boolean;
+  by_section?: { name: string; questions: number; correct: number; wrong: number }[];
+  questions?: Question[];
+};
+
+export type Leaderboard = {
+  published: boolean;
+  participants: number;
+  top: { rank: number; name: string; avatar: string | null; score: number; correct: number; wrong: number; time_taken_seconds: number; is_me: boolean }[];
+  me: { rank: number; score: number } | null;
+};
+
+export type CircularCard = {
+  id: number;
+  slug: string;
+  title: string;
+  institution: string | null;
+  published_on: string | null;
+  apply_start: string | null;
+  apply_end: string | null;
+  exam_at: string | null;
+  is_open: boolean;
+  following?: boolean;
+};
+export type CircularDetail = CircularCard & {
+  description: string | null;
+  circular_no: string | null;
+  total_posts: number | null;
+  apply_url: string | null;
+  source_url: string | null;
+  pdf: string | null;
+  admit_card_at: string | null;
+  result_at: string | null;
+  post: { id: number; name: string } | null;
+  eligibility_note: string | null;
+  followers: number;
+};
+
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  avatar: string | null;
+  points: number;
+  referral_code: string | null;
+  preferred_track_id: number | null;
+  is_premium: boolean;
+  subscriptions: { package: string; ends_at: string }[];
+  email_verified: boolean;
+  has_password: boolean;
+  google_linked: boolean;
+};
+
+export type Package = {
+  id: number;
+  name: string;
+  short_description: string | null;
+  description: string | null;
+  features: string[];
+  price: number;
+  sale_price: number | null;
+  payable: number;
+  duration_days: number;
+  is_featured: boolean;
+  ad_free: boolean;
+  all_tracks: boolean;
+};
+
+export type Notification = { id: number; title: string; body: string; link: string | null; kind: string; created_at: string; read: boolean };
+export type AttemptRow = {
+  attempt_id: number;
+  status: string;
+  exam: { id: number; title: string | null; mode: string | null };
+  started_at: string;
+  submitted_at: string | null;
+  score: number | null;
+  total_marks: number;
+};
