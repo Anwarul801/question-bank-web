@@ -3,14 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { errorText, Msg } from "@/components/auth/AuthUi";
 import { Icon } from "@/components/ui/Icon";
 import { btn, Empty, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
 import { api } from "@/lib/client";
 import type { Package } from "@/lib/types";
-
-type Method = { key: string; label: string };
 
 const COMPARE: [string, string, string][] = [
   ["প্রশ্ন ব্যাংকের সব MCQ", "আছে", "আছে"],
@@ -29,41 +26,14 @@ const per = (days: number) => (days <= 31 ? "মাস" : days <= 95 ? "৩ ম�
 export function PricingView() {
   const { user } = useAuth();
   const [plans, setPlans] = useState<Package[] | null>(null);
-  const [methods, setMethods] = useState<Method[]>([]);
   const [yearly, setYearly] = useState(false);
-  const [chosen, setChosen] = useState<Package | null>(null);
-  const [method, setMethod] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
     api<Package[]>("packages").then(setPlans).catch(() => setPlans([]));
-    api<{ payments: { methods: Method[] } }>("config")
-      .then((c) => {
-        const m = c.payments.methods.filter((x) => x.key !== "manual");
-        setMethods(m);
-        setMethod(m[0]?.key ?? "");
-      })
-      .catch(() => setMethods([]));
   }, []);
 
   const hasYearly = !!plans?.some((p) => p.duration_days > 300);
   const shown = (plans ?? []).filter((p) => !hasYearly || (yearly ? p.duration_days > 300 : p.duration_days <= 300));
-
-  const pay = async () => {
-    if (!chosen) return;
-    setBusy(true);
-    setMsg(null);
-    try {
-      const r = await api<{ payment: { status: string }; redirect_url: string | null }>("checkout", { method: "POST", body: { package_id: chosen.id, method } });
-      if (r.redirect_url) location.href = r.redirect_url;
-      else if (r.payment.status === "paid") setMsg("পেমেন্ট হয়ে গেছে, প্রিমিয়াম চালু হয়েছে।");
-    } catch (e) {
-      setMsg(errorText(e));
-    } finally {
-      setBusy(false);
-    }
-  };
 
   return (
     <>
@@ -102,11 +72,11 @@ export function PricingView() {
                 ))}
               </ul>
               {user ? (
-                <button type="button" onClick={() => setChosen(p)} className={`${p.is_featured ? btn.primary : btn.navy} mt-auto`}>
+                <Link href={`/checkout/${p.id}`} className={`${p.is_featured ? btn.primary : btn.navy} mt-auto`}>
                   এই প্ল্যান নিন
-                </button>
+                </Link>
               ) : (
-                <Link href="/login" className={`${btn.navy} mt-auto`}>
+                <Link href={`/login?next=${encodeURIComponent(`/checkout/${p.id}`)}`} className={`${btn.navy} mt-auto`}>
                   লগইন করে নিন
                 </Link>
               )}
@@ -114,28 +84,19 @@ export function PricingView() {
           ))}
         </div>
 
-        {chosen && (
-          <section id="checkout" aria-label="পেমেন্ট" className="flex max-w-[640px] flex-col gap-4 self-center rounded-[24px] border border-line bg-surface p-6">
-            <h2 className="text-2xl font-bold">পেমেন্ট</h2>
-            <p className="text-muted">
-              {chosen.name} · ৳{bn(chosen.payable)} · {bn(chosen.duration_days)} দিন
-            </p>
-            <div className="flex flex-col gap-2">
-              {methods.map((m) => (
-                <label key={m.key} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 ${method === m.key ? "border-navy bg-navy-soft" : "border-line"}`}>
-                  <input type="radio" name="method" value={m.key} checked={method === m.key} onChange={() => setMethod(m.key)} className="h-5 w-5 accent-[#124E84]" />
-                  <strong>{m.label}</strong>
-                </label>
-              ))}
-              {!methods.length && <span className="text-sm text-muted">পেমেন্ট মাধ্যম লোড হচ্ছে…</span>}
-            </div>
-            <Msg text={msg} />
-            <button type="button" onClick={pay} disabled={busy || !method} className={`${btn.primary} h-12`}>
-              {busy ? "অপেক্ষা করুন…" : `৳${bn(chosen.payable)} পেমেন্ট করুন`}
-            </button>
-            <span className="text-[13px] text-muted">চাপ দিলে পেমেন্ট মাধ্যমের নিজের পেজ খুলবে। আমরা কার্ড বা বিকাশ পিন রাখি না।</span>
-          </section>
+        {user?.is_premium && (
+          <div className="flex flex-wrap items-center justify-center gap-3 self-center rounded-2xl bg-ok-soft px-5 py-3 text-ok">
+            <Icon name="check" size={18} stroke={3} />
+            <span className="font-semibold">আপনার প্রিমিয়াম চালু আছে।</span>
+            <Link href="/account/subscriptions" className="font-bold text-navy">প্যাকেজ ও পেমেন্ট →</Link>
+          </div>
         )}
+
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
+          <span className="flex items-center gap-1.5"><Icon name="ticket" size={16} /> কুপন কোড থাকলে পেমেন্ট পেজে দিন</span>
+          <span className="flex items-center gap-1.5"><Icon name="money" size={16} /> বিকাশ, নগদ, রকেট, কার্ড</span>
+          <span className="flex items-center gap-1.5"><Icon name="lock" size={16} /> কার্ড বা পিনের তথ্য আমরা রাখি না</span>
+        </div>
 
         <section aria-label="তুলনা" className="flex flex-col gap-4">
           <h2 className="text-center text-3xl font-bold">ফ্রি আর প্রিমিয়ামে কী কী পাবেন</h2>

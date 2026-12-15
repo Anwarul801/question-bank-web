@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useTrack } from "@/components/track/TrackProvider";
 import { label } from "@/lib/tracks";
 import { Icon, type IconName } from "./Icon";
+
+/** True inside the student portal (sidebar shell): page heads and bodies drop their own page frame. */
+export const ShellCtx = createContext(false);
+export const useInShell = () => useContext(ShellCtx);
 
 /** Breadcrumb, icon, title, one line under it, an action and tabs — the top of every inner page. */
 export function PageHead({
@@ -25,6 +29,40 @@ export function PageHead({
   onTab?: (i: number) => void;
 }) {
   const { picked } = useTrack();
+  const inShell = useInShell();
+  if (inShell)
+    return (
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-soft text-navy">
+              <Icon name={icon} size={23} />
+            </span>
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <h1 className="text-[24px] font-bold leading-tight md:text-[28px]">{title}</h1>
+              {sub && <p className="text-[15px] leading-normal text-muted">{sub}</p>}
+            </div>
+          </div>
+          {action}
+        </div>
+        {tabs && (
+          <div role="tablist" aria-label={`${title} এর ধরন`} className="flex gap-1 overflow-x-auto rounded-2xl border border-line bg-surface p-1">
+            {tabs.map((t, i) => (
+              <button
+                key={t}
+                type="button"
+                role="tab"
+                aria-selected={i === tab}
+                onClick={() => onTab?.(i)}
+                className={`h-10 shrink-0 rounded-xl px-4 text-sm font-semibold transition ${i === tab ? "bg-navy text-surface" : "text-muted hover:bg-bg hover:text-ink"}`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+    );
   return (
     <section className="border-b border-line bg-surface">
       <div className="container-x flex flex-col gap-4 pt-6.5">
@@ -79,22 +117,25 @@ export function PageHead({
 /** Left filter column; folds away on phones. */
 export function FilterAside({ children, label: aria = "ফিল্টার" }: { children: React.ReactNode; label?: string }) {
   const [open, setOpen] = useState(false);
+  const inShell = useInShell();
   return (
     <aside
       id="filters"
       aria-label={aria}
-      className="flex min-w-0 flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-4.5 lg:sticky lg:top-24 lg:w-[290px] lg:shrink-0 lg:self-start"
+      className={`flex min-w-0 flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-4.5 ${
+        inShell ? "xl:sticky xl:top-24 xl:w-[280px] xl:shrink-0 xl:self-start" : "lg:sticky lg:top-24 lg:w-[290px] lg:shrink-0 lg:self-start"
+      }`}
     >
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex h-[46px] items-center justify-between rounded-xl border border-line bg-bg px-3.5 font-semibold lg:hidden"
+        className={`flex h-[46px] items-center justify-between rounded-xl border border-line bg-bg px-3.5 font-semibold ${inShell ? "xl:hidden" : "lg:hidden"}`}
       >
         ফিল্টার {open ? "লুকান" : "দেখান"}
         <Icon name="chevron" size={16} stroke={2.4} className={open ? "rotate-180" : ""} />
       </button>
-      <div className={`${open ? "flex" : "hidden"} flex-col gap-5 lg:flex`}>{children}</div>
+      <div className={`${open ? "flex" : "hidden"} flex-col gap-5 ${inShell ? "xl:flex" : "lg:flex"}`}>{children}</div>
     </aside>
   );
 }
@@ -200,6 +241,13 @@ export function Skeleton({ rows = 3 }: { rows?: number }) {
 
 /** Two columns: filters on the left, content on the right. */
 export function PageBody({ aside, children }: { aside?: React.ReactNode; children: React.ReactNode }) {
+  if (useInShell())
+    return (
+      <div className="flex flex-col gap-6 pt-6 xl:flex-row">
+        {aside}
+        <div className="flex min-w-0 flex-1 flex-col gap-4">{children}</div>
+      </div>
+    );
   return (
     <div className="container-x pb-18 pt-7">
       <div className="flex flex-col gap-6 lg:flex-row">

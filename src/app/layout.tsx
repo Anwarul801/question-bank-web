@@ -10,6 +10,7 @@ import { AuthProvider } from "@/components/auth/AuthProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header, HeaderShell } from "@/components/layout/Header";
 import { StickyTrackBar } from "@/components/layout/StickyTrackBar";
+import { ProgressProvider } from "@/components/study/ProgressProvider";
 import { themeScript } from "@/components/layout/ThemeToggle";
 import { TrackProvider } from "@/components/track/TrackProvider";
 import { FALLBACK_TRACKS } from "@/data/tracks-fallback";
@@ -45,12 +46,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <TrackProvider tracks={tracks}>
           <AuthProvider>
+            <ProgressProvider>
             <Suspense fallback={<HeaderShell />}>
               <Header />
             </Suspense>
             <main className="flex-1">{children}</main>
             <Footer tracks={tracks} />
             <StickyTrackBar />
+            </ProgressProvider>
           </AuthProvider>
         </TrackProvider>
       </body>

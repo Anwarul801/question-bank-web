@@ -3,15 +3,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { NotificationBell } from "@/components/account/NotificationBell";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { useMounted } from "@/lib/use-now";
 import { useTrack } from "@/components/track/TrackProvider";
-import { Icon, iconFromRemix, tone } from "@/components/ui/Icon";
+import { Icon, iconFromRemix, tone, type IconName } from "@/components/ui/Icon";
 import { profileFor } from "@/data/profiles";
 import { bn } from "@/lib/bn";
 import { buildSections, type Section } from "@/lib/sections";
 import { describe, label } from "@/lib/tracks";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
+
+/** Pages beyond the five sections (study tools, account), in the mobile menu. */
+const QUICK: [string, string, IconName][] = [
+  ["/practice", "প্র্যাকটিস", "target"],
+  ["/syllabus", "সিলেবাস", "layers"],
+  ["/bookmarks", "বুকমার্ক", "bookmark"],
+  ["/mistakes", "ভুলগুলো", "alert"],
+  ["/review", "রিভিউ", "redo"],
+  ["/omr", "OMR প্র্যাকটিস", "omr"],
+  ["/tools", "সব টুলস", "tool"],
+  ["/jobs", "আমার চাকরি", "job"],
+  ["/account", "অ্যাকাউন্ট", "user"],
+];
 
 /** Shown while the header (which reads the URL) streams in. */
 export function HeaderShell() {
@@ -26,7 +41,9 @@ export function HeaderShell() {
 
 export function Header() {
   const { groups, picked, pick } = useTrack();
-  const { user } = useAuth();
+  const auth = useAuth();
+  const mounted = useMounted();
+  const user = mounted ? auth.user : null; // matches the server HTML until hydrated
   const pathname = usePathname();
   const [menu, setMenu] = useState(-1); // open mega menu (desktop)
   const [mob, setMob] = useState(false); // mobile menu
@@ -103,10 +120,19 @@ export function Header() {
               </button>
             );
           })}
+          <Link
+            href="/tools"
+            className={`flex h-11 items-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[15px] font-semibold min-[1361px]:px-3 ${
+              pathname.startsWith("/tools") ? "text-navy shadow-[inset_0_-3px_0_var(--brand)]" : "text-ink hover:text-navy"
+            }`}
+          >
+            টুলস
+          </Link>
         </nav>
 
         <div className="hidden shrink-0 items-center gap-2 min-[1241px]:flex">
           <ThemeToggle />
+          <NotificationBell />
           {user ? (
             <Link href="/dashboard" className="flex h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-line px-2.5 font-semibold">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-navy-soft text-sm text-navy">{user.name.slice(0, 1)}</span>
@@ -124,6 +150,7 @@ export function Header() {
           )}
         </div>
 
+        <NotificationBell className="ml-auto min-[1241px]:hidden" />
         <button
           type="button"
           aria-expanded={mob}
@@ -133,7 +160,7 @@ export function Header() {
             setMob(!mob);
             setMenu(-1);
           }}
-          className="ml-auto flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-line bg-surface min-[1241px]:hidden"
+          className={`${user ? "" : "ml-auto"} flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-line bg-surface min-[1241px]:hidden`}
         >
           <Icon name={mob ? "close" : "menu"} size={22} stroke={2.2} />
         </button>
@@ -213,6 +240,19 @@ export function Header() {
                 );
               })}
             </nav>
+            <div className="flex flex-col gap-2 border-t border-line pt-3">
+              <span className="px-1 text-[13px] font-bold tracking-wide text-muted">দ্রুত যান</span>
+              <div className="grid grid-cols-2 gap-1.5 min-[480px]:grid-cols-3">
+                {QUICK.map(([href, name, icon], i) => (
+                  <Link key={href} href={href} onClick={closeAll} className="flex min-h-12 items-center gap-2 rounded-xl border border-line bg-bg px-2.5 py-2 text-sm font-semibold">
+                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${tone(i)}`}>
+                      <Icon name={icon} size={15} />
+                    </span>
+                    {name}
+                  </Link>
+                ))}
+              </div>
+            </div>
             <div className="flex flex-wrap gap-2 border-t border-line pt-3">
               <ThemeToggle withLabel className="flex-[1_1_140px]" />
               {user ? (

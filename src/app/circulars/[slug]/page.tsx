@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ApplyChecklist, CircularFollow } from "@/components/account/CircularExtras";
 import { fmtDate } from "@/components/exam/ExamCardView";
 import { btn, Html, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
@@ -60,12 +61,14 @@ async function Body({ params }: { params: PageProps<"/circulars/[slug]">["params
         {c.pdf && <a href={c.pdf} target="_blank" rel="noopener" className={btn.ghost}>মূল বিজ্ঞপ্তি (PDF)</a>}
         <Link href="/questions" className={btn.navy}>প্রস্তুতি নিন</Link>
       </div>
+      <CircularFollow slug={c.slug} followers={c.followers ?? 0} />
       {c.eligibility_note && <p className="rounded-xl bg-amber-soft px-4 py-3 text-[15px]">{c.eligibility_note}</p>}
       {c.description && (
         <div className="rounded-[20px] border border-line bg-surface p-5 md:p-7">
           <Html html={c.description} className="leading-loose" />
         </div>
       )}
+      <ApplyChecklist slug={c.slug} />
     </article>
   );
 }

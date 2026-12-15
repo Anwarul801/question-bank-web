@@ -80,10 +80,13 @@ a:hover {
   color: var(--brand);
 }
 
-.container-x {
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: 24px;
+/* In the components layer so utilities like max-w-[900px] can narrow it. */
+@layer components {
+  .container-x {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
 }
 
 /* FAQ accordion built on <details> — no JS needed */

@@ -34,7 +34,15 @@ export type TrackDetail = { id: number; name: string; name_bn?: string | null; p
 export type SubjectDetail = {
   id: number;
   name: string;
-  topics: { id: number; name: string; questions: number; sub_topics: { id: number; name: string; questions: number }[] }[];
+  topics: {
+    id: number;
+    name: string;
+    questions: number;
+    mcq?: number;
+    written?: number;
+    viva?: number;
+    sub_topics: { id: number; name: string; questions: number; mcq?: number; written?: number; viva?: number }[];
+  }[];
 };
 
 export type Institution = { id: number; name: string; short_name: string | null; type: string | null; logo: string | null; past_exams: number };
@@ -201,4 +209,41 @@ export type AttemptRow = {
   submitted_at: string | null;
   score: number | null;
   total_marks: number;
+};
+
+// ---- Syllabus & question analysis (GET syllabus/{track}/posts, GET syllabus/{track|all}) ----
+export type SyllabusSection = { key: string; label: string; count: number; percent: number };
+export type SyllabusLevel = "high" | "medium" | "low" | "none";
+export type SyllabusNode = {
+  id: number;
+  name: string;
+  count: number;
+  mcq: number;
+  written: number;
+  papers: number;
+  paper_percent: number;
+  percent: number;
+  level: SyllabusLevel;
+};
+export type SyllabusTopic = SyllabusNode & { sub_topics: SyllabusNode[] };
+export type SyllabusSubject = SyllabusNode & { topics: SyllabusTopic[] };
+export type OfficialPart = { title: string; marks: number; percent: number; key: string; subject_id: number | null; subject: string | null; items: string[] };
+export type OfficialSyllabus = { total: number; parts: OfficialPart[] };
+export type SyllabusPosts = {
+  id: number;
+  name: string;
+  all: { papers: number; sections: SyllabusSection[] };
+  posts: { key: string; name: string; institutions: string[]; papers: number; sections: SyllabusSection[] }[];
+  officials: (OfficialSyllabus & { track_id: number; name: string | null })[];
+};
+export type SyllabusDetail = {
+  id: number | "all";
+  name: string;
+  post: { key: string; name: string; track: string } | null;
+  papers: number;
+  questions: number;
+  sections: SyllabusSection[];
+  official: OfficialSyllabus | null;
+  officials: (OfficialSyllabus & { track_id: number; name: string | null })[];
+  subjects: SyllabusSubject[];
 };

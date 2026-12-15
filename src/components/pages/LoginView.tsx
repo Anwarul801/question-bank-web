@@ -39,7 +39,7 @@ export function LoginView() {
     run(async () => {
       const r = await api<{ token: string; user: User }>("auth/login", { method: "POST", body: { email, password: pw, device_name: "Web" } });
       signIn(r.token, r.user);
-      router.push("/dashboard");
+      router.push(nextPath());
     });
 
   const sendCode = () =>
@@ -53,7 +53,7 @@ export function LoginView() {
     run(async () => {
       const r = await api<{ token: string; user: User }>("auth/reset-password", { method: "POST", body: { email, code, password: pw } });
       signIn(r.token, r.user);
-      router.push("/dashboard");
+      router.push(nextPath());
     });
 
   return (
@@ -147,4 +147,15 @@ export function LoginView() {
       )}
     </AuthShell>
   );
+}
+
+/** Where to go after login: ?next=/some/page (same site only), else the dashboard. */
+function nextPath() {
+  try {
+    const n = new URLSearchParams(window.location.search).get("next");
+    if (n && n.startsWith("/") && !n.startsWith("//")) return n;
+  } catch {
+    /* ignore */
+  }
+  return "/dashboard";
 }
