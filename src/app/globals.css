@@ -113,3 +113,8 @@ details[open] .faq-icon {
 .rich th, .rich td { border: 1px solid var(--line); padding: 6px 10px; }
 .rich a { color: var(--navy); text-decoration: underline; }
 .rich h2, .rich h3, .rich h4 { font-weight: 700; margin: 0.8em 0 0.4em; }
+
+/* A test is running (TestRunner sets it): the "pick an exam / get the app" bar would cover the options on phones. */
+html[data-testing] [data-track-bar] {
+  display: none;
+}

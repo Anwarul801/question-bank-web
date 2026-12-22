@@ -113,9 +113,9 @@ export function FeatureBento() {
           <div aria-hidden="true" className="flex min-w-0 flex-[1_1_300px] flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2.5 rounded-[14px] border border-line px-3.5 py-3">
               <span className="flex flex-col gap-1">
-                <strong className="text-sm">বাংলাদেশ ব্যাংক — সহকারী পরিচালক (আইসিটি)</strong>
+                <strong className="text-sm">সহকারী পরিচালক (আইসিটি)</strong>
                 <span className="flex flex-wrap gap-1.5">
-                  <span className="rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand">শেষ: ৩১ ডিসেম্বর</span>
+                  <span className="rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand">আবেদনের ৩ দিন বাকি</span>
                   <span className="rounded-md bg-ok-soft px-2 py-0.5 text-xs font-semibold text-ok">আপনি যোগ্য</span>
                 </span>
               </span>
@@ -123,7 +123,7 @@ export function FeatureBento() {
             </div>
             <div className="flex items-center justify-between gap-2.5 rounded-[14px] border border-line px-3.5 py-3">
               <span className="flex flex-col gap-1">
-                <strong className="text-sm">বিদ্যুৎ উন্নয়ন বোর্ড — সহকারী প্রোগ্রামার</strong>
+                <strong className="text-sm">সহকারী প্রোগ্রামার</strong>
                 <span className="self-start rounded-md bg-amber-soft px-2 py-0.5 text-xs font-semibold text-amber">প্রবেশপত্র প্রকাশিত</span>
               </span>
               <span className="rounded-lg border border-navy px-3 py-1.5 text-[13px] font-semibold text-navy">ফলো</span>

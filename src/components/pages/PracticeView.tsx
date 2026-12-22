@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { QuestionCard } from "@/components/question/QuestionCard";
 import { useActiveTrack } from "@/components/track/TrackProvider";
 import { Icon } from "@/components/ui/Icon";
+import { AppPromo } from "@/components/ui/AppPromo";
 import { btn, ErrorBox, ExamSelect, PageBody, PageHead } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
 import { api } from "@/lib/client";
@@ -135,6 +136,8 @@ export function PracticeView() {
                   <Icon name="bolt" size={52} className="shrink-0 text-[#FFC56B]" />
                 </div>
               </div>
+
+              <AppPromo />
 
               <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-surface p-5">
                 <ExamSelect />

@@ -14,7 +14,7 @@ import { ProgressProvider } from "@/components/study/ProgressProvider";
 import { themeScript } from "@/components/layout/ThemeToggle";
 import { TrackProvider } from "@/components/track/TrackProvider";
 import { FALLBACK_TRACKS } from "@/data/tracks-fallback";
-import { getTracks } from "@/lib/api";
+import { getSupport, getTracks } from "@/lib/api";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -36,7 +36,8 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const tracks = (await getTracks()) ?? FALLBACK_TRACKS;
+  const [list, support] = await Promise.all([getTracks(), getSupport()]);
+  const tracks = list ?? FALLBACK_TRACKS;
 
   return (
     <html lang="bn" suppressHydrationWarning className="h-full antialiased">
@@ -51,7 +52,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <Header />
             </Suspense>
             <main className="flex-1">{children}</main>
-            <Footer tracks={tracks} />
+            <Footer tracks={tracks} support={support} />
             <StickyTrackBar />
             </ProgressProvider>
           </AuthProvider>

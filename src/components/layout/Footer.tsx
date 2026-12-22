@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PlayIcon } from "@/components/ui/Icon";
-import type { TrackNode } from "@/lib/api";
+import type { Support, TrackNode } from "@/lib/api";
 import { SITE } from "@/lib/site";
 import { findByName } from "@/lib/tracks";
 
@@ -45,20 +45,19 @@ const COLS = [
     title: "সাহায্য",
     links: [
       ["সাধারণ জিজ্ঞাসা", "/#faq"],
-      ["প্রশ্ন পাঠান", SITE.telegram],
-      ["ভুল রিপোর্ট করুন", SITE.telegram],
-      ["Telegram গ্রুপ", SITE.telegram],
+      ["প্রশ্ন পাঠান", "/account/submit"],
+      ["যোগাযোগ ও ভুল জানানো", "/contact"],
       ["আমাদের সম্পর্কে", "/about"],
     ],
   },
 ];
 
-export function Footer({ tracks }: { tracks: TrackNode[] }) {
-  // "t:<English name>" → /tracks/<slug from the API>
+export function Footer({ tracks, support }: { tracks: TrackNode[]; support: Support }) {
+  // "t:<English name>" → that track's syllabus and question analysis page
   const resolve = (href: string) => {
     if (!href.startsWith("t:")) return href;
     const node = findByName(tracks, href.slice(2));
-    return node ? `/tracks/${node.slug}` : "/#pick";
+    return node ? `/syllabus/${node.id}` : "/#pick";
   };
 
   return (
@@ -91,13 +90,15 @@ export function Footer({ tracks }: { tracks: TrackNode[] }) {
           </a>
           <div className="flex flex-wrap gap-2">
             {[
-              ["Facebook", SITE.facebook],
-              ["YouTube", SITE.youtube],
-              ["Telegram", SITE.telegram],
-            ].map(([name, href]) => (
+              ["Facebook", support.facebook],
+              ["YouTube", support.youtube],
+              ["Telegram", support.telegram],
+            ].filter(([, href]) => href).map(([name, href]) => (
               <a
                 key={name}
                 href={href}
+                target="_blank"
+                rel="noopener"
                 className="flex h-10 items-center rounded-[10px] border border-white/20 px-3.5 text-sm font-semibold text-white"
               >
                 {name}

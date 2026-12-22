@@ -1,15 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { examMeta, fmtDate } from "@/components/exam/ExamCardView";
 import { TestRunner, type Answers } from "@/components/exam/TestRunner";
+import { AppPromo } from "@/components/ui/AppPromo";
 import { btn, ErrorBox, Html, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
 import { api } from "@/lib/client";
 import { rememberGuestAttempt } from "@/lib/guest-attempts";
 import type { ExamDetail, Paper, Result } from "@/lib/types";
+
+/** The answers, plus null for each one that was given and then removed: the server keeps a saved answer until it is told null. */
+function withCleared(given: Set<string>, answers: Answers) {
+  for (const id of Object.keys(answers)) given.add(id);
+  return Object.fromEntries([...given].map((id) => [id, answers[id] ?? null]));
+}
 
 /**
  * One exam: details first, then the paper.
@@ -22,6 +29,7 @@ export function ExamRun({ id }: { id: string }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [startedAt, setStartedAt] = useState("");
+  const given = useRef(new Set<string>()); // questions answered at any time in this attempt
 
   const load = useCallback(() => {
     setError(null);
@@ -40,6 +48,7 @@ export function ExamRun({ id }: { id: string }) {
     try {
       const p = user ? await api<Paper>(`exams/${id}/start`, { method: "POST" }) : await api<Paper>(`exams/${id}/guest-paper`);
       setStartedAt(new Date().toISOString());
+      given.current = new Set(p.questions.filter((q) => q.selected).map((q) => String(q.id)));
       setPaper(p);
     } catch (e) {
       setError((e as Error).message);
@@ -62,18 +71,17 @@ export function ExamRun({ id }: { id: string }) {
   };
 
   const submit = async (answers: Answers): Promise<Result> => {
-    if (paper?.attempt_id) return api<Result>(`attempts/${paper.attempt_id}/submit`, { method: "POST", body: { answers } });
+    if (paper?.attempt_id) return api<Result>(`attempts/${paper.attempt_id}/submit`, { method: "POST", body: { answers: withCleared(given.current, answers) } });
     const r = await api<Result>(`exams/${id}/guest-submit`, { method: "POST", body: { answers, platform: "web" } });
     rememberGuestAttempt({ exam_id: Number(id), answers, started_at: startedAt, submitted_at: new Date().toISOString() });
     return r;
   };
 
-  const attemptId = paper?.attempt_id;
   const save = useCallback(
     (answers: Answers) => {
-      if (attemptId) api(`attempts/${attemptId}/answers`, { method: "POST", body: { answers } }).catch(() => {});
+      if (paper?.attempt_id) api(`attempts/${paper.attempt_id}/answers`, { method: "POST", body: { answers: withCleared(given.current, answers) } }).catch(() => {});
     },
-    [attemptId],
+    [paper],
   );
 
   if (error && !exam) return <ErrorBox text={error} onRetry={load} />;
@@ -93,7 +101,7 @@ export function ExamRun({ id }: { id: string }) {
           !user && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-navy-soft p-4">
               <span className="text-[15px]">ফলাফল সেভ করে র‍্যাঙ্ক আর অগ্রগতি দেখতে লগইন করুন। এই টেস্টটিও তখন আপনার অ্যাকাউন্টে উঠে যাবে।</span>
-              <Link href="/login" className={btn.navy}>
+              <Link href={`/login?next=/exams/${id}`} className={btn.navy}>
                 লগইন করুন
               </Link>
             </div>
@@ -111,6 +119,7 @@ export function ExamRun({ id }: { id: string }) {
 
   return (
     <div className="flex flex-col gap-4">
+      <AppPromo kind={live ? "live" : "exam"} />
       <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-6">
         <h1 className="text-[28px] font-bold leading-tight">{exam.title}</h1>
         <span className="text-[15px] text-muted">{examMeta(exam)}</span>
@@ -138,7 +147,7 @@ export function ExamRun({ id }: { id: string }) {
         {error && <ErrorBox text={error} />}
         <div className="flex flex-wrap items-center gap-2 pt-1">
           {needLogin ? (
-            <Link href="/login" className={btn.navy}>
+            <Link href={`/login?next=/exams/${id}`} className={btn.navy}>
               পরীক্ষা দিতে লগইন করুন
             </Link>
           ) : (

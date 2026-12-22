@@ -23,14 +23,14 @@ export function StatsBar({ stats }: { stats: Stat[] }) {
   );
 }
 
-export function OrgStrip({ orgs }: { orgs: string[] }) {
+export function OrgStrip({ orgs }: { orgs: { id: number; name: string }[] }) {
   return (
     <section className="container-x flex flex-col items-center gap-4 pt-11">
       <span className="text-[13px] font-bold tracking-[1.5px] text-muted">যেসব প্রতিষ্ঠানের প্রশ্ন আছে</span>
       <div className="flex flex-wrap justify-center gap-2.5">
         {orgs.map((o) => (
-          <span key={o} className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold">
-            {o}
+          <span key={o.id} className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold">
+            {o.name}
           </span>
         ))}
         <Link href="/past-exams" className="rounded-full px-4 py-2 text-sm font-bold text-navy">

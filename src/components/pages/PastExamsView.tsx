@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useActiveTrack } from "@/components/track/TrackProvider";
+import { AppPromo } from "@/components/ui/AppPromo";
 import { btn, Chip, Empty, ErrorBox, ExamSelect, FilterAside, FilterBlock, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
+import { TabFromUrl } from "@/lib/url-sync";
 import { api, apiPage } from "@/lib/client";
 import type { Institution, PastExamCard } from "@/lib/types";
 
@@ -45,28 +47,37 @@ export function PastExamsView() {
   }, []);
 
   useEffect(() => {
-    setOrg(null);
+    // Opened from a link: /past-exams?institution_id=5 (dropped when the track has no paper of it)
+    const linked = Number(new URLSearchParams(location.search).get("institution_id")) || null;
+    setOrg(linked);
     setYear(null);
     api<Institution[]>("institutions", { query: { track_id: track.id } })
-      .then((x) => setOrgs(x.filter((i) => i.past_exams > 0)))
+      .then((x) => {
+        const list = x.filter((i) => i.past_exams > 0);
+        setOrgs(list);
+        if (linked && !list.some((i) => i.id === linked)) setOrg((cur) => (cur === linked ? null : cur));
+      })
       .catch(() => setOrgs([]));
   }, [track.id]);
 
+  const req = useRef(0); // only the newest answer counts (quick filter changes)
   const load = useCallback(
     async (p: number) => {
+      const n = ++req.current;
       setLoading(true);
       setError(null);
       try {
         const res = await apiPage<PastExamCard>("past-exams", {
           query: { track_id: track.id, institution_id: org, year, page: p, per_page: 30 },
         });
+        if (n !== req.current) return;
         setList((cur) => (p === 1 ? res.data : [...cur, ...res.data]));
         setPage(p);
         setLast(res.meta?.last_page ?? 1);
       } catch (e) {
-        setError((e as Error).message);
+        if (n === req.current) setError((e as Error).message);
       } finally {
-        setLoading(false);
+        if (n === req.current) setLoading(false);
       }
     },
     [track.id, org, year],
@@ -88,6 +99,7 @@ export function PastExamsView() {
 
   return (
     <>
+      <TabFromUrl n={2} onTab={setTab} />
       <PageHead
         icon="file"
         title="বিগত প্রশ্ন"
@@ -141,6 +153,7 @@ export function PastExamsView() {
           </FilterAside>
         }
       >
+        <AppPromo />
         {error && <ErrorBox text={error} onRetry={() => load(page)} />}
 
         {[...groups.entries()].map(([head, items]) => (

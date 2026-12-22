@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { ExamCardView } from "@/components/exam/ExamCardView";
 import { gradeLocally, TestRunner } from "@/components/exam/TestRunner";
 import { useActiveTrack } from "@/components/track/TrackProvider";
+import { AppPromo } from "@/components/ui/AppPromo";
 import { btn, Chip, Empty, ErrorBox, ExamSelect, FilterAside, FilterBlock, LoginNote, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
+import { TabFromUrl } from "@/lib/url-sync";
 import { api, apiPage } from "@/lib/client";
 import type { ExamCard, Question, TrackDetail } from "@/lib/types";
 
@@ -29,17 +31,19 @@ export function ModelTestsView() {
   const [making, setMaking] = useState(false);
   const [run, setRun] = useState(0);
 
+  const req = useRef(0); // only the newest answer counts (quick tab changes)
   const load = useCallback(async () => {
+    const n = ++req.current;
     if (tab === 2) return;
     setLoading(true);
     setError(null);
     try {
       const res = await apiPage<ExamCard>("exams", { query: { mode: tab === 0 ? "model_test" : "practice", track_id: track.id, per_page: 50 } });
-      setList(res.data);
+      if (n === req.current) setList(res.data);
     } catch (e) {
-      setError((e as Error).message);
+      if (n === req.current) setError((e as Error).message);
     } finally {
-      setLoading(false);
+      if (n === req.current) setLoading(false);
     }
   }, [tab, track.id]);
 
@@ -106,6 +110,7 @@ export function ModelTestsView() {
 
   return (
     <>
+      <TabFromUrl n={3} onTab={setTab} />
       <PageHead
         icon="clock"
         title="মডেল টেস্ট"
@@ -129,6 +134,7 @@ export function ModelTestsView() {
           </FilterAside>
         }
       >
+        <AppPromo kind="exam" />
         {error && <ErrorBox text={error} onRetry={tab === 2 ? undefined : load} />}
 
         {tab < 2 && (

@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { examMeta, fmtDate } from "@/components/exam/ExamCardView";
 import { useActiveTrack } from "@/components/track/TrackProvider";
+import { AppPromo } from "@/components/ui/AppPromo";
 import { btn, Chip, Empty, ErrorBox, ExamSelect, FilterAside, FilterBlock, LoginNote, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
+import { TabFromUrl } from "@/lib/url-sync";
 import { api, apiPage } from "@/lib/client";
 import type { ExamCard, Leaderboard } from "@/lib/types";
 
@@ -65,7 +67,7 @@ function TodayCard({ e, onChange }: { e: ExamCard; onChange: () => void }) {
       )}
       <div className="flex flex-wrap items-center gap-2">
         {!user ? (
-          <Link href="/login" className={btn.primary}>
+          <Link href="/login?next=/live-exams" className={btn.primary}>
             রেজিস্টার করতে লগইন করুন
           </Link>
         ) : e.registration_required && !e.me?.registered && !running ? (
@@ -94,17 +96,20 @@ export function LiveExamsView() {
   const [pastId, setPastId] = useState<number | null>(null);
   const [board, setBoard] = useState<Leaderboard | null>(null);
 
+  const req = useRef(0); // only the newest answer counts (quick tab changes)
   const load = useCallback(async () => {
+    const n = ++req.current;
     setLoading(true);
     setError(null);
     try {
       const res = await apiPage<ExamCard>("exams", { query: { mode: "live", when: WHEN[tab], track_id: track.id, per_page: 30 } });
+      if (n !== req.current) return;
       setList(res.data);
       if (tab === 2) setPastId(res.data[0]?.id ?? null);
     } catch (e) {
-      setError((e as Error).message);
+      if (n === req.current) setError((e as Error).message);
     } finally {
-      setLoading(false);
+      if (n === req.current) setLoading(false);
     }
   }, [tab, track.id]);
 
@@ -124,6 +129,7 @@ export function LiveExamsView() {
 
   return (
     <>
+      <TabFromUrl n={3} onTab={setTab} />
       <PageHead
         icon="live"
         title="লাইভ পরীক্ষা"
@@ -148,6 +154,7 @@ export function LiveExamsView() {
           </FilterAside>
         }
       >
+        <AppPromo kind="live" />
         {error && <ErrorBox text={error} onRetry={load} />}
         {loading && <Skeleton rows={2} />}
 
@@ -219,7 +226,7 @@ export function LiveExamsView() {
                   </p>
                 )}
                 {!user && (
-                  <Link href="/login" className={`${btn.outline} self-start`}>
+                  <Link href="/login?next=/live-exams" className={`${btn.outline} self-start`}>
                     লগইন করে অবস্থান দেখুন
                   </Link>
                 )}

@@ -153,7 +153,10 @@ export function LoginView() {
 function nextPath() {
   try {
     const n = new URLSearchParams(window.location.search).get("next");
-    if (n && n.startsWith("/") && !n.startsWith("//")) return n;
+    if (n?.startsWith("/")) {
+      const u = new URL(n, location.origin); // also catches "/\\evil.com"
+      if (u.origin === location.origin) return u.pathname + u.search + u.hash;
+    }
   } catch {
     /* ignore */
   }

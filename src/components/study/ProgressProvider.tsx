@@ -7,6 +7,7 @@ import {
   emptyProgress,
   mergeProgress,
   parseProgress,
+  sameProgress,
   topicKeys,
   withAnswer,
   withBookmark,
@@ -122,7 +123,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       const local = savedOwner && savedOwner !== id ? emptyProgress() : ref.current;
       api<unknown>("me/progress")
         .then((server) => {
-          const joined = server && typeof server === "object" ? mergeProgress(local, parseProgress(server)) : local;
+          const theirs = server && typeof server === "object" ? parseProgress(server) : emptyProgress();
+          const joined = mergeProgress(local, theirs);
           owner.current = id;
           try {
             localStorage.setItem(OWNER_KEY, String(id));
@@ -130,6 +132,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
             /* ignore */
           }
           commit(joined, false);
+          if (sameProgress(joined, theirs)) return; // nothing new here: no write on every page load
           dirty.current = true;
           flush();
         })

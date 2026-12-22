@@ -29,6 +29,7 @@ export function QuestionCard({
   reading = false,
   anchor,
   extra,
+  main = false,
 }: {
   q: Question;
   no: number;
@@ -42,7 +43,10 @@ export function QuestionCard({
   anchor?: string;
   /** More buttons for the action row (e.g. "ভুলের তালিকা থেকে সরান"). */
   extra?: React.ReactNode;
+  /** The question is the page itself: its text is the h1 and there is no "প্রশ্ন ১". */
+  main?: boolean;
 }) {
+  const Title = main ? "h1" : "h3";
   // null: not answered · "": answer shown without answering (not counted) · key: the learner's pick
   const [picked, setPicked] = useState<string | null>(null);
   const [showExp, setShowExp] = useState(false);
@@ -77,7 +81,7 @@ export function QuestionCard({
       }`}
     >
       <div className="flex flex-wrap items-center gap-2 text-[13px]">
-        <span className="font-bold text-navy">প্রশ্ন {bn(no)}</span>
+        {!main && <span className="font-bold text-navy">প্রশ্ন {bn(no)}</span>}
         {reading && (
           <span className="flex items-center gap-1 rounded-md bg-navy px-2 py-0.5 font-semibold text-surface">
             <Icon name="audioFull" size={13} />
@@ -98,9 +102,9 @@ export function QuestionCard({
         {q.is_time_sensitive && <span className="rounded-md bg-amber-soft px-2 py-0.5 text-amber">তথ্য পরিবর্তন হতে পারে</span>}
       </div>
 
-      <h3 className="text-lg font-semibold leading-relaxed">
+      <Title className="text-lg font-semibold leading-relaxed">
         <Html html={q.text} />
-      </h3>
+      </Title>
       {q.image && (
         // eslint-disable-next-line @next/next/no-img-element -- image from the API host
         <img src={q.image} alt="" className="max-h-80 max-w-full rounded-lg" />

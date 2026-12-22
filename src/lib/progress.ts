@@ -82,6 +82,21 @@ export function mergeProgress(mine: Progress, other: Progress): Progress {
   };
 }
 
+/** Same content, whatever the order: then there is nothing to send. */
+export function sameProgress(a: Progress, b: Progress) {
+  const key = (p: Progress) =>
+    JSON.stringify([
+      Object.entries(p.answers).sort(),
+      [...p.done].sort(),
+      [...p.bookmarks].sort(),
+      Object.entries(p.topics).map(([k, v]) => [k, [...v].sort()] as const).sort((x, y) => (x[0] < y[0] ? -1 : 1)),
+      p.today,
+      [...p.days].sort(),
+      Object.entries(p.reviews).sort(),
+    ]);
+  return key(a) === key(b);
+}
+
 // ---- derived values -------------------------------------------------------------------------
 
 export const answeredCount = (p: Progress) => Object.keys(p.answers).length;

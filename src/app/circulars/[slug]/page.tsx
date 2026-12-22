@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ApplyChecklist, CircularFollow } from "@/components/account/CircularExtras";
 import { fmtDate } from "@/components/exam/ExamCardView";
-import { btn, Html, Skeleton } from "@/components/ui/kit";
+import { btn } from "@/components/ui/btn";
+import { Html, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
 import { getCircular, plain } from "@/lib/server-api";
 
@@ -59,8 +60,10 @@ async function Body({ params }: { params: PageProps<"/circulars/[slug]">["params
       <div className="flex flex-wrap gap-2">
         {c.apply_url && <a href={c.apply_url} target="_blank" rel="noopener nofollow" className={btn.primary}>অনলাইনে আবেদন</a>}
         {c.pdf && <a href={c.pdf} target="_blank" rel="noopener" className={btn.ghost}>মূল বিজ্ঞপ্তি (PDF)</a>}
+        {c.source_url && <a href={c.source_url} target="_blank" rel="noopener nofollow" className={btn.ghost}>অফিসিয়াল উৎস ↗</a>}
         <Link href="/questions" className={btn.navy}>প্রস্তুতি নিন</Link>
       </div>
+      <p className="text-[13px] leading-relaxed text-muted">ABC Question Bank কোনো সরকারি প্রতিষ্ঠান নয়। আবেদনের আগে মূল বিজ্ঞপ্তির সাথে তথ্য মিলিয়ে নিন।</p>
       <CircularFollow slug={c.slug} followers={c.followers ?? 0} />
       {c.eligibility_note && <p className="rounded-xl bg-amber-soft px-4 py-3 text-[15px]">{c.eligibility_note}</p>}
       {c.description && (

@@ -40,9 +40,10 @@ export function HeaderShell() {
 }
 
 export function Header() {
-  const { groups, picked, pick } = useTrack();
+  const { groups, picked: stored, pick } = useTrack();
   const auth = useAuth();
   const mounted = useMounted();
+  const picked = mounted ? stored : null; // matches the server HTML until hydrated
   const user = mounted ? auth.user : null; // matches the server HTML until hydrated
   const pathname = usePathname();
   const [menu, setMenu] = useState(-1); // open mega menu (desktop)
@@ -222,8 +223,8 @@ export function Header() {
                     </button>
                     {open && (
                       <div className="flex flex-col gap-1 pb-3 pl-[58px] pr-2.5">
-                        {s.ways.map(([t, sub]) => (
-                          <Link key={t} href={s.href} onClick={closeAll} className="flex flex-col rounded-[10px] border border-line bg-surface px-3 py-2">
+                        {s.ways.map(([t, sub, href]) => (
+                          <Link key={t} href={href} onClick={closeAll} className="flex flex-col rounded-[10px] border border-line bg-surface px-3 py-2">
                             <strong className="text-sm">{t}</strong>
                             <span className="text-xs text-muted">{sub}</span>
                           </Link>
@@ -364,8 +365,8 @@ function MegaMenu({
         <div className="flex min-w-[220px] flex-[1_1_230px] flex-col gap-2.5">
           <span className="text-[13px] font-bold tracking-wide text-muted">ধাপ ২ · {s.waysHead}</span>
           <div className="flex flex-col gap-1">
-            {s.ways.map(([t, sub]) => (
-              <Link key={t} href={s.href} onClick={onClose} className="flex flex-col rounded-xl border border-transparent bg-bg px-3 py-2.5 hover:border-line">
+            {s.ways.map(([t, sub, href]) => (
+              <Link key={t} href={href} onClick={onClose} className="flex flex-col rounded-xl border border-transparent bg-bg px-3 py-2.5 hover:border-line">
                 <strong className="text-sm">{t}</strong>
                 <span className="text-xs text-muted">{sub}</span>
               </Link>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { btn } from "@/components/ui/kit";
+import { btn } from "@/components/ui/btn";
 import { bn } from "@/lib/bn";
 import type { ExamCard } from "@/lib/types";
 

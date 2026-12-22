@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AppPromo } from "@/components/ui/AppPromo";
 import { Html, btn } from "@/components/ui/kit";
 import { Icon } from "@/components/ui/Icon";
 import { bn } from "@/lib/bn";
 import type { Question, Result } from "@/lib/types";
 
 export type Answers = Record<string, string>;
+
+/** Shown by position: the server may shuffle the options, and the answer still goes back by key. */
+const LETTERS = ["A", "B", "C", "D", "E"];
 
 /** Grade questions whose answers are known (custom tests, past papers). */
 export function gradeLocally(questions: Question[], answers: Answers, negative = 0, perQuestion = 1): Result {
@@ -109,8 +113,19 @@ export function TestRunner({
   // Save answers every 15 s (signed-in exams)
   useEffect(() => {
     if (!onSave || result) return;
-    const t = setInterval(() => onSave(answersRef.current), 15000);
-    return () => clearInterval(t);
+    let saved = answersRef.current;
+    const save = () => {
+      if (saved === answersRef.current) return; // nothing changed since the last save
+      saved = answersRef.current;
+      onSave(saved);
+    };
+    const onHide = () => document.visibilityState === "hidden" && save();
+    const t = setInterval(save, 15000);
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", onHide);
+    };
   }, [onSave, result]);
 
   // Live exams: count tab switches
@@ -125,6 +140,15 @@ export function TestRunner({
   useEffect(() => {
     if (strict && warn >= 3) submit();
   }, [strict, warn, submit]);
+
+  // Hides the sticky track bar (globals.css) while the test runs
+  useEffect(() => {
+    if (result) return;
+    document.documentElement.dataset.testing = "1";
+    return () => {
+      delete document.documentElement.dataset.testing;
+    };
+  }, [result]);
 
   // Leaving mid-test asks first
   useEffect(() => {
@@ -192,7 +216,7 @@ export function TestRunner({
           <Html html={q.text} />
         </h3>
         <div className="flex flex-col gap-2">
-          {q.options.map((o) => {
+          {q.options.map((o, i) => {
             const on = answers[q.id] === o.key;
             return (
               <button
@@ -205,7 +229,7 @@ export function TestRunner({
                 }`}
               >
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] text-sm font-bold ${on ? "bg-navy text-surface" : "bg-navy-soft text-navy"}`}>
-                  {o.key}
+                  {LETTERS[i] ?? o.key}
                 </span>
                 <Html html={o.text} className="min-w-0 flex-1" />
               </button>
@@ -308,10 +332,12 @@ export function ResultView({
         </div>
       </div>
       {extra}
+      <AppPromo kind="result" />
       {r.questions && r.questions.length > 0 && (
         <>
           <h3 className="text-xl font-bold">উত্তর মিলিয়ে দেখুন</h3>
           {r.questions.map((q, i) => {
+            const letter = (key: string | null | undefined) => LETTERS[q.options.findIndex((o) => o.key === key)] ?? key;
             const right = q.options.find((o) => o.key === q.correct);
             const mine = q.options.find((o) => o.key === q.selected);
             return (
@@ -321,12 +347,12 @@ export function ResultView({
                   <Html html={q.text} className="inline" />
                 </div>
                 <span className={`text-sm font-semibold ${q.is_correct ? "text-ok" : q.selected ? "text-brand" : "text-muted"}`}>
-                  {q.selected ? `আপনার উত্তর: ${q.selected}) ` : "উত্তর দেননি"}
+                  {q.selected ? `আপনার উত্তর: ${letter(q.selected)}) ` : "উত্তর দেননি"}
                   {mine && <Html html={mine.text} className="inline" />}
                 </span>
                 {right && (
                   <span className="text-sm text-ok">
-                    সঠিক: {right.key}) <Html html={right.text} className="inline" />
+                    সঠিক: {letter(right.key)}) <Html html={right.text} className="inline" />
                   </span>
                 )}
                 {q.explanation && (

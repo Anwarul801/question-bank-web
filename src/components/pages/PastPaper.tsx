@@ -1,21 +1,63 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { gradeLocally, TestRunner } from "@/components/exam/TestRunner";
 import { QuestionCard } from "@/components/question/QuestionCard";
-import { btn } from "@/components/ui/kit";
+import { AppPromo } from "@/components/ui/AppPromo";
+import { btn, ErrorBox } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
+import { api } from "@/lib/client";
 import type { PastExamDetail } from "@/lib/types";
 
-/** A past paper: read it with answers, or sit it as a timed test (graded in the browser). */
-export function PastPaper({ exam }: { exam: PastExamDetail }) {
-  const mcq = exam.questions.filter((q) => q.type === "mcq" && q.options.length);
+/**
+ * A past paper: read it with answers, or sit it as a timed test (graded in the browser).
+ * The page itself holds only the first questions; the rest come from the API, where they count towards the
+ * daily reading limit: at once for a signed-in learner, on a tap for a guest.
+ */
+export function PastPaper({ exam }: { exam: PastExamDetail & { questions_total: number } }) {
+  const { user, ready } = useAuth();
+  const [full, setFull] = useState<PastExamDetail["questions"] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const complete = full !== null || exam.questions.length >= exam.questions_total;
+  const left = exam.questions_total - exam.questions.length;
+  const questions = full ?? exam.questions;
+  const mcqTotal = exam.type_counts?.mcq ?? 0;
+  const mcq = questions.filter((q) => q.type === "mcq" && q.options.length);
   const [mode, setMode] = useState<"read" | "practice" | "test">("read");
   const [run, setRun] = useState(0);
 
+  const load = useCallback(async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      setFull((await api<PastExamDetail>(`past-exams/${exam.id}`)).questions);
+      return true;
+    } catch (e) {
+      setError((e as Error).message);
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }, [exam.id]);
+
+  /** Sit the paper: the whole paper is needed first. */
+  const sit = async () => {
+    if (complete || (await load())) setMode("test");
+  };
+
+  const [opened, setOpened] = useState(false);
   useEffect(() => {
-    if (new URLSearchParams(location.search).get("practice") && mcq.length) setMode("test");
-  }, [mcq.length]);
+    if (!ready || opened) return;
+    setOpened(true);
+    const practice = !!new URLSearchParams(location.search).get("practice") && mcqTotal > 0;
+    if (complete) {
+      if (practice) setMode("test");
+    } else if (practice || user) {
+      load().then((ok) => ok && practice && setMode("test"));
+    }
+  }, [ready, opened, user, complete, mcqTotal, load]);
 
   if (mode === "test") {
     const minutes = exam.duration_minutes || Math.max(10, Math.round(mcq.length * 0.6));
@@ -47,15 +89,22 @@ export function PastPaper({ exam }: { exam: PastExamDetail }) {
             </button>
           ))}
         </div>
-        {mcq.length > 0 && (
-          <button type="button" onClick={() => setMode("test")} className={`${btn.primary} ml-auto`}>
-            পরীক্ষা হিসেবে দিন ({bn(mcq.length)}টি MCQ)
+        {(complete ? mcq.length : mcqTotal) > 0 && (
+          <button type="button" onClick={sit} disabled={busy} className={`${btn.primary} ml-auto`}>
+            পরীক্ষা হিসেবে দিন ({bn(complete ? mcq.length : mcqTotal)}টি MCQ)
           </button>
         )}
       </div>
-      {exam.questions.map((q, i) => (
+      <AppPromo />
+      {questions.map((q, i) => (
         <QuestionCard key={`${mode}-${q.id}`} q={q} no={q.number ?? i + 1} mode={mode === "practice" ? "practice" : "read"} />
       ))}
+      {error && <ErrorBox text={error} onRetry={load} />}
+      {!complete && !error && (
+        <button type="button" onClick={load} disabled={busy} className={`${btn.navy} self-center`}>
+          {busy ? "লোড হচ্ছে…" : `বাকি ${bn(left)}টি প্রশ্ন দেখুন`}
+        </button>
+      )}
     </div>
   );
 }

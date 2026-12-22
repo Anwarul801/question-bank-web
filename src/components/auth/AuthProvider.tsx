@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { useTrack } from "@/components/track/TrackProvider";
-import { api, getToken, TOKEN_KEY } from "@/lib/client";
+import { api, ApiError, getToken, TOKEN_KEY } from "@/lib/client";
 import { syncGuestAttempts } from "@/lib/guest-attempts";
 import type { User } from "@/lib/types";
 
@@ -13,6 +13,16 @@ type AuthCtx = {
   signOut: () => Promise<void>;
   refresh: () => Promise<void>;
 };
+
+const USER_KEY = "abc.user"; // last known account, for when the server cannot be reached
+
+function savedUser(): User | null {
+  try {
+    return JSON.parse(localStorage.getItem(USER_KEY) ?? "null") as User | null;
+  } catch {
+    return null;
+  }
+}
 
 const Ctx = createContext<AuthCtx | null>(null);
 
@@ -28,10 +38,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     try {
       setUser(await api<User>("me"));
-    } catch {
-      setUser(null);
+    } catch (e) {
+      // Only 401 / 403 mean "signed out". No network, a busy or restarting server: the token is still good, so stay signed in.
+      const out = e instanceof ApiError && (e.status === 401 || e.status === 403);
+      setUser((cur) => (out ? null : (cur ?? savedUser())));
     }
   }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+      else if (!getToken()) localStorage.removeItem(USER_KEY);
+    } catch {
+      /* ignore */
+    }
+  }, [user, ready]);
 
   useEffect(() => {
     refresh().finally(() => setReady(true));

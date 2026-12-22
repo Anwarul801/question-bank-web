@@ -44,7 +44,10 @@ certbot --nginx -d YOUR-DOMAIN -d www.YOUR-DOMAIN
 **৭. Laravel-এ (`/var/www/abc/.env`):**
 ```
 TRUSTED_PROXIES=<এই সার্ভারের public IP>
+WEBSITE_KEY=<openssl rand -hex 32 দিয়ে বানানো key>
 ```
+`WEBSITE_KEY`-এর একই মান ওয়েবসাইটের `.env.production.local`-এও দিন। এটা না মিললে ওয়েবসাইটের সব ভিজিটর মিলে একজনের সীমায় আটকে যাবে।
+
 তারপর `php artisan config:cache`। এটা না দিলে ওয়েবসাইটের সব ভিজিটর একটাই IP হিসেবে গণ্য হবে, ফলে লগইনের সীমা (মিনিটে ১০) সবার মধ্যে ভাগ হয়ে যাবে।
 
 **৮. অন্য জায়গায় লিংক বসান:**

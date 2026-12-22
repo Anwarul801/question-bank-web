@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { fmtDate } from "@/components/exam/ExamCardView";
 import { useActiveTrack, useTrack } from "@/components/track/TrackProvider";
 import { btn, Chip, Empty, ErrorBox, ExamSelect, FilterAside, FilterBlock, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
+import { TabFromUrl } from "@/lib/url-sync";
 import { api, apiPage } from "@/lib/client";
 import { SITE } from "@/lib/site";
 import { findByName } from "@/lib/tracks";
@@ -40,7 +41,14 @@ export function CircularRow({ c, onFollow }: { c: CircularCard; onFollow: (c: Ci
             {c.title}
           </Link>
         </h3>
-        {c.published_on && <span className="text-[13px] text-muted">প্রকাশ: {fmtDate(c.published_on, false)}</span>}
+        <span className="flex flex-wrap gap-x-3 text-[13px] text-muted">
+          {c.published_on && <span>প্রকাশ: {fmtDate(c.published_on, false)}</span>}
+          {c.source_url && (
+            <a href={c.source_url} target="_blank" rel="noopener nofollow" className="font-semibold text-navy">
+              অফিসিয়াল উৎস ↗
+            </a>
+          )}
+        </span>
       </div>
       {c.apply_end && (
         <div className="flex flex-col items-center rounded-xl bg-bg px-3.5 py-2 text-center">
@@ -79,19 +87,22 @@ export function CircularsView() {
   const typeTrack = TYPES[type][1] ? findByName(roots, TYPES[type][1] as string)?.id : null;
   const trackId = tab === 0 ? track.id : typeTrack;
 
+  const req = useRef(0); // only the newest answer counts (quick filter changes)
   const load = useCallback(
     async (p: number) => {
+      const n = ++req.current;
       setLoading(true);
       setError(null);
       try {
         const res = await apiPage<CircularCard>("circulars", { query: { track_id: trackId, state: open ? "open" : null, page: p, per_page: 20 } });
+        if (n !== req.current) return;
         setList((cur) => (p === 1 ? res.data : [...cur, ...res.data]));
         setPage(p);
         setLast(res.meta?.last_page ?? 1);
       } catch (e) {
-        setError((e as Error).message);
+        if (n === req.current) setError((e as Error).message);
       } finally {
-        setLoading(false);
+        if (n === req.current) setLoading(false);
       }
     },
     [trackId, open],
@@ -103,7 +114,7 @@ export function CircularsView() {
 
   const follow = async (c: CircularCard) => {
     if (!user) {
-      router.push("/login");
+      router.push(`/login?next=/circulars/${c.slug}`);
       return;
     }
     try {
@@ -116,6 +127,7 @@ export function CircularsView() {
 
   return (
     <>
+      <TabFromUrl n={2} onTab={setTab} />
       <PageHead
         icon="bell"
         title="চাকরির সার্কুলার"

@@ -153,6 +153,7 @@ export type CircularCard = {
   apply_end: string | null;
   exam_at: string | null;
   is_open: boolean;
+  source_url?: string | null; // the official notice
   following?: boolean;
 };
 export type CircularDetail = CircularCard & {
@@ -160,13 +161,24 @@ export type CircularDetail = CircularCard & {
   circular_no: string | null;
   total_posts: number | null;
   apply_url: string | null;
-  source_url: string | null;
   pdf: string | null;
   admit_card_at: string | null;
   result_at: string | null;
   post: { id: number; name: string } | null;
   eligibility_note: string | null;
   followers: number;
+};
+
+/** GET web/home: everything the home page shows for one track. */
+export type WebHome = {
+  totals: { mcq: number; written: number; viva: number; past_exams: number; institutions: number };
+  institutions: { id: number; name: string; short_name: string | null; past_exams: number }[];
+  track: { id: number; name: string; name_bn: string | null } | null;
+  subjects: { id: number; name: string; name_bn: string | null; questions: number; topics: string[] }[];
+  papers: { id: number; name: string; short_name: string | null; past_exams: number; posts: string[] }[];
+  live_exam: ExamCard | null;
+  circulars: CircularCard[];
+  daily_question: Question | null;
 };
 
 export type User = {

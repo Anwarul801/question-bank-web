@@ -14,6 +14,7 @@ import { useActiveTrack } from "@/components/track/TrackProvider";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { btn, Empty, ErrorBox, PageHead, Skeleton } from "@/components/ui/kit";
 import { api } from "@/lib/client";
+import { TabFromUrl } from "@/lib/url-sync";
 import type { CircularCard } from "@/lib/types";
 
 const TOOLS: [IconName, string, string][] = [
@@ -27,6 +28,7 @@ export function JobsView() {
   const [tab, setTab] = useState(0);
   return (
     <>
+      <TabFromUrl n={3} onTab={setTab} />
       <PageHead
         icon="job"
         title="আমার চাকরি"

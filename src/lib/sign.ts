@@ -14,6 +14,16 @@ export function signHeaders(apiPath: string): Record<string, string> {
   return { "X-App-Time": time, "X-App-Sign": sign };
 }
 
+/**
+ * Server only. Proves to Laravel that the call comes from this website (App\\Support\\Visitor): WEBSITE_KEY, same in both .env files.
+ * `visitorIp` given: the call is passed on for that visitor, whose own limits count. Not given: this server builds a public page.
+ */
+export function websiteHeaders(visitorIp?: string): Record<string, string> {
+  const key = process.env.WEBSITE_KEY;
+  if (!key) return {};
+  return { "X-Web-Key": key, ...(visitorIp !== undefined ? { "X-Visitor-Ip": visitorIp || "unknown" } : {}) };
+}
+
 /** "questions" → "api/v1/questions" (the path Laravel sees). */
 export function laravelPath(rel: string) {
   const base = new URL(API_URL).pathname.replace(/^\/|\/$/g, "");

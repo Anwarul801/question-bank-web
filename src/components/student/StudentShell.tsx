@@ -11,6 +11,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ShellCtx } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
 import { api } from "@/lib/client";
+import { useFreeMode } from "@/lib/config";
 import { dueReviews, mistakes } from "@/lib/progress";
 
 type Badge = "review" | "mistakes" | "unread";
@@ -101,6 +102,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
   const { progress } = useProgress();
   const track = useActiveTrack();
   const unread = useUnread();
+  const freeMode = useFreeMode();
   const strip = useRef<HTMLDivElement>(null);
 
   const counts: Record<Badge, number> = { review: dueReviews(progress).length, mistakes: mistakes(progress).length, unread };
@@ -142,7 +144,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <div className="mx-auto flex w-full max-w-[1360px] gap-7 px-4 pb-18 pt-6 sm:px-6">
-        <aside aria-label="স্টুডেন্ট মেনু" className="sticky top-[94px] hidden max-h-[calc(100vh-110px)] w-[264px] shrink-0 flex-col gap-4 self-start overflow-y-auto pb-2 [scrollbar-width:thin] lg:flex">
+        <aside aria-label="স্টুডেন্ট মেনু" className="sticky top-[94px] hidden max-h-[calc(100vh-110px)] w-[264px] shrink-0 flex-col gap-4 self-start overflow-y-auto pb-2 [scrollbar-width:thin] lg:flex [&>*]:shrink-0">
           {/* who */}
           {!ready ? (
             <div className="h-[132px] animate-pulse rounded-[22px] border border-line bg-surface" />
@@ -157,7 +159,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
                 </div>
               </div>
               <div className="relative mt-3.5 flex items-center justify-between gap-2 border-t border-white/15 pt-3 text-xs">
-                <span className={`rounded-full px-2.5 py-1 font-bold ${user.is_premium ? "bg-[#FFC56B] text-deep" : "bg-white/12 text-white"}`}>{user.is_premium ? "প্রিমিয়াম" : "ফ্রি প্ল্যান"}</span>
+                <span className={`rounded-full px-2.5 py-1 font-bold ${user.is_premium ? "bg-[#FFC56B] text-deep" : "bg-white/12 text-white"}`}>{user.is_premium ? "প্রিমিয়াম" : freeMode ? "সব ফিচার ফ্রি" : "ফ্রি প্ল্যান"}</span>
                 <span className="flex items-center gap-1 text-[#C9D8EA]">
                   <Icon name="star" size={13} className="text-[#FFC56B]" />
                   {bn(user.points)} পয়েন্ট
@@ -214,7 +216,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          {user && !user.is_premium && (
+          {user && !user.is_premium && !freeMode && (
             <Link href="/pricing" className="group relative flex flex-col gap-1.5 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#FFF4DB] to-[#FDEBEE] p-4 text-[#0b1b33] hover:text-[#0b1b33] dark:from-[#33270c] dark:to-[#3a1520] dark:text-ink">
               <span className="flex items-center gap-2 text-sm font-bold">
                 <Icon name="star" size={16} className="text-[#C27C00]" />

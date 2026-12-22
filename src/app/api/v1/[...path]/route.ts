@@ -1,5 +1,5 @@
 import { API_URL } from "@/lib/api";
-import { laravelPath, signHeaders } from "@/lib/sign";
+import { laravelPath, signHeaders, websiteHeaders } from "@/lib/sign";
 
 /**
  * Proxy for the browser: /api/v1/* → Laravel /api/v1/*.
@@ -12,7 +12,9 @@ async function forward(req: Request, ctx: RouteContext<"/api/v1/[...path]">) {
   const url = new URL(req.url);
   const target = `${API_URL}/${rel}${url.search}`;
 
-  const headers: Record<string, string> = { Accept: "application/json", ...signHeaders(laravelPath(rel)) };
+  // The visitor's address as Nginx saw it (X-Real-IP is overwritten there, so a browser cannot fake it).
+  const visitor = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() ?? "";
+  const headers: Record<string, string> = { Accept: "application/json", ...websiteHeaders(visitor), ...signHeaders(laravelPath(rel)) };
   for (const h of ["authorization", "content-type", "x-device-id"]) {
     const v = req.headers.get(h);
     if (v) headers[h] = v;

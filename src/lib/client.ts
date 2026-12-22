@@ -69,7 +69,9 @@ async function call(path: string, { method = "GET", body, query }: Opts = {}) {
       }
     }
     const fallback = res.status === 429 ? "একটু বেশি চেষ্টা হয়ে গেছে, এক মিনিট পরে আবার চেষ্টা করুন।" : "কিছু একটা সমস্যা হয়েছে।";
-    throw new ApiError(json.message || fallback, res.status, json.errors);
+    // Laravel's own 429 / 5xx texts are English ("Too Many Attempts."): show ours instead.
+    const own = typeof json.message === "string" && ((res.status !== 429 && res.status < 500) || /[\u0980-\u09FF]/.test(json.message));
+    throw new ApiError((own && json.message) || fallback, res.status, json.errors);
   }
   return json;
 }

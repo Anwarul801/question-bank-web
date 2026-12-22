@@ -8,8 +8,10 @@ import { useProgress } from "@/components/study/ProgressProvider";
 import { placeKey, readLast, readSpot, saveSpot, type LastStudy, type ListPlace } from "@/components/study/spot";
 import { useActiveTrack } from "@/components/track/TrackProvider";
 import { Icon } from "@/components/ui/Icon";
+import { AppPromo } from "@/components/ui/AppPromo";
 import { btn, Chip, Empty, ErrorBox, ExamSelect, FilterAside, FilterBlock, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
+import { UrlSync } from "@/lib/url-sync";
 import { api, apiPage } from "@/lib/client";
 import { dueReviews, mistakes, seenOf, type Progress } from "@/lib/progress";
 import type { Question, SubjectDetail, TrackDetail } from "@/lib/types";
@@ -123,22 +125,22 @@ export function QuestionBankView() {
   }, [track.id]);
 
   // Opened from a link: /questions?subject_id=3&topic_id=12&sub_topic_id=5&type=written
-  useEffect(() => {
-    const sp = new URLSearchParams(location.search);
+  const fromUrl = useCallback((sp: URLSearchParams, reset: boolean) => {
     const n = (k: string) => (/^\d+$/.test(sp.get(k) ?? "") ? Number(sp.get(k)) : null);
     const t = TYPES.indexOf((sp.get("type") ?? "") as (typeof TYPES)[number]);
-    if (t > 0) setTab(t);
-    if (n("subject_id")) {
+    if (reset || t > 0) setTab(Math.max(0, t));
+    if (reset || n("subject_id")) {
       setSubject(n("subject_id"));
       setTopic(n("topic_id"));
       setSubTopic(n("sub_topic_id"));
     }
-    const q = sp.get("search");
-    if (q) {
+    const q = sp.get("search") ?? "";
+    if (reset || q) {
       setSearch(q);
       setQuery(q);
     }
   }, []);
+  useEffect(() => fromUrl(new URLSearchParams(location.search), false), [fromUrl]);
 
   useEffect(() => {
     if (!subject) return setTopics([]);
@@ -330,6 +332,7 @@ export function QuestionBankView() {
 
   return (
     <>
+      <UrlSync skipFirst onChange={(sp) => fromUrl(sp, true)} />
       <PageHead
         icon="book"
         title="প্রশ্ন ব্যাংক"
@@ -561,6 +564,8 @@ export function QuestionBankView() {
             </Link>
           </p>
         )}
+
+        <AppPromo />
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
           <span>

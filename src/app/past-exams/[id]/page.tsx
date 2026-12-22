@@ -35,7 +35,7 @@ async function Paper({ params }: { params: PageProps<"/past-exams/[id]">["params
     e.year ? bn(e.year) : null,
     e.total_marks ? `${bn(e.total_marks)} নম্বর` : null,
     e.duration_minutes ? `${bn(e.duration_minutes)} মিনিট` : null,
-    `${bn(e.questions.length)}টি প্রশ্ন`,
+    `${bn(e.questions_total)}টি প্রশ্ন`,
   ]
     .filter(Boolean)
     .join(" · ");

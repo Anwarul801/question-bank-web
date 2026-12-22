@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useTrack } from "@/components/track/TrackProvider";
 import { label } from "@/lib/tracks";
+import { btn } from "./btn";
 import { Icon, type IconName } from "./Icon";
 
 /** True inside the student portal (sidebar shell): page heads and bodies drop their own page frame. */
@@ -195,11 +197,12 @@ export function ExamSelect() {
 }
 
 export function LoginNote({ text = "লগইন করলে প্রতিটি টেস্টের স্কোর, ভুলের তালিকা আর অগ্রগতি সেভ থাকবে।" }: { text?: string }) {
+  const path = usePathname();
   return (
     <div className="flex flex-col gap-2 rounded-2xl bg-navy-soft p-4">
       <strong className="text-[15px]">স্কোর সেভ রাখতে চান?</strong>
       <span className="text-sm leading-relaxed text-muted">{text}</span>
-      <Link href="/login" className="flex h-11 items-center justify-center rounded-xl bg-navy font-semibold text-surface hover:text-surface">
+      <Link href={`/login?next=${encodeURIComponent(path)}`} className="flex h-11 items-center justify-center rounded-xl bg-navy font-semibold text-surface hover:text-surface">
         লগইন করুন
       </Link>
     </div>
@@ -217,6 +220,19 @@ export function Empty({ title, sub, action }: { title: string; sub?: string; act
 }
 
 export function ErrorBox({ text, onRetry }: { text: string; onRetry?: () => void }) {
+  const path = usePathname();
+  // The API's daily reading limit (429): trying again does not help, signing in (guests) or tomorrow does.
+  if (text.includes("প্রশ্ন দেখার সীমা শেষ"))
+    return (
+      <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-amber-soft px-4 py-3.5 text-[15px] font-semibold text-amber">
+        <span className="min-w-0 flex-[1_1_240px]">{text}</span>
+        {text.includes("লগইন") && (
+          <Link href={`/login?next=${encodeURIComponent(path)}`} className={btn.navy}>
+            লগইন করুন
+          </Link>
+        )}
+      </div>
+    );
   return (
     <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-brand-soft px-4 py-3.5 text-[15px] text-brand">
       {text}
@@ -287,9 +303,4 @@ export function Html({ html, className = "" }: { html: string | null | undefined
   return <div ref={ref} className={`rich ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-export const btn = {
-  primary: "inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-red px-4.5 font-semibold text-white hover:text-white disabled:opacity-60",
-  navy: "inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-navy px-4.5 font-semibold text-surface hover:text-surface disabled:opacity-60",
-  ghost: "inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 font-semibold disabled:opacity-60",
-  outline: "inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-navy px-4 font-semibold text-navy disabled:opacity-60",
-};
+export { btn };

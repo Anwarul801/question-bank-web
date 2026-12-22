@@ -15,11 +15,11 @@ async function data() {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const d = await data();
   const u = (path: string, at?: string | null) => ({ url: `${SITE.url}${path}`, lastModified: at ?? undefined });
-  const fixed = ["/", "/questions", "/past-exams", "/exams", "/live-exams", "/circulars", "/pricing", "/register"].map((p) => u(p));
+  const fixed = ["/", "/questions", "/past-exams", "/exams", "/live-exams", "/circulars", "/practice", "/syllabus", "/omr", "/salary", "/discussion", "/tools", "/tools/photo", "/tools/typing", "/contact", "/register"].map((p) => u(p));
   if (!d) return fixed;
   return [
     ...fixed,
     ...d.circulars.map((c) => u(`/circulars/${c.slug}`, c.updated_at)),
-    ...d.pages.map((p) => u(`/${p.slug}`, p.updated_at)),
+    ...d.pages.filter((p) => p.slug !== "contact").map((p) => u(`/${p.slug}`, p.updated_at)),
   ];
 }

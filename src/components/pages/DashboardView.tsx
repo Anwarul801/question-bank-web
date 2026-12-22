@@ -16,6 +16,7 @@ import { useActiveTrack } from "@/components/track/TrackProvider";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { bn } from "@/lib/bn";
 import { api, apiPage } from "@/lib/client";
+import { useFreeMode } from "@/lib/config";
 import { accuracy, answeredCount, correctCount, dayKey, dueReviews, mistakes, streak } from "@/lib/progress";
 import type { AttemptRow, ExamCard, Notification, TrackDetail } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
@@ -624,6 +625,7 @@ function PlanCard() {
   const { user } = useAuth();
   const now = useNow();
   const [copied, setCopied] = useState(false);
+  const freeMode = useFreeMode();
   if (!user) return null;
   const sub = user.subscriptions[0];
   const left = sub && now ? Math.max(0, Math.ceil((new Date(sub.ends_at).getTime() - now.getTime()) / 86400000)) : null;
@@ -646,7 +648,7 @@ function PlanCard() {
             পেমেন্ট ও মেয়াদ →
           </Link>
         </div>
-      ) : (
+      ) : freeMode ? null : (
         <Link href="/pricing" className="group flex flex-col gap-2 bg-deep p-5 text-white hover:text-white">
           <span className="flex items-center gap-2 text-sm font-bold text-[#FFC56B]">
             <Icon name="star" size={16} />

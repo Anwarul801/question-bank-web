@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon, PlayIcon } from "@/components/ui/Icon";
 import { SITE } from "@/lib/site";
@@ -65,15 +66,21 @@ export function FreeBand() {
   );
 }
 
-export function Faq() {
+export function Faq({ telegram }: { telegram?: string }) {
   return (
     <section id="faq" className="container-x flex scroll-mt-24 flex-wrap gap-12 pt-26">
       <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-3.5">
         <h2 className="text-3xl font-bold leading-tight md:text-[40px]">সাধারণ জিজ্ঞাসা</h2>
-        <p className="text-base leading-relaxed text-muted">আর কিছু জানার থাকলে Telegram গ্রুপে জিজ্ঞেস করুন, আমরা উত্তর দেব।</p>
-        <a href={SITE.telegram} className="flex h-[46px] items-center self-start rounded-xl border border-line bg-surface px-4.5 font-semibold">
-          Telegram গ্রুপে যোগ দিন
-        </a>
+        <p className="text-base leading-relaxed text-muted">আর কিছু জানার থাকলে আমাদের জিজ্ঞেস করুন, আমরা উত্তর দেব।</p>
+        {telegram ? (
+          <a href={telegram} target="_blank" rel="noopener" className="flex h-[46px] items-center self-start rounded-xl border border-line bg-surface px-4.5 font-semibold">
+            Telegram গ্রুপে যোগ দিন
+          </a>
+        ) : (
+          <Link href="/contact" className="flex h-[46px] items-center self-start rounded-xl border border-line bg-surface px-4.5 font-semibold">
+            যোগাযোগ করুন
+          </Link>
+        )}
       </div>
       <div className="flex min-w-0 flex-[2_1_560px] flex-col gap-2.5">
         {FAQS.map(([q, a], i) => (
@@ -92,7 +99,7 @@ export function Faq() {
   );
 }
 
-export function AppCta() {
+export function AppCta({ telegram }: { telegram?: string }) {
   return (
     <section className="container-x py-26">
       <div className="flex flex-wrap items-center justify-between gap-8 rounded-[28px] border border-line bg-surface p-8 shadow-card md:p-11">
@@ -107,12 +114,17 @@ export function AppCta() {
                 <strong className="text-base">Google Play</strong>
               </span>
             </a>
-            <a href={SITE.telegram} className="flex h-14 items-center rounded-[14px] border border-line px-5 font-semibold">
-              Telegram গ্রুপ
-            </a>
+            {telegram && (
+              <a href={telegram} target="_blank" rel="noopener" className="flex h-14 items-center rounded-[14px] border border-line px-5 font-semibold">
+                Telegram গ্রুপ
+              </a>
+            )}
           </div>
         </div>
-        <div className="flex h-[140px] w-[140px] items-center justify-center rounded-[18px] bg-navy-soft text-[13px] text-muted">[QR কোড]</div>
+        <div className="hidden flex-col items-center gap-2 sm:flex">
+          <Image src="/images/app-qr.svg" alt="Google Play-তে ABC Question Bank অ্যাপের QR কোড" width={148} height={148} unoptimized className="rounded-[18px] border border-line bg-white p-2" />
+          <span className="text-[13px] text-muted">ফোনের ক্যামেরায় স্ক্যান করুন</span>
+        </div>
       </div>
     </section>
   );

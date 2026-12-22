@@ -1,13 +1,11 @@
-// Home-page content per kind of exam, copied from the website mockup.
-// TODO: replace with API data (GET tracks/{id} subjects, institutions, GET home live_exams/circulars).
+// Example subjects and institutions per kind of exam, for the header menu text ("যেমন …").
+// The home page itself shows real data (components/home/HomeData.tsx).
 
 export type ProfileKey = "it" | "gen" | "bank" | "law" | "adm" | "msc";
 
 export type Profile = {
   subjects: [string, string, string][]; // short label, name, topics
   papers: [string, string, string][]; // short label, institution, posts
-  circulars: [string, string, string][]; // title, last date, tag
-  live: { title: string; meta: string };
 };
 
 const IT_SUBJ: Profile["subjects"] = [
@@ -35,11 +33,6 @@ export const PROFILES: Record<ProfileKey, Profile> = {
       ["PW", "পাওয়ার সেক্টর", "Assistant Programmer, Assistant Engineer (IT)"],
       ["GS", "পেট্রোবাংলা ও গ্যাস কোম্পানি", "Assistant Manager (IT / Computer)"],
     ],
-    circulars: [
-      ["বাংলাদেশ ব্যাংক — সহকারী পরিচালক (আইসিটি)", "৩১ ডিসেম্বর", "IT পদ"],
-      ["বিদ্যুৎ উন্নয়ন বোর্ড — সহকারী প্রোগ্রামার", "৫ জানুয়ারি", "CSE পদ"],
-    ],
-    live: { title: "বাংলাদেশ ব্যাংক AD (ICT) — মডেল টেস্ট", meta: "শুক্রবার · রাত ৯টা · ১০০ নম্বর · ৬০ মিনিট" },
   },
   gen: {
     subjects: [
@@ -61,11 +54,6 @@ export const PROFILES: Record<ProfileKey, Profile> = {
       ["NT", "এনটিআরসিএ", "স্কুল ও কলেজ পর্যায় শিক্ষক নিবন্ধন"],
       ["MIN", "মন্ত্রণালয় ও অধিদপ্তর", "প্রশাসনিক কর্মকর্তা, অফিস সহকারী"],
     ],
-    circulars: [
-      ["সরকারি কর্ম কমিশন — বিসিএস (সাধারণ)", "৮ জানুয়ারি", "ক্যাডার"],
-      ["প্রাথমিক শিক্ষা অধিদপ্তর — সহকারী শিক্ষক", "১২ জানুয়ারি", "শিক্ষক"],
-    ],
-    live: { title: "বিসিএস প্রিলিমিনারি — পূর্ণাঙ্গ মডেল টেস্ট", meta: "শুক্রবার · সকাল ১০টা · ২০০ নম্বর · ১২০ মিনিট" },
   },
   bank: {
     subjects: [
@@ -85,11 +73,6 @@ export const PROFILES: Record<ProfileKey, Profile> = {
       ["PB", "বেসরকারি ব্যাংক", "এমটিও, প্রবেশনারি অফিসার, ট্রেইনি অফিসার"],
       ["FI", "আর্থিক প্রতিষ্ঠান", "বিভিন্ন ননব্যাংক আর্থিক প্রতিষ্ঠানের অফিসার পদ"],
     ],
-    circulars: [
-      ["ব্যাংকার্স সিলেকশন কমিটি — সিনিয়র অফিসার", "৩ জানুয়ারি", "সমন্বিত"],
-      ["বেসরকারি ব্যাংক — প্রবেশনারি অফিসার", "১০ জানুয়ারি", "এমটিও"],
-    ],
-    live: { title: "সরকারি ব্যাংক সিনিয়র অফিসার — মডেল টেস্ট", meta: "শনিবার · রাত ৯টা · ১০০ নম্বর · ৬০ মিনিট" },
   },
   law: {
     subjects: [
@@ -108,11 +91,6 @@ export const PROFILES: Record<ProfileKey, Profile> = {
       ["BAR", "বাংলাদেশ বার কাউন্সিল", "অ্যাডভোকেটশিপ এমসিকিউ ও লিখিত"],
       ["PSC", "সরকারি কর্ম কমিশন", "আইন সংক্রান্ত নন-ক্যাডার পদ"],
     ],
-    circulars: [
-      ["জুডিশিয়াল সার্ভিস কমিশন — সহকারী জজ", "১৫ জানুয়ারি", "বিজেএস"],
-      ["বার কাউন্সিল — অ্যাডভোকেটশিপ", "২০ জানুয়ারি", "এনরোলমেন্ট"],
-    ],
-    live: { title: "বিজেএস প্রিলিমিনারি — মডেল টেস্ট", meta: "শুক্রবার · বিকেল ৩টা · ১০০ নম্বর · ৬০ মিনিট" },
   },
   adm: {
     subjects: [
@@ -132,11 +110,6 @@ export const PROFILES: Record<ProfileKey, Profile> = {
       ["GST", "গুচ্ছ বিশ্ববিদ্যালয় (জিএসটি)", "বিজ্ঞান, ব্যবসায় শিক্ষা, মানবিক"],
       ["AGRI", "কৃষি গুচ্ছ", "কৃষি বিশ্ববিদ্যালয়সমূহ"],
     ],
-    circulars: [
-      ["গুচ্ছ বিশ্ববিদ্যালয় — ভর্তি আবেদন", "২৫ জানুয়ারি", "জিএসটি"],
-      ["মেডিকেল কলেজ — এমবিবিএস ভর্তি", "২০ জানুয়ারি", "মেডিকেল"],
-    ],
-    live: { title: "বিশ্ববিদ্যালয় ভর্তি (বিজ্ঞান) — মডেল টেস্ট", meta: "শুক্রবার · সকাল ১১টা · ১০০ নম্বর · ৬০ মিনিট" },
   },
   msc: {
     subjects: IT_SUBJ.slice(0, 8),
@@ -145,11 +118,6 @@ export const PROFILES: Record<ProfileKey, Profile> = {
       ["IICT", "বুয়েট আইআইসিটি", "এমএসসি ইন আইসিটি ভর্তি"],
       ["JU", "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", "আইআইটি মাস্টার্স ভর্তি"],
     ],
-    circulars: [
-      ["ঢাকা বিশ্ববিদ্যালয় — এমএসসি ইন সিএসই", "১৮ জানুয়ারি", "মাস্টার্স"],
-      ["বুয়েট আইআইসিটি — এমএসসি ইন আইসিটি", "২২ জানুয়ারি", "মাস্টার্স"],
-    ],
-    live: { title: "এমএসসি ইন সিএসই ভর্তি — মডেল টেস্ট", meta: "শনিবার · সন্ধ্যা ৭টা · ১০০ নম্বর · ৬০ মিনিট" },
   },
 };
 
