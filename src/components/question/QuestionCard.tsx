@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Bubble, Mark } from "@/components/omr/Sheet";
 import { useProgress } from "@/components/study/ProgressProvider";
 import { CommentsPanel, ReportPanel } from "@/components/study/QuestionExtras";
 import { Html } from "@/components/ui/kit";
@@ -30,6 +31,7 @@ export function QuestionCard({
   anchor,
   extra,
   main = false,
+  explain = main,
 }: {
   q: Question;
   no: number;
@@ -45,11 +47,13 @@ export function QuestionCard({
   extra?: React.ReactNode;
   /** The question is the page itself: its text is the h1 and there is no "প্রশ্ন ১". */
   main?: boolean;
+  /** Explanation open from the start (public pages: it is part of the page's text). */
+  explain?: boolean;
 }) {
   const Title = main ? "h1" : "h3";
-  // null: not answered · "": answer shown without answering (not counted) · key: the learner's pick
+  // null: not answered, "": answer shown without answering (not counted), key: the learner's pick
   const [picked, setPicked] = useState<string | null>(null);
-  const [showExp, setShowExp] = useState(false);
+  const [showExp, setShowExp] = useState(explain);
   const { has, toggle } = useSaved();
   const { progress, answer, toggleDone } = useProgress();
   const saved = has(q.id);
@@ -76,7 +80,7 @@ export function QuestionCard({
   return (
     <article
       id={anchor}
-      className={`flex scroll-mt-28 flex-col gap-3.5 rounded-[20px] border bg-surface p-5 transition md:p-6 ${
+      className={`flex scroll-mt-28 flex-col gap-3.5 rounded-xl border bg-surface p-5 transition md:p-6 ${
         reading ? "border-navy shadow-card ring-2 ring-navy/15" : "border-line"
       }`}
     >
@@ -121,18 +125,13 @@ export function QuestionCard({
                 type="button"
                 onClick={() => pick(o.key)}
                 disabled={mode === "read" || picked !== null}
-                className={`flex min-h-[50px] w-full items-center gap-3 rounded-[14px] border px-3.5 py-2 text-left text-base disabled:cursor-default ${
+                className={`flex min-h-[50px] w-full items-center gap-3 rounded-lg border px-3.5 py-2 text-left text-base disabled:cursor-default ${
                   right ? "border-ok bg-ok-soft" : wrong ? "border-brand bg-brand-soft" : "border-line bg-surface enabled:hover:border-navy"
                 }`}
               >
-                <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] text-sm font-bold ${
-                    right ? "bg-ok text-white" : wrong ? "bg-brand text-white" : "bg-navy-soft text-navy"
-                  }`}
-                >
-                  {right ? <Icon name="check" size={16} stroke={3} /> : o.key}
-                </span>
+                <Bubble label={o.key} state={wrong ? "wrong" : right ? (picked === o.key ? "right" : "key") : "empty"} />
                 <Html html={o.text} className="min-w-0 flex-1" />
+                {(right || wrong) && <Mark good={right} size={20} />}
               </button>
             );
           })}
@@ -150,16 +149,16 @@ export function QuestionCard({
       )}
 
       {isMcq && q.explanation && reveal && showExp && (
-        <div className="rounded-[14px] bg-amber-soft px-4 py-3 text-[15px] leading-relaxed">
+        <div className="rounded-lg bg-amber-soft px-4 py-3 text-[15px] leading-relaxed">
           <strong className="text-amber">ব্যাখ্যা: </strong>
           <Html html={q.explanation} />
         </div>
       )}
 
       {!isMcq && open && (
-        <div className="rounded-[14px] bg-ok-soft px-4 py-3 text-[15px] leading-relaxed">
+        <div className="rounded-lg bg-ok-soft px-4 py-3 text-[15px] leading-relaxed">
           <strong className="mb-1 block text-ok">{q.type === "viva" ? "যেভাবে বলবেন:" : "উত্তর:"}</strong>
-          <Html html={q.answer || q.explanation} />
+          {q.answer || q.explanation ? <Html html={q.answer || q.explanation} /> : <span className="text-muted">এই প্রশ্নের উত্তর এখনো যোগ হয়নি।</span>}
         </div>
       )}
 

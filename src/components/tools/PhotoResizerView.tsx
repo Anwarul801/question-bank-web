@@ -174,7 +174,7 @@ export function PhotoResizerView({ kind }: { kind: "photo" | "signature" }) {
       <PageBody>
         <div className="mx-auto grid w-full max-w-[1000px] grid-cols-1 gap-5 lg:grid-cols-[1fr_360px]">
           <div className="flex flex-col gap-4">
-            <Seg labels={["ছবি · ৩০০×৩০০", "স্বাক্ষর · ৩০০×৮০"]} value={isPhoto ? 0 : 1} onChange={(i) => choose(i === 0 ? PHOTO : SIGNATURE)} />
+            <Seg labels={["ছবি, ৩০০×৩০০", "স্বাক্ষর, ৩০০×৮০"]} value={isPhoto ? 0 : 1} onChange={(i) => choose(i === 0 ? PHOTO : SIGNATURE)} />
 
             <div
               onDragOver={(e) => {
@@ -187,7 +187,7 @@ export function PhotoResizerView({ kind }: { kind: "photo" | "signature" }) {
                 setDrag(false);
                 take(e.dataTransfer.files?.[0]);
               }}
-              className={`relative flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-[24px] border-2 border-dashed p-6 transition ${drag ? "border-navy bg-navy-soft" : "border-line bg-surface"}`}
+              className={`relative flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed p-6 transition ${drag ? "border-navy bg-navy-soft" : "border-line bg-surface"}`}
             >
               {busy ? (
                 <div className="flex flex-col items-center gap-3 text-muted">
@@ -211,11 +211,11 @@ export function PhotoResizerView({ kind }: { kind: "photo" | "signature" }) {
                 </>
               ) : (
                 <div className="flex flex-col items-center gap-3 text-center text-muted">
-                  <span className="flex h-20 w-20 items-center justify-center rounded-3xl bg-bg">
+                  <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-bg">
                     <Icon name={isPhoto ? "user" : "pen"} size={38} />
                   </span>
                   <strong className="text-[17px] text-ink">ছবি এখানে টেনে আনুন বা নিচ থেকে বেছে নিন</strong>
-                  <span className="text-sm">JPG বা PNG · যেকোনো মাপের ছবি</span>
+                  <span className="text-sm">JPG বা PNG, যেকোনো মাপের ছবি</span>
                 </div>
               )}
             </div>
@@ -223,7 +223,7 @@ export function PhotoResizerView({ kind }: { kind: "photo" | "signature" }) {
             {error && <p className="rounded-2xl bg-brand-soft px-4 py-3 text-[15px] text-brand">{error}</p>}
 
             {!isPhoto && source && (
-              <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[18px] border border-line bg-surface px-4.5 py-3.5">
+              <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4.5 py-3.5">
                 <span className="font-semibold">সাদা-কালো ও পরিষ্কার করুন</span>
                 <input type="checkbox" checked={bw} onChange={(e) => setBw(e.target.checked)} className="peer sr-only" />
                 <span className="relative h-7 w-12 rounded-full bg-line transition peer-checked:bg-ok after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" />
@@ -256,7 +256,7 @@ export function PhotoResizerView({ kind }: { kind: "photo" | "signature" }) {
           </div>
 
           <aside className="flex flex-col gap-3 lg:sticky lg:top-24 lg:self-start">
-            <div className="flex flex-col gap-3 rounded-[20px] bg-navy-soft p-5 text-navy">
+            <div className="flex flex-col gap-3 rounded-xl bg-navy-soft p-5 text-navy">
               <strong className="text-[16px]">{isPhoto ? "আবেদনের ছবি" : "আবেদনের স্বাক্ষর"}</strong>
               <p className="text-[14.5px] font-medium leading-relaxed">
                 {isPhoto
@@ -264,7 +264,7 @@ export function PhotoResizerView({ kind }: { kind: "photo" | "signature" }) {
                   : "টেলিটকে আবেদনের স্বাক্ষর: ৩০০×৮০ পিক্সেল, সর্বোচ্চ ৬০ KB। সাদা কাগজে কালো কালিতে সই করে কাছ থেকে ছবি তুলুন।"}
               </p>
             </div>
-            <ul className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-surface p-5 text-[14px] leading-relaxed text-muted">
+            <ul className="flex flex-col gap-2.5 rounded-xl border border-line bg-surface p-5 text-[14px] leading-relaxed text-muted">
               <li className="flex gap-2.5">
                 <Icon name="check" size={17} className="mt-0.5 shrink-0 text-ok" stroke={2.6} />
                 ছবির মাঝখান থেকে ঠিক মাপে কেটে নেওয়া হয়।

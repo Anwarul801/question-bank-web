@@ -11,7 +11,7 @@ import { useAuth } from "./AuthProvider";
 export function AuthShell({ title, sub, points, extra, children }: { title: string; sub: string; points: string[]; extra?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="container-x flex flex-col gap-6 py-10 lg:flex-row lg:items-start">
-      <div className="relative flex flex-col gap-5 overflow-hidden rounded-[28px] bg-deep p-8 text-white lg:w-[440px] lg:shrink-0">
+      <div className="relative flex flex-col gap-5 overflow-hidden rounded-2xl bg-deep p-8 text-white lg:w-[440px] lg:shrink-0">
         <div aria-hidden="true" className="absolute -right-32 -top-40 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(76,150,220,.4),transparent_65%)]" />
         <h1 className="relative text-3xl font-bold leading-tight md:text-4xl">{title}</h1>
         <p className="relative text-[16px] leading-relaxed text-[#C9D8EA]">{sub}</p>
@@ -26,7 +26,7 @@ export function AuthShell({ title, sub, points, extra, children }: { title: stri
         {extra}
       </div>
       <div className="flex min-w-0 flex-1 justify-center">
-        <div className="flex w-full max-w-[520px] flex-col gap-5 rounded-[28px] border border-line bg-surface p-6 shadow-card md:p-9">{children}</div>
+        <div className="flex w-full max-w-[520px] flex-col gap-5 rounded-2xl border border-line bg-surface p-6 shadow-card md:p-9">{children}</div>
       </div>
     </section>
   );

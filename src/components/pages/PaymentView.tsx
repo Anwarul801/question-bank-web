@@ -98,7 +98,7 @@ function Status({ invoice }: { invoice: string }) {
   const waiting = !p || (p.status === "pending" && p.method !== "manual" && checks < MAX_CHECKS);
   if (waiting)
     return (
-      <div className="flex flex-col items-center gap-4 rounded-[24px] border border-line bg-surface px-6 py-16 text-center" role="status">
+      <div className="flex flex-col items-center gap-4 rounded-2xl border border-line bg-surface px-6 py-16 text-center" role="status">
         <span className="h-14 w-14 animate-spin rounded-full border-4 border-navy-soft border-t-navy" />
         <strong className="text-xl">পেমেন্ট যাচাই হচ্ছে…</strong>
         <span className="text-muted">কয়েক সেকেন্ড লাগতে পারে, পেজটি বন্ধ করবেন না।</span>
@@ -142,7 +142,7 @@ function Status({ invoice }: { invoice: string }) {
         <h2 className="text-[28px] font-bold">{title}</h2>
         <p className="leading-relaxed text-muted">{text}</p>
       </div>
-      <dl className="flex w-full flex-col rounded-[20px] border border-line bg-surface px-5 py-2 text-left">
+      <dl className="flex w-full flex-col rounded-xl border border-line bg-surface px-5 py-2 text-left">
         {rows
           .filter(([, v]) => v)
           .map(([k, v]) => (

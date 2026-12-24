@@ -438,14 +438,14 @@ export function QuestionBankView() {
         }
       >
         {offerLast && lastStudy && (
-          <div className="flex flex-wrap items-center gap-3 rounded-[20px] border border-navy/20 bg-navy-soft p-4">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-navy/20 bg-navy-soft p-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-navy text-surface">
               <Icon name="redo" size={20} />
             </span>
             <div className="flex min-w-0 flex-1 flex-col">
               <strong className="text-[15px]">যেখানে থেমেছিলেন</strong>
               <span className="truncate text-sm text-muted">
-                {lastStudy.label} · প্রশ্ন {bn(lastStudy.index + 1)}
+                {lastStudy.label}, প্রশ্ন {bn(lastStudy.index + 1)}
               </span>
             </div>
             <button type="button" onClick={() => applyLast(lastStudy)} className={btn.navy}>
@@ -458,14 +458,14 @@ export function QuestionBankView() {
         )}
 
         {/* My progress here */}
-        <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-4 md:flex-row md:items-center md:gap-5">
+        <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 md:flex-row md:items-center md:gap-5">
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <span className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
               <span className="font-semibold">
                 আপনার অগ্রগতি <span className="font-normal text-muted">· {topicRow?.name || (subjName ? subjName.name_bn || subjName.name : "সব বিষয়")}</span>
               </span>
               <span className="text-muted">
-                <strong className="text-ink">{bn(Math.min(scopeSeen, scopeTotal))}</strong>/{bn(scopeTotal)} পড়া · {bn(pct(scopeSeen, scopeTotal))}%
+                <strong className="text-ink">{bn(Math.min(scopeSeen, scopeTotal))}</strong>/{bn(scopeTotal)} পড়া, {bn(pct(scopeSeen, scopeTotal))}%
               </span>
             </span>
             <Bar value={pct(scopeSeen, scopeTotal)} />
@@ -521,7 +521,7 @@ export function QuestionBankView() {
                     type="button"
                     aria-pressed={mode === m}
                     onClick={() => setMode(m)}
-                    className={`h-[38px] rounded-[9px] px-3.5 text-sm font-semibold ${mode === m ? "bg-surface text-navy shadow-card" : "text-muted"}`}
+                    className={`h-[38px] rounded-lg px-3.5 text-sm font-semibold ${mode === m ? "bg-surface text-navy shadow-card" : "text-muted"}`}
                   >
                     {m === "read" ? "পড়ার মোড" : "প্র্যাকটিস মোড"}
                   </button>
@@ -537,7 +537,7 @@ export function QuestionBankView() {
                   type="button"
                   aria-pressed={show === v}
                   onClick={() => setShow(v)}
-                  className={`h-[38px] rounded-[9px] px-3.5 text-sm font-semibold ${show === v ? "bg-surface text-navy shadow-card" : "text-muted hover:text-ink"}`}
+                  className={`h-[38px] rounded-lg px-3.5 text-sm font-semibold ${show === v ? "bg-surface text-navy shadow-card" : "text-muted hover:text-ink"}`}
                 >
                   {t}
                 </button>
@@ -569,13 +569,13 @@ export function QuestionBankView() {
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
           <span>
-            দেখাচ্ছে: {[track.name, subjName ? subjName.name_bn || subjName.name : "সব বিষয়", topicRow?.name, subTopicName].filter(Boolean).join(" › ")} · {bn(total)}টি প্রশ্ন
-            {show === "unread" && list.length > 0 && ` · লোড হওয়া ${bn(list.length)}টির মধ্যে ${bn(shown.length)}টি পড়া হয়নি`}
-            {type === "mcq" && (mode === "read" ? " · সঠিক উত্তর সবুজ করে দেখানো আছে" : " · অপশনে চাপ দিয়ে উত্তর দিন")}
+            দেখাচ্ছে: {[track.name, subjName ? subjName.name_bn || subjName.name : "সব বিষয়", topicRow?.name, subTopicName].filter(Boolean).join(" › ")}, {bn(total)}টি প্রশ্ন
+            {show === "unread" && list.length > 0 && `, লোড হওয়া ${bn(list.length)}টির মধ্যে ${bn(shown.length)}টি পড়া হয়নি`}
+            {type === "mcq" && (mode === "read" ? ", সঠিক উত্তর সবুজ করে দেখানো আছে" : ", অপশনে চাপ দিয়ে উত্তর দিন")}
           </span>
           {mode === "practice" && type === "mcq" && (
             <strong className="text-ink">
-              উত্তর দিয়েছেন {bn(score.done)}টি · সঠিক {bn(score.right)}টি
+              উত্তর দিয়েছেন {bn(score.done)}টি, সঠিক {bn(score.right)}টি
             </strong>
           )}
         </div>
@@ -660,7 +660,7 @@ export function QuestionBankView() {
           </button>
         )}
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-deep p-6 text-white">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-deep p-6 text-white">
           <div className="flex flex-col gap-1">
             <strong className="text-lg">পড়া শেষ? এবার সময় ধরে নিজেকে যাচাই করুন</strong>
             <span className="text-sm text-[#C9D8EA]">{track.name} এর আসল পরীক্ষার মতো মডেল টেস্ট, নেগেটিভ মার্কিংসহ।</span>

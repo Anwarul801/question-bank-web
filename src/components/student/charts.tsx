@@ -102,12 +102,13 @@ export function ScoreTrend({ points, height = 230 }: { points: TrendPoint[]; hei
           <span className="flex items-center justify-between gap-2 text-muted">
             <span>{h.date}</span>
             <span className="font-bold text-ink">
-              {h.score} · {bn(Math.round(h.pct))}%
+              {h.score}, {bn(Math.round(h.pct))}%
             </span>
           </span>
         </div>
       )}
-      <table className="sr-only">
+      <div className="sr-only">
+      <table>
         <caption>পরীক্ষাভিত্তিক স্কোর</caption>
         <thead>
           <tr>
@@ -128,6 +129,7 @@ export function ScoreTrend({ points, height = 230 }: { points: TrendPoint[]; hei
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }
@@ -190,7 +192,7 @@ export function ActivityHeatmap({ days, now, weeks = 9 }: { days: string[]; now:
                   key={c.key}
                   role="gridcell"
                   aria-label={`${c.label}: ${c.future ? "" : c.on ? "পড়েছেন" : "পড়েননি"}`}
-                  onPointerEnter={() => !c.future && setTip(`${c.label} · ${c.on ? "পড়েছেন" : "পড়েননি"}`)}
+                  onPointerEnter={() => !c.future && setTip(`${c.label}, ${c.on ? "পড়েছেন" : "পড়েননি"}`)}
                   onPointerLeave={() => setTip(null)}
                   className={`aspect-square w-full max-w-[28px] rounded-[5px] ${c.future ? "bg-transparent" : c.on ? "bg-navy" : "bg-bg ring-1 ring-inset ring-line"} ${c.today ? "outline outline-2 outline-offset-1 outline-red" : ""}`}
                 />
@@ -240,13 +242,13 @@ export function MasteryBars({ rows }: { rows: MasteryRow[] }) {
                 <strong className="truncate font-semibold group-hover:text-navy">{r.name}</strong>
                 <span className="shrink-0 tabular-nums">
                   <strong>{bn(Math.round(cover * 100))}%</strong>
-                  <span className="text-xs text-muted"> · {bn(Math.min(r.seen, r.total))}/{bn(r.total)}</span>
+                  <span className="text-xs text-muted">, {bn(Math.min(r.seen, r.total))}/{bn(r.total)}</span>
                 </span>
               </span>
               <span className="relative h-2 overflow-hidden rounded-full bg-navy-soft" title={acc !== null ? `নির্ভুল ${bn(acc)}%` : undefined}>
                 <span className="absolute inset-y-0 left-0 rounded-full bg-navy transition-[width] duration-700" style={{ width: `${Math.max(cover * 100, cover > 0 ? 2 : 0)}%` }} />
               </span>
-              <span className="text-xs text-muted">{acc !== null ? `নির্ভুল ${bn(acc)}% · ${bn(r.answered)}টি উত্তর` : "এখনো উত্তর দেননি"}</span>
+              <span className="text-xs text-muted">{acc !== null ? `নির্ভুল ${bn(acc)}%, ${bn(r.answered)}টি উত্তর` : "এখনো উত্তর দেননি"}</span>
             </Link>
           </li>
         );

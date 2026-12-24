@@ -12,6 +12,7 @@ const GROUPS: { title: string; sub: string; items: Tool[] }[] = [
     title: "পড়ার পরিকল্পনা ও রিভিশন",
     sub: "কী পড়বেন, কতটুকু পড়বেন আর কোনটা আবার দেখবেন",
     items: [
+      { icon: "target", title: "এই পরীক্ষার প্রস্তুতি", sub: "পদের বিগত প্রশ্ন দেখে দিনভিত্তিক রুটিন আর মডেল টেস্ট", href: "/prep", badge: "নতুন" },
       { icon: "calendar", title: "স্টাডি প্ল্যানার", sub: "পরীক্ষার তারিখ দিন, প্রতিদিন কতটুকু পড়বেন জেনে নিন", href: "/tools/planner" },
       { icon: "cards", title: "ফ্ল্যাশকার্ড", sub: "লিখিত উত্তরের মূল পয়েন্ট কার্ডে কার্ডে মুখস্থ করুন", href: "/tools/flashcards" },
       { icon: "chart", title: "দুর্বল বিষয়", sub: "কোন বিষয়ে ভুল বেশি, কোনটা আগে পড়বেন", href: "/tools/weak" },
@@ -61,7 +62,7 @@ export function ToolsHubView() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="group relative flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5 text-ink transition hover:-translate-y-0.5 hover:border-navy hover:text-ink hover:shadow-lg"
+                  className="group relative flex flex-col gap-3 rounded-xl border border-line bg-surface p-5 text-ink transition hover:-translate-y-0.5 hover:border-navy hover:text-ink hover:shadow-lg"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone(n++)}`}>

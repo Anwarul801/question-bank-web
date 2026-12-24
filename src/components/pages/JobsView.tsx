@@ -41,7 +41,7 @@ export function JobsView() {
       <Column>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {TOOLS.map(([icon, label, href]) => (
-            <Link key={href} href={href} className="flex items-center gap-3 rounded-[18px] border border-line bg-surface p-3.5 text-ink hover:border-navy">
+            <Link key={href} href={href} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3.5 text-ink hover:border-navy">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-soft text-navy">
                 <Icon name={icon} size={19} />
               </span>
@@ -74,13 +74,13 @@ function Clash({ items }: { items: MyJob[] }) {
   const clashes = [...byDay.entries()].filter(([, v]) => v.length > 1);
   if (!clashes.length) return null;
   return (
-    <div role="alert" className="flex gap-3 rounded-[20px] bg-brand-soft p-4 text-brand">
+    <div role="alert" className="flex gap-3 rounded-xl bg-brand-soft p-4 text-brand">
       <Icon name="alert" size={22} className="shrink-0" />
       <div className="flex flex-col gap-1">
         <strong>একই দিনে একাধিক পরীক্ষা!</strong>
         {clashes.map(([day, titles]) => (
           <span key={day} className="text-sm">
-            {fmtDate(`${day}T12:00:00+06:00`, false)}: {titles.join(" · ")}
+            {fmtDate(`${day}T12:00:00+06:00`, false)}: {titles.join(", ")}
           </span>
         ))}
         <span className="text-[13px] opacity-80">সময় আর কেন্দ্র মিলিয়ে কোনটা দেবেন আগেই ঠিক করে নিন।</span>
@@ -160,7 +160,7 @@ function JobCard({ j, onChange, onRemove }: { j: MyJob; onChange: (j: MyJob) => 
   ];
 
   return (
-    <article className={`flex flex-col gap-4 rounded-[20px] border bg-surface p-5 ${closed ? "border-line opacity-90" : "border-line"}`}>
+    <article className={`flex flex-col gap-4 rounded-xl border bg-surface p-5 ${closed ? "border-line opacity-90" : "border-line"}`}>
       <div className="flex items-start gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <Link href={`/circulars/${c.slug}`} className="text-[17px] font-bold leading-snug text-ink">
@@ -179,7 +179,7 @@ function JobCard({ j, onChange, onRemove }: { j: MyJob; onChange: (j: MyJob) => 
         <div className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[15px] font-semibold ${days !== null && days <= 3 ? "bg-brand-soft text-brand" : "bg-amber-soft text-amber"}`}>
           <Icon name="clock" size={18} />
           <span className="flex-1">
-            {j.next.label}: {fmtDate(j.next.at)} · {timeLeft(j.next.at)}
+            {j.next.label}: {fmtDate(j.next.at)}, {timeLeft(j.next.at)}
           </span>
         </div>
       ) : (

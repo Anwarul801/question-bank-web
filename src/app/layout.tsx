@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   },
   description:
     "বিসিএস, ব্যাংক, আইটি, শিক্ষক নিয়োগ, সরকারি চাকরি আর বিশ্ববিদ্যালয় ভর্তির বিগত প্রশ্ন, বাংলায় ব্যাখ্যা, মডেল টেস্ট আর লাইভ পরীক্ষা। সম্পূর্ণ ফ্রি।",
+  // Search Console › HTML tag: only the code inside content="…"
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+  twitter: { card: "summary_large_image" },
   openGraph: { siteName: SITE.name, locale: "bn_BD", type: "website" },
 };
 

@@ -12,7 +12,7 @@ const TEXT = {
 export function AppPromo({ kind = "read", className = "" }: { kind?: keyof typeof TEXT; className?: string }) {
   const [title, text] = TEXT[kind];
   return (
-    <aside aria-label="অ্যাপ" className={`flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[20px] bg-deep p-4 text-white md:px-5 ${className}`}>
+    <aside aria-label="অ্যাপ" className={`flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl bg-deep p-4 text-white md:px-5 ${className}`}>
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
         <Icon name="download" size={20} />
       </span>

@@ -95,7 +95,7 @@ function Form() {
 
   return (
     <form onSubmit={send} className="flex flex-col gap-4">
-      <div className="relative flex items-center gap-4 overflow-hidden rounded-[24px] bg-deep p-6 text-white">
+      <div className="relative flex items-center gap-4 overflow-hidden rounded-2xl bg-deep p-6 text-white">
         <div className="flex flex-1 flex-col gap-1">
           <strong className="text-xl">পরীক্ষার প্রশ্ন শেয়ার করুন</strong>
           <span className="text-sm leading-relaxed text-[#C9D8EA]">আপনার পাঠানো প্রশ্নে হাজারো পরীক্ষার্থী উপকৃত হবে। যাচাইয়ের পর প্রতিটি নতুন প্রশ্নের জন্য পয়েন্ট পাবেন।</span>

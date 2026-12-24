@@ -126,7 +126,7 @@ export function PracticeView() {
           {qs === null ? (
             // ───── setup ─────
             <>
-              <div className="relative overflow-hidden rounded-[22px] bg-deep p-6 text-white">
+              <div className="relative overflow-hidden rounded-2xl bg-deep p-6 text-white">
                 <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/5" />
                 <div className="relative flex items-center gap-4">
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -139,7 +139,7 @@ export function PracticeView() {
 
               <AppPromo />
 
-              <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-surface p-5">
+              <div className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-5">
                 <ExamSelect />
                 {!subTopic && (
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -207,7 +207,7 @@ export function PracticeView() {
               </div>
             </>
           ) : total === 0 ? (
-            <div className="flex flex-col items-center gap-3 rounded-[20px] border border-dashed border-line bg-surface px-6 py-12 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-line bg-surface px-6 py-12 text-center">
               <strong className="text-lg">এখানে এখনো প্র্যাকটিসের প্রশ্ন নেই</strong>
               <span className="text-[15px] text-muted">অন্য বিষয় বা টপিক বেছে আবার চেষ্টা করুন।</span>
               <button type="button" onClick={reset} className={btn.ghost}>
@@ -217,7 +217,7 @@ export function PracticeView() {
           ) : finished ? (
             // ───── score ─────
             <>
-              <div className="relative overflow-hidden rounded-[22px] bg-deep p-6 text-white">
+              <div className="relative overflow-hidden rounded-2xl bg-deep p-6 text-white">
                 <div className="flex flex-col items-center gap-1 text-center">
                   <span className="text-sm text-white/70">{scope}</span>
                   <strong className="font-display text-5xl">{bn(percent)}%</strong>
@@ -257,7 +257,7 @@ export function PracticeView() {
               <h2 className="mt-2 text-lg font-bold">সব প্রশ্ন ও উত্তর</h2>
               {qs.map((q, i) => (
                 <div key={`r-${round}-${q.id}`} className="flex flex-col gap-1.5">
-                  <span className={`self-start rounded-md px-2 py-0.5 text-xs font-semibold ${q.id in res ? (res[q.id] ? "bg-ok-soft text-ok" : "bg-brand-soft text-brand") : "bg-bg text-muted"}`}>
+                  <span className={`self-start rounded-md px-2 py-0.5 text-xs font-semibold ${q.id in res ? (res[q.id] ? "bg-ok-soft text-ok" : "bg-brand-soft text-brand") : "bg-amber-soft text-amber"}`}>
                     {q.id in res ? (res[q.id] ? "সঠিক" : "ভুল") : "উত্তর দেননি"}
                   </span>
                   <QuestionCard q={q} no={i + 1} mode="read" />
@@ -267,11 +267,11 @@ export function PracticeView() {
           ) : (
             // ───── one question at a time ─────
             <>
-              <div className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-4">
+              <div className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                   <strong className="truncate">{scope}</strong>
                   <span className="text-muted">
-                    প্রশ্ন <strong className="text-ink">{bn(at + 1)}</strong>/{bn(total)} · সঠিক <strong className="text-ok">{bn(right)}</strong> · ভুল{" "}
+                    প্রশ্ন <strong className="text-ink">{bn(at + 1)}</strong>/{bn(total)}, সঠিক <strong className="text-ok">{bn(right)}</strong>, ভুল{" "}
                     <strong className="text-brand">{bn(wrong)}</strong>
                   </span>
                 </div>

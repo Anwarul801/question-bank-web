@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { PhotoResizerView } from "@/components/tools/PhotoResizerView";
 import { Skeleton } from "@/components/ui/kit";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/tools/photo" },
   title: "টেলিটক আবেদনের ছবি ও স্বাক্ষর রিসাইজ",
   description: "সরকারি চাকরির টেলিটক আবেদনের মাপে ছবি (৩০০×৩০০, ১০০KB) ও স্বাক্ষর (৩০০×৮০, ৬০KB) বানান। ছবি আপনার ব্রাউজারেই তৈরি হয়, কোথাও আপলোড হয় না।",
 };

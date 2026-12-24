@@ -4,7 +4,7 @@ import { laravelPath, signHeaders, websiteHeaders } from "./sign";
 import type { CircularDetail, PastExamDetail, Question } from "./types";
 
 /** Server-side GET with the app signature. Returns null on any failure (the page shows "not found"). */
-async function signedGet<T>(rel: string): Promise<T | null> {
+export async function signedGet<T>(rel: string): Promise<T | null> {
   try {
     const res = await fetch(`${API_URL}/${rel}`, {
       headers: { Accept: "application/json", "X-Device-Id": "web-server", ...websiteHeaders(), ...signHeaders(laravelPath(rel.split("?")[0])) },

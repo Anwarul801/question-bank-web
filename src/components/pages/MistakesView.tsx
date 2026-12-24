@@ -23,11 +23,11 @@ export function MistakesView() {
         const left = list.filter((q) => progress.answers[q.id] === false).length;
         return (
           <div className="grid grid-cols-2 gap-3">
-            <div className="flex flex-col gap-0.5 rounded-[20px] border border-line bg-surface p-4">
+            <div className="flex flex-col gap-0.5 rounded-xl border border-line bg-surface p-4">
               <span className="text-sm text-muted">এখনো ভুল</span>
               <strong className="font-display text-3xl text-brand">{bn(left)}</strong>
             </div>
-            <div className="flex flex-col gap-0.5 rounded-[20px] border border-line bg-surface p-4">
+            <div className="flex flex-col gap-0.5 rounded-xl border border-line bg-surface p-4">
               <span className="text-sm text-muted">এবার ঠিক হয়েছে</span>
               <strong className="font-display text-3xl text-ok">{bn(fixed)}</strong>
             </div>

@@ -97,7 +97,7 @@ export function TypingTestView() {
           </Hero>
 
           <div
-            className={`select-none rounded-[20px] border border-line bg-surface p-5 text-[19px] leading-[2] md:p-6 md:text-[21px] ${bangla ? "" : "font-mono tracking-wide"}`}
+            className={`select-none rounded-xl border border-line bg-surface p-5 text-[19px] leading-[2] md:p-6 md:text-[21px] ${bangla ? "" : "font-mono tracking-wide"}`}
             onClick={() => box.current?.focus()}
           >
             {passage.split("").map((ch, i) => {
@@ -125,13 +125,13 @@ export function TypingTestView() {
             spellCheck={false}
             lang={bangla ? "bn" : "en"}
             placeholder={started ? "" : "এখানে টাইপ শুরু করলেই ঘড়ি চালু হবে…"}
-            className="w-full resize-none rounded-[20px] border border-line bg-surface p-5 text-[18px] leading-relaxed outline-none focus:border-navy disabled:opacity-70"
+            className="w-full resize-none rounded-xl border border-line bg-surface p-5 text-[18px] leading-relaxed outline-none focus:border-navy disabled:opacity-70"
           />
 
           {finished && (
-            <div className={`flex flex-col items-center gap-1.5 rounded-[20px] p-5 text-center ${good ? "bg-ok-soft text-ok" : "bg-amber-soft text-amber"}`}>
+            <div className={`flex flex-col items-center gap-1.5 rounded-xl p-5 text-center ${good ? "bg-ok-soft text-ok" : "bg-amber-soft text-amber"}`}>
               <strong className="text-lg">
-                আপনার গতি {bn(wpm)} শব্দ/মিনিট · নির্ভুলতা {bn(acc)}%
+                আপনার গতি {bn(wpm)} শব্দ/মিনিট, নির্ভুলতা {bn(acc)}%
               </strong>
               <span className="text-[15px]">{good ? "চমৎকার! অফিস সহায়ক / কম্পিউটার অপারেটর পরীক্ষার জন্য ভালো গতি।" : "আরও অনুশীলন দরকার। প্রতিদিন ১০ মিনিট টাইপ করুন।"}</span>
             </div>

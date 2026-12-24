@@ -51,14 +51,14 @@ function Subs() {
   if (!items) return <Skeleton rows={2} />;
   return (
     <>
-      <div className={`flex items-center gap-4 rounded-[24px] p-6 ${user?.is_premium ? "bg-deep text-white" : "border border-line bg-surface"}`}>
+      <div className={`flex items-center gap-4 rounded-2xl p-6 ${user?.is_premium ? "bg-deep text-white" : "border border-line bg-surface"}`}>
         <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${user?.is_premium ? "bg-white/10 text-[#FFC56B]" : "bg-amber-soft text-amber"}`}>
           <Icon name="star" size={28} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col">
           <strong className="text-xl">{user?.is_premium ? "প্রিমিয়াম চালু আছে" : "ফ্রি প্ল্যান"}</strong>
           <span className={`text-sm ${user?.is_premium ? "text-[#C9D8EA]" : "text-muted"}`}>
-            {user?.subscriptions.length ? user.subscriptions.map((s) => `${s.package} · ${fmtDate(s.ends_at, false)} পর্যন্ত`).join(" · ") : "প্রিমিয়াম নিলে বিজ্ঞাপন ছাড়া পড়া আর বিস্তারিত রিপোর্ট।"}
+            {user?.subscriptions.length ? user.subscriptions.map((s) => `${s.package}, ${fmtDate(s.ends_at, false)} পর্যন্ত`).join(", ") : "প্রিমিয়াম নিলে বিজ্ঞাপন ছাড়া পড়া আর বিস্তারিত রিপোর্ট।"}
           </span>
         </div>
         {!user?.is_premium && (
@@ -73,7 +73,7 @@ function Subs() {
         items.map((s) => {
           const [label, tone] = STATE[s.state] ?? [s.state, "muted"];
           return (
-            <article key={s.id} className={`flex items-center gap-4 rounded-[20px] border p-5 ${s.state === "active" ? "border-ok bg-ok-soft/40" : "border-line bg-surface"}`}>
+            <article key={s.id} className={`flex items-center gap-4 rounded-xl border p-5 ${s.state === "active" ? "border-ok bg-ok-soft/40" : "border-line bg-surface"}`}>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-soft text-amber">
                 <Icon name="star" size={22} />
               </span>
@@ -81,7 +81,7 @@ function Subs() {
                 <strong className="text-[17px]">{s.package ?? "প্যাকেজ"}</strong>
                 <span className="text-sm text-muted">
                   {fmtDate(s.starts_at, false)} – {fmtDate(s.ends_at, false)}
-                  {s.ad_free ? " · বিজ্ঞাপন ছাড়া" : ""}
+                  {s.ad_free ? ", বিজ্ঞাপন ছাড়া" : ""}
                 </span>
               </span>
               <Pill tone={tone}>{label}</Pill>
@@ -99,7 +99,7 @@ function Payments() {
     <>
       {p.error && <ErrorBox text={p.error} onRetry={p.retry} />}
       {p.items.length > 0 && (
-        <div className="overflow-hidden rounded-[20px] border border-line bg-surface">
+        <div className="overflow-hidden rounded-xl border border-line bg-surface">
           {p.items.map((x) => {
             const [label, tone] = PAY[x.status] ?? [x.status, "muted"];
             return (
@@ -109,10 +109,10 @@ function Payments() {
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
                   <strong className="truncate">
-                    {x.package ?? "প্যাকেজ"} · {money(x.payable)}
+                    {x.package ?? "প্যাকেজ"}, {money(x.payable)}
                   </strong>
                   <span className="truncate text-[13px] text-muted">
-                    {x.invoice} · {fmtDate(x.created_at)}
+                    {x.invoice}, {fmtDate(x.created_at)}
                   </span>
                 </span>
                 <Pill tone={tone}>{label}</Pill>

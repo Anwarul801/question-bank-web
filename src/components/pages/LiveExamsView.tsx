@@ -46,14 +46,14 @@ function TodayCard({ e, onChange }: { e: ExamCard; onChange: () => void }) {
   };
 
   return (
-    <div className="flex flex-col gap-4 rounded-[24px] bg-brand-soft p-6 md:p-7">
+    <div className="flex flex-col gap-4 rounded-2xl bg-brand-soft p-6 md:p-7">
       <span className="flex items-center gap-1.5 self-start rounded-full bg-surface px-3 py-1 text-[13px] font-bold text-brand">
         <span className="h-2 w-2 rounded-full bg-brand" />
         {running ? "এখন চলছে" : "পরের লাইভ পরীক্ষা"}
       </span>
       <h2 className="font-display text-2xl font-bold leading-snug md:text-3xl">{e.title}</h2>
       <span className="text-[15px] text-muted">
-        {fmtDate(e.starts_at)} · {examMeta(e)} · মেরিট লিস্টসহ
+        {fmtDate(e.starts_at)}, {examMeta(e)}, মেরিট লিস্টসহ
       </span>
       {!running && (
         <div className="flex gap-2" role="timer" aria-label="শুরু হতে বাকি">
@@ -164,7 +164,7 @@ export function LiveExamsView() {
           <div className="flex flex-col gap-3">
             {tab === 0 && <h2 className="text-xl font-bold">এরপরের পরীক্ষাগুলো</h2>}
             {rest.map((e) => (
-              <Link key={e.id} href={`/exams/${e.id}`} className="flex items-center gap-4 rounded-[20px] border border-line bg-surface p-4 hover:border-navy/40">
+              <Link key={e.id} href={`/exams/${e.id}`} className="flex items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:border-navy/40">
                 <span className="flex w-[74px] shrink-0 flex-col items-center rounded-xl bg-navy-soft py-2 text-navy">
                   <strong className="text-sm">{fmtDate(e.starts_at, false)}</strong>
                   <span className="text-xs">{e.starts_at ? new Date(e.starts_at).toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Dhaka" }) : ""}</span>
@@ -189,10 +189,10 @@ export function LiveExamsView() {
               ))}
             </div>
             {past && (
-              <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5">
+              <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
                 <h2 className="text-xl font-bold">{past.title}</h2>
                 <span className="text-[13px] text-muted">
-                  {fmtDate(past.starts_at)} · {board ? `${bn(board.participants)} জন পরীক্ষার্থী` : examMeta(past)}
+                  {fmtDate(past.starts_at)}, {board ? `${bn(board.participants)} জন পরীক্ষার্থী` : examMeta(past)}
                 </span>
                 {board && !board.published && <p className="text-[15px] text-muted">মেধাতালিকা এখনো প্রকাশ হয়নি।</p>}
                 {board?.published && (
@@ -222,7 +222,7 @@ export function LiveExamsView() {
                 )}
                 {board?.me && (
                   <p className="font-semibold text-navy">
-                    আপনার অবস্থান: {bn(board.me.rank)} · নম্বর {bn(board.me.score)}
+                    আপনার অবস্থান: {bn(board.me.rank)}, নম্বর {bn(board.me.score)}
                   </p>
                 )}
                 {!user && (

@@ -112,7 +112,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   return (
     <section aria-label={title} className="flex flex-col gap-2">
       <h2 className="px-1 text-[13px] font-extrabold tracking-wide text-muted">{title}</h2>
-      <div className="flex flex-col divide-y divide-line overflow-hidden rounded-[20px] border border-line bg-surface">{children}</div>
+      <div className="flex flex-col divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">{children}</div>
     </section>
   );
 }
@@ -220,9 +220,9 @@ export function AccountView() {
         {/* left: who, plan, track */}
         <div className={`flex flex-col gap-4 ${inShell ? "2xl:w-[340px] 2xl:shrink-0" : "lg:sticky lg:top-24 lg:w-[360px] lg:shrink-0"}`}>
           {!ready ? (
-            <div className="h-56 animate-pulse rounded-[24px] border border-line bg-surface" />
+            <div className="h-56 animate-pulse rounded-2xl border border-line bg-surface" />
           ) : user ? (
-            <Link href="/account/profile" className={`relative flex-col gap-5 overflow-hidden rounded-[24px] bg-deep p-6 text-white hover:text-white ${inShell ? "flex lg:hidden" : "flex"}`}>
+            <Link href="/account/profile" className={`relative flex-col gap-5 overflow-hidden rounded-2xl bg-deep p-6 text-white hover:text-white ${inShell ? "flex lg:hidden" : "flex"}`}>
               <div aria-hidden="true" className="absolute -right-24 -top-28 h-[280px] w-[280px] rounded-full bg-[radial-gradient(circle,rgba(76,150,220,.45),transparent_65%)]" />
               <div className="relative flex items-center gap-4">
                 <Avatar src={user.avatar} name={user.name} size={64} className="border-2 border-white/80" />
@@ -245,7 +245,7 @@ export function AccountView() {
               </div>
             </Link>
           ) : (
-            <div className="flex flex-col gap-4 rounded-[24px] border border-line bg-surface p-6">
+            <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6">
               <div className="flex items-center gap-4">
                 <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-navy-soft text-navy">
                   <Icon name="user" size={30} />
@@ -267,29 +267,29 @@ export function AccountView() {
           )}
 
           {user && !user.email_verified && (
-            <Link href="/account/profile" className="flex items-center gap-3 rounded-[20px] bg-amber-soft px-4 py-3.5 font-semibold text-amber hover:text-amber">
+            <Link href="/account/profile" className="flex items-center gap-3 rounded-xl bg-amber-soft px-4 py-3.5 font-semibold text-amber hover:text-amber">
               <Icon name="mail" size={20} />
-              <span className="flex-1">ই-মেইল যাচাই করা হয়নি · এখন করুন</span>
+              <span className="flex-1">ই-মেইল যাচাই করা হয়নি, এখন করুন</span>
               <Icon name="chevRight" size={18} />
             </Link>
           )}
 
           {user && (
-            <Link href={user.is_premium ? "/account/subscriptions" : "/pricing"} className="flex items-center gap-3 rounded-[20px] border border-line bg-surface p-4 text-ink hover:border-navy">
+            <Link href={user.is_premium ? "/account/subscriptions" : "/pricing"} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-4 text-ink hover:border-navy">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-soft text-amber">
                 <Icon name="star" size={22} />
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
                 <strong>{user.is_premium ? "প্রিমিয়াম চালু আছে" : "প্রিমিয়াম নিন"}</strong>
                 <span className="text-[13px] text-muted">
-                  {user.subscriptions.length ? user.subscriptions.map((s) => `${s.package} · ${fmtDate(s.ends_at, false)} পর্যন্ত`).join(" · ") : "বিজ্ঞাপন ছাড়া পড়া, অফলাইন ডাউনলোড আর বিস্তারিত রিপোর্ট"}
+                  {user.subscriptions.length ? user.subscriptions.map((s) => `${s.package}, ${fmtDate(s.ends_at, false)} পর্যন্ত`).join(", ") : "বিজ্ঞাপন ছাড়া পড়া, অফলাইন ডাউনলোড আর বিস্তারিত রিপোর্ট"}
                 </span>
               </span>
               <Icon name="chevRight" size={18} className="text-muted" />
             </Link>
           )}
 
-          <div className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-4">
+          <div className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4">
             <span className="text-[13px] text-muted">প্রস্তুতির ট্র্যাক: <strong className="text-ink">{track.name}</strong></span>
             <ExamSelect />
           </div>
@@ -297,7 +297,7 @@ export function AccountView() {
 
         {/* right: quick grid + every page */}
         <div className="flex min-w-0 flex-1 flex-col gap-6">
-          <nav aria-label="দ্রুত লিংক" className="grid grid-cols-4 gap-2 rounded-[24px] border border-line bg-surface p-3 sm:grid-cols-8">
+          <nav aria-label="দ্রুত লিংক" className="grid grid-cols-4 gap-2 rounded-2xl border border-line bg-surface p-3 sm:grid-cols-8">
             {QUICK.map(([icon, title, href], i) => (
               <Link key={href} href={href} className="flex flex-col items-center gap-2 rounded-2xl px-1 py-3 text-center text-ink transition hover:bg-bg">
                 <span className={`relative flex h-12 w-12 items-center justify-center rounded-2xl ${tone(i)}`}>
@@ -348,7 +348,7 @@ export function AccountView() {
               )}
             </Group>
           </div>
-          <p className="text-center text-xs text-muted">ABC Question Bank · চাকরির প্রস্তুতি, এক জায়গায়</p>
+          <p className="text-center text-xs text-muted">ABC Question Bank, চাকরির প্রস্তুতি, এক জায়গায়</p>
         </div>
       </div>
     </div>

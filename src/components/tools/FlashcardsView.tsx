@@ -19,7 +19,7 @@ export function FlashcardsView() {
             icon="cards"
             sub={'সামনে প্রশ্ন, উল্টালে মূল পয়েন্ট। "জানি" চাপলে কার্ড পরে আসবে, "আবার দেখব" চাপলে একটু পরেই আবার আসবে।'}
           />
-          <div className="rounded-[20px] border border-line bg-surface p-4.5">
+          <div className="rounded-xl border border-line bg-surface p-4.5">
             <ExamSelect />
           </div>
           <SectionTitle>বিষয় বেছে নিন</SectionTitle>

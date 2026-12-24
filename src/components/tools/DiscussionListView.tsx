@@ -60,7 +60,7 @@ export function DiscussionListView() {
           </FilterAside>
         }
       >
-        <div className="flex items-start gap-3 rounded-[20px] bg-navy-soft p-4.5 text-navy">
+        <div className="flex items-start gap-3 rounded-xl bg-navy-soft p-4.5 text-navy">
           <Icon name="chat" size={22} className="mt-0.5 shrink-0" />
           <p className="text-[15px] leading-relaxed">পরীক্ষা দিয়ে এসেছেন? প্রশ্নপত্রটি বেছে নিন: সব উত্তর ও ব্যাখ্যা দেখবেন, নিজের দাগানো উত্তর বসিয়ে সম্ভাব্য নম্বরও জানবেন।</p>
         </div>
@@ -83,7 +83,7 @@ export function DiscussionListView() {
                 href={`/discussion/${e.id}`}
                 icon="chat"
                 title={e.title}
-                sub={[e.institution?.short_name || e.institution?.name, e.year ? bn(e.year) : null, `${bn(e.questions_count ?? 0)} প্রশ্ন`].filter(Boolean).join(" · ")}
+                sub={[e.institution?.short_name || e.institution?.name, e.year ? bn(e.year) : null, `${bn(e.questions_count ?? 0)} প্রশ্ন`].filter(Boolean).join(", ")}
               />
             ))}
           </div>

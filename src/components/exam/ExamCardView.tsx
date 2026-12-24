@@ -11,7 +11,7 @@ export function examMeta(e: ExamCard) {
     `${bn(e.total_marks)} নম্বর`,
     `${bn(e.duration_minutes)} মিনিট`,
     e.negative_mark ? `নেগেটিভ ${bn(e.negative_mark)}` : "নেগেটিভ নেই",
-  ].join(" · ");
+  ].join(", ");
 }
 
 export const fmtDate = (iso: string | null | undefined, withTime = true) =>
@@ -26,7 +26,7 @@ export const fmtDate = (iso: string | null | undefined, withTime = true) =>
 
 export function ExamCardView({ e, cta = "শুরু করুন" }: { e: ExamCard; cta?: string }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5">
+    <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
       <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
         <span className="rounded-md bg-navy-soft px-2 py-0.5 text-navy">{KIND[e.mode] ?? e.mode}</span>
         {e.access === "premium" && <span className="rounded-md bg-amber-soft px-2 py-0.5 text-amber">প্রিমিয়াম</span>}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LevelPill, LEVELS, PART_COLORS, PercentRing, SectionBar, StudyLinks } from "@/components/study/syllabus";
 import { Icon } from "@/components/ui/Icon";
-import { Chip, Empty, ErrorBox, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
+import { btn, Chip, Empty, ErrorBox, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
 import { api } from "@/lib/client";
 import type { OfficialSyllabus, SyllabusDetail, SyllabusSubject, SyllabusTopic } from "@/lib/types";
@@ -53,12 +53,18 @@ export function SyllabusView({ id, post, title }: { id: string; post?: string | 
       <PageHead
         icon="chart"
         title={name}
-        sub={data?.post ? `${data.post.track} · পদভিত্তিক সিলেবাস ও প্রশ্ন বিশ্লেষণ` : "সিলেবাস ও প্রশ্ন বিশ্লেষণ"}
+        sub={data?.post ? `${data.post.track}: পদভিত্তিক সিলেবাস ও প্রশ্ন বিশ্লেষণ` : "সিলেবাস ও প্রশ্ন বিশ্লেষণ"}
         action={
-          <Link href="/syllabus" className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-surface px-4 font-semibold">
-            <Icon name="chevLeft" size={18} stroke={2.4} />
-            সব পদ
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            {ranked && id !== "all" && (
+              <Link href={`/prep?track=${id}${post ? `&post=${post}` : ""}`} className={btn.primary}>
+                রুটিন ও মডেল টেস্ট
+              </Link>
+            )}
+            <Link href="/syllabus" className={btn.ghost}>
+              সব পদ
+            </Link>
+          </div>
         }
       />
       <PageBody>
@@ -85,7 +91,7 @@ export function SyllabusView({ id, post, title }: { id: string; post?: string | 
                 </p>
               ) : (
                 <>
-                  <div className="relative overflow-hidden rounded-[22px] bg-deep p-6 text-white">
+                  <div className="relative overflow-hidden rounded-2xl bg-deep p-6 text-white">
                     <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-14 h-44 w-44 rounded-full bg-white/5" />
                     <strong className="relative block text-lg">{official ? "বিগত প্রশ্নে কোন অংশ থেকে কত এসেছে" : "প্রশ্ন কোন অংশ থেকে আসে"}</strong>
                     <span className="relative mt-0.5 block text-sm text-white/75">
@@ -126,7 +132,7 @@ export function SyllabusView({ id, post, title }: { id: string; post?: string | 
 function Official({ o, name, ranked }: { o: OfficialSyllabus; name: string | null; ranked: boolean }) {
   return (
     <section className="flex flex-col gap-3">
-      <div className="rounded-[22px] bg-[#0F5132] p-6 text-white">
+      <div className="rounded-2xl bg-[#0F5132] p-6 text-white">
         <div className="flex items-center gap-2">
           <Icon name="shield" size={20} />
           <div className="flex min-w-0 flex-1 flex-col">
@@ -141,7 +147,7 @@ function Official({ o, name, ranked }: { o: OfficialSyllabus; name: string | nul
       </div>
       <div className="grid gap-3 md:grid-cols-2">
         {o.parts.map((p, i) => (
-          <div key={`${p.title}-${i}`} className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-surface p-4">
+          <div key={`${p.title}-${i}`} className="flex flex-col gap-2.5 rounded-xl border border-line bg-surface p-4">
             <div className="flex items-start gap-2.5">
               <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ background: PART_COLORS[i % PART_COLORS.length] }} />
               <strong className="min-w-0 flex-1 text-[15px] leading-snug">{p.title}</strong>
@@ -188,7 +194,7 @@ function Subject({
   const isOpen = open.has(key);
   const topics = s.topics.filter((t) => !importantOnly || t.level === "high");
   return (
-    <div className={`overflow-hidden rounded-[20px] border bg-surface transition ${isOpen ? "border-navy/40 shadow-card" : "border-line"}`}>
+    <div className={`overflow-hidden rounded-xl border bg-surface transition ${isOpen ? "border-navy/40 shadow-card" : "border-line"}`}>
       <button type="button" aria-expanded={isOpen} onClick={() => toggle(key)} className="flex w-full items-center gap-3 p-4 text-left">
         {ranked ? (
           <PercentRing value={s.percent} />
@@ -204,7 +210,7 @@ function Subject({
               ? `${bn(topics.length)}টি টপিক`
               : s.count === 0
                 ? "এই পদের প্রশ্নপত্রে এখনো আসেনি"
-                : `${bn(s.count)}টি প্রশ্ন · ${bn(s.papers)}টি প্রশ্নপত্রে · ${bn(topics.length)}টি টপিক`}
+                : `${bn(s.count)}টি প্রশ্ন, ${bn(s.papers)}টি প্রশ্নপত্রে, ${bn(topics.length)}টি টপিক`}
           </span>
         </span>
         {ranked && s.count > 0 && <LevelPill level={s.level} />}
@@ -241,7 +247,7 @@ function Topic({ s, t, ranked, open, toggle }: { s: SyllabusSubject; t: Syllabus
             {ranked && <LevelPill level={t.level} />}
             {t.count > 0 && (
               <span className="text-xs text-muted">
-                {bn(t.papers)}টি প্রশ্নপত্রে ({bn(t.paper_percent)}%) · {bn(t.count)}টি প্রশ্ন
+                {bn(t.papers)}টি প্রশ্নপত্রে ({bn(t.paper_percent)}%), {bn(t.count)}টি প্রশ্ন
               </span>
             )}
           </span>
@@ -264,12 +270,12 @@ function Topic({ s, t, ranked, open, toggle }: { s: SyllabusSubject; t: Syllabus
                       <span className="text-[14px]">{st.name}</span>
                       {ranked && (
                         <span className="text-[11.5px] text-muted">
-                          {st.count > 0 ? `${label} · ${bn(st.papers)}টি প্রশ্নপত্রে · ${bn(st.count)}টি প্রশ্ন` : label}
+                          {st.count > 0 ? `${label}, ${bn(st.papers)}টি প্রশ্নপত্রে, ${bn(st.count)}টি প্রশ্ন` : label}
                         </span>
                       )}
                     </Link>
                     <Link
-                      href={`/practice?${q}&count=20&start=1&title=${encodeURIComponent(`টেস্ট · ${st.name}`)}`}
+                      href={`/practice?${q}&count=20&start=1&title=${encodeURIComponent(`টেস্ট, ${st.name}`)}`}
                       title="টেস্ট দিন"
                       aria-label={`${st.name}: টেস্ট দিন`}
                       className="flex h-9 w-9 items-center justify-center rounded-full text-navy hover:bg-surface"

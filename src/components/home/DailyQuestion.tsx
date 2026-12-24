@@ -19,9 +19,8 @@ export function DailyQuestion() {
   if (!q && !loading) return null;
 
   return (
-    <section className="container-x flex flex-wrap items-center gap-12 pt-24">
+    <section className="reveal container-x flex flex-wrap items-center gap-12 pt-24">
       <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4.5">
-        <span className="self-start rounded-full bg-brand-soft px-3.5 py-1 text-[13px] font-bold text-brand">এখনই চেষ্টা করুন</span>
         <h2 className="text-3xl font-bold leading-tight md:text-[40px]">
           উত্তরের সাথে
           <br />
@@ -80,10 +79,10 @@ function Card({ q }: { q: Question }) {
 
   const tool = "flex h-11 w-11 items-center justify-center rounded-xl border";
   return (
-    <div className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-7 shadow-card">
+    <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-7 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="rounded-full bg-navy-soft px-3 py-1 text-[13px] font-bold text-navy">আজকের প্রশ্ন</span>
-        <span className="text-[13px] text-muted">{[q.subject?.name, q.topic?.name].filter(Boolean).join(" · ")}</span>
+        <span className="text-[13px] text-muted">{[q.subject?.name, q.topic?.name].filter(Boolean).join(", ")}</span>
       </div>
       <Html html={q.text} className="text-[21px] font-semibold leading-normal" />
       {q.image && (
@@ -100,12 +99,12 @@ function Card({ q }: { q: Question }) {
               type="button"
               onClick={() => pick(o.key)}
               disabled={answered}
-              className={`flex min-h-[54px] w-full items-center gap-3.5 rounded-[14px] border px-3.5 py-2 text-left text-base transition ${
+              className={`flex min-h-[54px] w-full items-center gap-3.5 rounded-lg border px-3.5 py-2 text-left text-base transition ${
                 ok ? "border-ok bg-ok-soft" : wrong ? "border-brand bg-brand-soft" : "border-line bg-surface enabled:hover:border-navy"
               }`}
             >
               <span
-                className={`flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[10px] font-bold ${
+                className={`flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg font-bold ${
                   ok ? "bg-ok text-white" : wrong ? "bg-brand text-white" : "bg-navy-soft text-navy"
                 }`}
               >
@@ -118,7 +117,7 @@ function Card({ q }: { q: Question }) {
       </div>
       <div aria-live="polite">
         {answered ? (
-          <div className="rounded-[14px] bg-ok-soft px-4 py-3.5 text-[15px] leading-relaxed">
+          <div className="rounded-lg bg-ok-soft px-4 py-3.5 text-[15px] leading-relaxed">
             {right && (
               <div className="flex flex-wrap gap-1 font-bold text-ok">
                 সঠিক উত্তর: ({LETTER[right.key] ?? right.key}) <Html html={right.text} />

@@ -142,7 +142,7 @@ export function FlashcardDeckView({ subjectId, name }: { subjectId: number; name
     );
   else if (deck.queue.length === 0)
     body = (
-      <div className="flex flex-col items-center gap-3 rounded-[24px] border border-line bg-surface px-6 py-14 text-center">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface px-6 py-14 text-center">
         <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-soft text-amber">
           <Icon name="trophy" size={40} />
         </span>
@@ -188,7 +188,7 @@ export function FlashcardDeckView({ subjectId, name }: { subjectId: number; name
             className={`relative grid min-h-[360px] transition-transform duration-500 [transform-style:preserve-3d] ${back ? "[transform:rotateY(180deg)]" : ""}`}
           >
             {/* front */}
-            <div className="col-start-1 row-start-1 flex flex-col gap-4 rounded-[26px] bg-linear-to-br from-[#124E84] to-deep p-6 text-white shadow-xl [backface-visibility:hidden] md:p-8">
+            <div className="col-start-1 row-start-1 flex flex-col gap-4 rounded-2xl bg-linear-to-br from-[#124E84] to-deep p-6 text-white shadow-xl [backface-visibility:hidden] md:p-8">
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold">প্রশ্ন</span>
                 {dots(true)}
@@ -196,10 +196,10 @@ export function FlashcardDeckView({ subjectId, name }: { subjectId: number; name
               <div className="flex flex-1 items-center text-[20px] font-semibold leading-relaxed md:text-[22px]">
                 <Html html={card.text} />
               </div>
-              <span className="text-center text-[13px] text-white/65">উত্তর দেখতে কার্ডে চাপুন · Space</span>
+              <span className="text-center text-[13px] text-white/65">উত্তর দেখতে কার্ডে চাপুন, Space</span>
             </div>
             {/* back */}
-            <div className="col-start-1 row-start-1 flex flex-col gap-4 overflow-auto rounded-[26px] border border-line bg-surface p-6 shadow-xl [backface-visibility:hidden] [transform:rotateY(180deg)] md:p-8">
+            <div className="col-start-1 row-start-1 flex flex-col gap-4 overflow-auto rounded-2xl border border-line bg-surface p-6 shadow-xl [backface-visibility:hidden] [transform:rotateY(180deg)] md:p-8">
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-ok-soft px-3 py-1 text-[13px] font-bold text-ok">মূল পয়েন্ট</span>
                 {dots(false)}
@@ -225,7 +225,7 @@ export function FlashcardDeckView({ subjectId, name }: { subjectId: number; name
             <Icon name="check" size={18} stroke={2.6} /> জানি
           </button>
         </div>
-        <p className="text-center text-[12.5px] text-muted">কিবোর্ডে: Space উল্টায় · → জানি · ← আবার দেখব</p>
+        <p className="text-center text-[12.5px] text-muted">কিবোর্ডে: Space উল্টায়, → জানি, ← আবার দেখব</p>
       </div>
     );
   }

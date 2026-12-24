@@ -35,7 +35,7 @@ export function DeleteAccountView() {
 
   return (
     <div className="container-x max-w-[640px] py-12">
-      <div className="flex flex-col gap-4 rounded-[24px] border border-line bg-surface p-6 md:p-8">
+      <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 md:p-8">
         <h1 className="text-3xl font-bold">অ্যাকাউন্ট ডিলিট</h1>
         <p className="leading-relaxed text-muted">
           অ্যাকাউন্ট ডিলিট করলে আপনার নাম, ইমেইল, টেস্টের ফলাফল, পয়েন্ট আর সেভ করা তথ্য মুছে যাবে। এটি আর ফেরত আনা যাবে না। অ্যাপ থেকেও একই কাজ করা যায় (মেনু › প্রোফাইল › অ্যাকাউন্ট ডিলিট)।

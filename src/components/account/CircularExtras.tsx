@@ -77,7 +77,7 @@ export function CircularFollow({ slug, followers: initialFollowers }: { slug: st
       {m?.next && (
         <div className="flex items-center gap-2.5 rounded-xl bg-brand-soft px-4 py-3 font-semibold text-brand">
           <Icon name="clock" size={18} />
-          {m.next.label} · {timeLeft(m.next.at)}
+          {m.next.label}, {timeLeft(m.next.at)}
         </div>
       )}
       <div className="flex flex-wrap items-center gap-3">
@@ -92,7 +92,7 @@ export function CircularFollow({ slug, followers: initialFollowers }: { slug: st
           </Link>
         )}
         <span className="text-[13px] text-muted">
-          {followers > 0 ? `${bn(followers)} জন ফলো করছেন · ` : ""}ফলো করলে শেষ দিন, এডমিট, পরীক্ষা আর ফলাফলের আগে মনে করিয়ে দেব।
+          {followers > 0 ? `${bn(followers)} জন ফলো করছেন, ` : ""}ফলো করলে শেষ দিন, এডমিট, পরীক্ষা আর ফলাফলের আগে মনে করিয়ে দেব।
         </span>
       </div>
       {m?.eligibility?.reasons && m.eligibility.reasons.length > 0 && (

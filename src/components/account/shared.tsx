@@ -7,7 +7,7 @@ import { useInShell } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
 import { ApiError, apiPage, getToken, TOKEN_KEY } from "@/lib/client";
 
-export const card = "rounded-[20px] border border-line bg-surface p-5";
+export const card = "rounded-xl border border-line bg-surface p-5";
 
 type Tone = "ok" | "amber" | "brand" | "navy" | "muted";
 const TONE: Record<Tone, string> = {

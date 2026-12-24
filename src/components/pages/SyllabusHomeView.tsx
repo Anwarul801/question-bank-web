@@ -81,7 +81,7 @@ export function SyllabusHomeView() {
                   <Link
                     key={o.track_id}
                     href={href(o.track_id, o.name ?? data.name)}
-                    className="group flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5 text-ink transition hover:border-navy hover:text-ink"
+                    className="group flex flex-col gap-3 rounded-xl border border-line bg-surface p-5 text-ink transition hover:border-navy hover:text-ink"
                   >
                     <span className="flex items-center gap-2">
                       <strong className="min-w-0 flex-1 text-[16px]">{o.name ?? data.name}</strong>
@@ -101,7 +101,7 @@ export function SyllabusHomeView() {
             {data.all.papers > 0 && (
               <Link
                 href={href(data.id, data.name)}
-                className="group relative flex flex-col gap-3 overflow-hidden rounded-[22px] bg-deep p-6 text-white hover:text-white"
+                className="group relative flex flex-col gap-3 overflow-hidden rounded-2xl bg-deep p-6 text-white hover:text-white"
               >
                 <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-14 h-44 w-44 rounded-full bg-white/5" />
                 <span className="relative flex items-center gap-2">
@@ -126,7 +126,7 @@ export function SyllabusHomeView() {
                     <Link
                       key={p.key}
                       href={href(data.id, p.name, p.key)}
-                      className="group flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5 text-ink transition hover:border-navy hover:text-ink"
+                      className="group flex flex-col gap-3 rounded-xl border border-line bg-surface p-5 text-ink transition hover:border-navy hover:text-ink"
                     >
                       <span className="flex items-start gap-2">
                         <strong className="min-w-0 flex-1 text-[15.5px] leading-snug">{p.name}</strong>

@@ -69,7 +69,7 @@ function PlanForm({ plan, editing, onDone }: { plan: StudyPlan | null; editing: 
   };
 
   return (
-    <form onSubmit={save} className="flex flex-col gap-5 rounded-[20px] border border-line bg-surface p-6 md:p-7">
+    <form onSubmit={save} className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-6 md:p-7">
       <div className="flex items-start gap-4">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-soft text-amber">
           <Icon name="target" size={24} />
@@ -152,7 +152,7 @@ function PlanSummary({ plan }: { plan: StudyPlan }) {
 
   return (
     <>
-      <Hero title={plan.exam} sub={`${bnDate(plan.date)} · ${track.name}`} icon="calendar">
+      <Hero title={plan.exam} sub={`${bnDate(plan.date)}, ${track.name}`} icon="calendar">
         <div className="flex gap-2.5">
           <HeroStat value={bn(days)} label="দিন বাকি" accent />
           <HeroStat value={bn(perDay)} label="প্রশ্ন / দিন" />
@@ -166,7 +166,7 @@ function PlanSummary({ plan }: { plan: StudyPlan }) {
         </span>
       </Hero>
 
-      <div className="flex items-start gap-3 rounded-[20px] bg-ok-soft p-4.5 text-ok">
+      <div className="flex items-start gap-3 rounded-xl bg-ok-soft p-4.5 text-ok">
         <Icon name="star" size={22} className="mt-0.5 shrink-0" />
         <p className="text-[15px] font-semibold leading-relaxed">
           {days === 0
@@ -183,7 +183,7 @@ function PlanSummary({ plan }: { plan: StudyPlan }) {
               <Link
                 key={s.id}
                 href={subjectLink(s)}
-                className="group flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-4.5 text-ink transition hover:border-navy hover:text-ink hover:shadow-sm"
+                className="group flex flex-col gap-3 rounded-xl border border-line bg-surface p-4.5 text-ink transition hover:border-navy hover:text-ink hover:shadow-sm"
               >
                 <div className="flex items-center gap-3">
                   <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[15px] font-bold ${tone(i)}`}>{bn(i + 1)}</span>
@@ -205,7 +205,7 @@ function PlanSummary({ plan }: { plan: StudyPlan }) {
       <SectionTitle>রুটিন</SectionTitle>
       <div className="flex flex-col gap-2.5">
         {ROUTINE.map(([icon, text], i) => (
-          <div key={text} className="flex items-center gap-3.5 rounded-[18px] border border-line bg-surface p-4">
+          <div key={text} className="flex items-center gap-3.5 rounded-xl border border-line bg-surface p-4">
             <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tone(i + 3)}`}>
               <Icon name={icon} size={20} />
             </span>

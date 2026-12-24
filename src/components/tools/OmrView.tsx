@@ -91,11 +91,11 @@ export function OmrView({ filters }: { filters: OmrFilters }) {
   if (!qs) {
     return (
       <>
-        <PageHead icon="omr" title="OMR প্র্যাকটিস" sub={title ? `${title} · আসল পরীক্ষার মতো বৃত্ত ভরাট` : "আসল পরীক্ষার মতো বৃত্ত ভরাট, শেষে নেগেটিভসহ নম্বর।"} />
+        <PageHead icon="omr" title="OMR প্র্যাকটিস" sub={title ? `${title}, আসল পরীক্ষার মতো বৃত্ত ভরাট` : "আসল পরীক্ষার মতো বৃত্ত ভরাট, শেষে নেগেটিভসহ নম্বর।"} />
         <PageBody>
           <div className="mx-auto flex w-full max-w-[760px] flex-col gap-5">
             <Hero title="আসল পরীক্ষার মতো OMR" icon="omr" sub="প্রশ্ন পড়ে শিটে বৃত্ত ভরাট করুন। একবার ভরাট করলে বদলানো যাবে না, শেষে নেগেটিভসহ নম্বর।" />
-            <div className="flex flex-col gap-6 rounded-[20px] border border-line bg-surface p-6">
+            <div className="flex flex-col gap-6 rounded-xl border border-line bg-surface p-6">
               {!own && <ExamSelect />}
               <div className="flex flex-col gap-2.5">
                 <span className="text-sm font-bold">কয়টি প্রশ্ন</span>
@@ -146,7 +146,7 @@ export function OmrView({ filters }: { filters: OmrFilters }) {
   const left = end === null ? 0 : Math.max(0, Math.ceil((end - now) / 1000));
 
   const sheet = (
-    <div className="flex flex-col rounded-[20px] border border-line bg-surface">
+    <div className="flex flex-col rounded-xl border border-line bg-surface">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <strong className="text-[15px]">OMR শিট</strong>
         <span className="text-[13px] text-muted">
@@ -202,7 +202,7 @@ export function OmrView({ filters }: { filters: OmrFilters }) {
       <div className="sticky top-[78px] z-20 -mx-1 mb-4 flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface/95 px-4 py-3 shadow-sm backdrop-blur">
         <div className="flex min-w-0 flex-col">
           <strong className="text-[17px]">{done ? "ফলাফল" : `ভরাট ${bn(filled)}/${bn(qs.length)}`}</strong>
-          <span className="truncate text-[13px] text-muted">OMR প্র্যাকটিস · নেগেটিভ {negative ? bn(negative) : "নেই"}</span>
+          <span className="truncate text-[13px] text-muted">OMR প্র্যাকটিস, নেগেটিভ {negative ? bn(negative) : "নেই"}</span>
         </div>
         {done ? (
           <button type="button" onClick={start} disabled={loading} className={btn.primary}>

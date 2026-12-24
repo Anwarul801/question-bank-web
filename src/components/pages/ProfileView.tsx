@@ -149,7 +149,7 @@ function Editor() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative flex flex-col gap-5 overflow-hidden rounded-[28px] bg-deep p-6 text-white md:p-8">
+      <div className="relative flex flex-col gap-5 overflow-hidden rounded-2xl bg-deep p-6 text-white md:p-8">
         <div aria-hidden="true" className="absolute -right-28 -top-36 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(76,150,220,.4),transparent_65%)]" />
         <div className="relative flex items-center gap-4">
           <button type="button" onClick={() => file.current?.click()} disabled={uploading} aria-label="ছবি বদলান" className="group relative shrink-0">
@@ -240,7 +240,7 @@ function Editor() {
 
       <Password hasPassword={u.has_password} onDone={refresh} />
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-line bg-surface px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-5 py-4">
         <span className="text-sm text-muted">আপনার তথ্য শুধু যোগ্যতা যাচাই আর অ্যাকাউন্টের জন্য ব্যবহার হয়।</span>
         <Link href="/delete-account" className="text-sm font-semibold text-brand">অ্যাকাউন্ট মুছে ফেলুন</Link>
       </div>
@@ -296,7 +296,7 @@ function VerifyEmail() {
 
   if (user.email_verified)
     return (
-      <div className="flex items-center gap-3 rounded-[20px] border border-line bg-surface px-5 py-4">
+      <div className="flex items-center gap-3 rounded-xl border border-line bg-surface px-5 py-4">
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ok-soft text-ok">
           <Icon name="shield" size={19} />
         </span>
@@ -337,7 +337,7 @@ function VerifyEmail() {
   };
 
   return (
-    <section className="flex flex-col gap-3 rounded-[20px] border border-amber/40 bg-amber-soft p-5">
+    <section className="flex flex-col gap-3 rounded-xl border border-amber/40 bg-amber-soft p-5">
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-amber">
           <Icon name="mail" size={19} />

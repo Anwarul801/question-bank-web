@@ -77,7 +77,7 @@ export function StudyStats({ compact = false, className = "" }: { compact?: bool
 
   return (
     <section aria-label="পড়াশোনার অগ্রগতি" className={`flex flex-col gap-3 ${className}`}>
-      <div className="relative overflow-hidden rounded-[22px] bg-deep p-5 text-white">
+      <div className="relative overflow-hidden rounded-2xl bg-deep p-5 text-white">
         <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-16 h-48 w-48 rounded-full bg-white/5" />
         <div className={`relative flex gap-4 ${compact ? "flex-col" : "flex-col sm:flex-row sm:items-center"}`}>
           <div className="flex items-center gap-4">
@@ -167,7 +167,7 @@ export function StudyStats({ compact = false, className = "" }: { compact?: bool
         <Tile href="/review" icon="redo" value={bn(due)} label={due ? "আজ রিভিউ বাকি" : "রিভিউ বাকি নেই"} tone="bg-amber-soft text-amber" />
         <Tile href="/mistakes" icon="alert" value={bn(wrong)} label="ভুলগুলো" tone="bg-brand-soft text-brand" />
         <Tile href="/bookmarks" icon="bookmark" value={bn(progress.bookmarks.length)} label="বুকমার্ক" tone="bg-navy-soft text-navy" />
-        <Tile href="/practice" icon="target" value={`${bn(acc)}%`} label={`নির্ভুল · ${bn(answeredCount(progress))}টি উত্তর`} tone="bg-ok-soft text-ok" />
+        <Tile href="/practice" icon="target" value={`${bn(acc)}%`} label={`নির্ভুল, ${bn(answeredCount(progress))}টি উত্তর`} tone="bg-ok-soft text-ok" />
       </div>
 
       <Link

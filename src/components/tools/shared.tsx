@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Bubble, type BubbleState } from "@/components/omr/Sheet";
 import { Html } from "@/components/ui/kit";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { bn } from "@/lib/bn";
@@ -81,7 +82,7 @@ export async function practiceSet(filters: Record<string, string | number | null
 /** Dark navy banner at the top of a tool (the app's HeroCard). */
 export function Hero({ title, sub, icon, children }: { title?: string; sub?: React.ReactNode; icon?: IconName; children?: React.ReactNode }) {
   return (
-    <div className="relative overflow-hidden rounded-[22px] bg-deep p-6 text-white md:p-7">
+    <div className="relative overflow-hidden rounded-2xl bg-deep p-6 text-white md:p-7">
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-white/[0.06]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-24 h-48 w-48 rounded-full bg-white/[0.04]" />
       <div className="relative flex flex-col gap-4">
@@ -158,30 +159,27 @@ export function ChoiceBox({ on, onClick, children, className = "" }: { on: boole
   );
 }
 
-type OptState = "plain" | "selected" | "correct" | "wrong";
+/** right: the learner's own right pick · correct: the right answer they did not pick */
+type OptState = "plain" | "selected" | "right" | "correct" | "wrong";
+const BUBBLE: Record<OptState, BubbleState> = { plain: "empty", selected: "ink", right: "right", correct: "key", wrong: "wrong" };
 
 export function OptionRow({ k, html, state, onClick, badge }: { k: string; html: string; state: OptState; onClick?: () => void; badge?: React.ReactNode }) {
   const look: Record<OptState, string> = {
     plain: "border-line bg-surface",
     selected: "border-navy bg-navy-soft",
-    correct: "border-ok bg-ok-soft",
+    right: "border-ok bg-ok-soft",
+    correct: "border-ok bg-surface",
     wrong: "border-brand bg-brand-soft",
-  };
-  const dot: Record<OptState, string> = {
-    plain: "border-line text-muted",
-    selected: "border-navy bg-navy text-surface",
-    correct: "border-ok bg-ok text-white",
-    wrong: "border-brand bg-brand text-white",
   };
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={!onClick}
-      className={`relative flex w-full items-start gap-3 rounded-2xl border px-3.5 py-3 text-left transition enabled:hover:border-navy disabled:cursor-default ${look[state]}`}
+      className={`relative flex w-full items-start gap-3 rounded-lg border px-3.5 py-3 text-left transition enabled:hover:border-navy disabled:cursor-default ${look[state]}`}
     >
-      <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[13px] font-bold ${dot[state]}`}>
-        {state === "correct" ? <Icon name="check" size={15} stroke={3} /> : state === "wrong" ? <Icon name="close" size={14} stroke={3} /> : letter(k)}
+      <span className="mt-0.5">
+        <Bubble label={letter(k)} state={BUBBLE[state]} size={28} />
       </span>
       <span className="min-w-0 flex-1 pt-0.5 text-[15.5px] leading-relaxed">
         <Html html={html} />
@@ -198,7 +196,7 @@ export function OptionRow({ k, html, state, onClick, badge }: { k: string; html:
 export function McqCard({ q, no, selected, reveal, onPick, showMissed }: { q: Question; no: number; selected?: string | null; reveal?: boolean; onPick?: (key: string) => void; showMissed?: boolean }) {
   const [exp, setExp] = useState(false);
   return (
-    <article className="flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-5">
+    <article className={`flex flex-col gap-3.5 rounded-xl border bg-surface p-5 ${reveal && showMissed && !selected ? "border-dashed border-amber" : "border-line"}`}>
       <div className="flex flex-wrap items-center gap-2 text-[13px]">
         <span className="font-bold text-navy">প্রশ্ন {bn(no)}</span>
         {q.subject && <span className="rounded-md bg-navy-soft px-2 py-0.5 text-navy">{q.subject.name}</span>}
@@ -207,7 +205,7 @@ export function McqCard({ q, no, selected, reveal, onPick, showMissed }: { q: Qu
             {selected === q.correct ? "সঠিক" : "ভুল"}
           </span>
         )}
-        {reveal && showMissed && !selected && <span className="rounded-md bg-bg px-2 py-0.5 text-muted">উত্তর দেননি</span>}
+        {reveal && showMissed && !selected && <span className="rounded-md bg-amber-soft px-2 py-0.5 font-semibold text-amber">উত্তর দেননি</span>}
         {q.is_cancelled && <span className="rounded-md bg-brand-soft px-2 py-0.5 text-brand">প্রশ্নটি বাতিল</span>}
       </div>
       <div className="text-[17px] font-semibold leading-relaxed">
@@ -221,7 +219,9 @@ export function McqCard({ q, no, selected, reveal, onPick, showMissed }: { q: Qu
         {q.options.map((o) => {
           const state: OptState = reveal
             ? o.key === q.correct
-              ? "correct"
+              ? o.key === selected || (!selected && !showMissed)
+                ? "right"
+                : "correct"
               : o.key === selected
                 ? "wrong"
                 : "plain"
@@ -275,7 +275,7 @@ export function Confirm({
   if (!open) return null;
   return (
     <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]" onClick={onNo}>
-      <div className="flex w-full max-w-[400px] flex-col gap-3 rounded-[22px] border border-line bg-surface p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+      <div className="flex w-full max-w-[400px] flex-col gap-3 rounded-2xl border border-line bg-surface p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <strong className="text-xl">{title}</strong>
         {text && <p className="text-[15px] leading-relaxed text-muted">{text}</p>}
         <div className="mt-2 flex justify-end gap-2">
@@ -350,7 +350,7 @@ export function TelegramCard() {
       {url && <span className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#229ED9]">যোগ দিন</span>}
     </>
   );
-  const cls = "flex items-center gap-3.5 rounded-[20px] bg-linear-to-br from-[#2AABEE] to-[#1E88C8] p-4.5 text-white hover:text-white";
+  const cls = "flex items-center gap-3.5 rounded-xl bg-linear-to-br from-[#2AABEE] to-[#1E88C8] p-4.5 text-white hover:text-white";
   return url ? (
     <a href={url} target="_blank" rel="noopener noreferrer" className={cls}>
       {inner}
@@ -363,7 +363,7 @@ export function TelegramCard() {
 /** Row card used in lists (subjects, papers). */
 export function RowLink({ href, icon, title, sub, trailing, toneClass = "bg-navy-soft text-navy" }: { href: string; icon: IconName; title: React.ReactNode; sub?: React.ReactNode; trailing?: React.ReactNode; toneClass?: string }) {
   return (
-    <Link href={href} className="group flex items-center gap-3.5 rounded-[18px] border border-line bg-surface p-4 text-ink transition hover:border-navy hover:text-ink hover:shadow-sm">
+    <Link href={href} className="group flex items-center gap-3.5 rounded-xl border border-line bg-surface p-4 text-ink transition hover:border-navy hover:text-ink hover:shadow-sm">
       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${toneClass}`}>
         <Icon name={icon} size={21} />
       </span>

@@ -29,7 +29,7 @@ function daysLeft(iso: string | null) {
 export function CircularRow({ c, onFollow }: { c: CircularCard; onFollow: (c: CircularCard) => void }) {
   const d = daysLeft(c.apply_end);
   return (
-    <article className="flex flex-wrap items-center gap-4 rounded-[20px] border border-line bg-surface p-5">
+    <article className="flex flex-wrap items-center gap-4 rounded-xl border border-line bg-surface p-5">
       <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1.5">
         <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
           {c.institution && <span className="rounded-md bg-navy-soft px-2 py-0.5 text-navy">{c.institution}</span>}
@@ -171,7 +171,7 @@ export function CircularsView() {
           </FilterAside>
         }
       >
-        <span className="text-sm text-muted">দেখাচ্ছে: {tab === 0 ? track.name : TYPES[type][0]} · {open ? "আবেদন চলছে" : "সব"}</span>
+        <span className="text-sm text-muted">দেখাচ্ছে: {tab === 0 ? track.name : TYPES[type][0]}, {open ? "আবেদন চলছে" : "সব"}</span>
         {error && <ErrorBox text={error} onRetry={() => load(page)} />}
         {list.map((c) => (
           <CircularRow key={c.id} c={c} onFollow={follow} />

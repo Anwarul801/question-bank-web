@@ -11,9 +11,11 @@ type Props = {
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? null;
 
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const title = one((await searchParams).title);
+  const { id } = await params;
   return {
+    alternates: { canonical: `/syllabus/${encodeURIComponent(id)}` },
     title: title ? `${title}: সিলেবাস ও প্রশ্ন বিশ্লেষণ` : "সিলেবাস ও প্রশ্ন বিশ্লেষণ",
     description: "কোন বিষয়-টপিক-সাবটপিক থেকে বিগত পরীক্ষায় কত প্রশ্ন এসেছে, কোনটা কতটা গুরুত্বপূর্ণ, আর সেখান থেকেই পড়া ও টেস্ট।",
   };

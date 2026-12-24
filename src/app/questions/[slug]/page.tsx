@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import { QuestionCard } from "@/components/question/QuestionCard";
 import { AppPromo } from "@/components/ui/AppPromo";
 import { Skeleton } from "@/components/ui/kit";
+import { Crumbs } from "@/components/ui/Crumbs";
+import { quizLd } from "@/lib/seo";
 import { decode, getQuestion, jsonLdText, plain } from "@/lib/server-api";
 
 export async function generateMetadata({ params }: PageProps<"/questions/[slug]">): Promise<Metadata> {
@@ -34,42 +36,13 @@ async function Question({ params }: { params: PageProps<"/questions/[slug]">["pa
   const q = /^\d+$/.test(slug) ? null : await getQuestion(slug);
   if (!q) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "QAPage",
-    mainEntity: {
-      "@type": "Question",
-      name: plain(q.text, 200),
-      text: plain(q.text, 500),
-      answerCount: 1,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: plain(
-          (q.options.find((o) => o.key === q.correct)?.text ?? "") + " " + (q.explanation || q.answer || ""),
-          800,
-        ),
-      },
-    },
-  };
+  const jsonLd = quizLd(q.topic?.name ?? q.subject?.name ?? "MCQ", [q]);
+  const name = plain(q.text, 60);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
-      <nav aria-label="অবস্থান" className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
-        <Link href="/" className="text-muted">
-          হোম
-        </Link>
-        <span aria-hidden="true">›</span>
-        <Link href="/questions" className="text-muted">
-          প্রশ্ন ব্যাংক
-        </Link>
-        {q.subject && (
-          <>
-            <span aria-hidden="true">›</span>
-            <span>{q.subject.name}</span>
-          </>
-        )}
-      </nav>
+      <Crumbs className="mb-4" path={`/questions/${q.slug ?? slug}`} items={[["সব বিষয়", "/subjects"], [name, ""]]} />
       <QuestionCard q={{ ...q, slug: undefined }} no={1} mode="read" main />
       <AppPromo className="mt-6" />
       <div className="mt-6 flex flex-wrap gap-3">

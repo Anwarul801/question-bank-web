@@ -86,7 +86,7 @@ export function LoginView() {
             <Link href="/register" className="font-semibold text-navy">
               ফ্রি অ্যাকাউন্ট খুলুন
             </Link>
-            {" · "}
+            {", "}
             <Link href="/questions" className="font-semibold text-navy">
               লগইন ছাড়াই শুরু করুন
             </Link>

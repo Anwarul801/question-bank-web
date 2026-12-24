@@ -122,7 +122,7 @@ function Inner({ id }: { id: number }) {
         {pkg && cfg && (
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
             <div className="flex min-w-0 flex-1 flex-col gap-4">
-              <div className="relative flex items-center gap-4 overflow-hidden rounded-[24px] bg-deep p-6 text-white">
+              <div className="relative flex items-center gap-4 overflow-hidden rounded-2xl bg-deep p-6 text-white">
                 <div aria-hidden="true" className="absolute -right-24 -top-28 h-[260px] w-[260px] rounded-full bg-[radial-gradient(circle,rgba(242,165,22,.35),transparent_65%)]" />
                 <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#FFC56B]">
                   <Icon name="star" size={30} />
@@ -239,7 +239,7 @@ function Inner({ id }: { id: number }) {
               )}
             </div>
 
-            <aside aria-label="মোট" className="flex flex-col gap-4 rounded-[24px] border border-line bg-surface p-6 shadow-card lg:sticky lg:top-24 lg:w-[340px] lg:shrink-0">
+            <aside aria-label="মোট" className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 shadow-card lg:sticky lg:top-24 lg:w-[340px] lg:shrink-0">
               <h2 className="text-lg font-bold">সারসংক্ষেপ</h2>
               <dl className="flex flex-col gap-2 text-[15px]">
                 <div className="flex justify-between">
@@ -273,7 +273,7 @@ function Inner({ id }: { id: number }) {
                 {busy ? "অপেক্ষা করুন…" : method === "manual" ? "TrxID জমা দিন" : `${money(payable)} পেমেন্ট করুন`}
               </button>
               <span className="flex items-center gap-1.5 text-[13px] text-muted">
-                <Icon name="lock" size={14} /> নিরাপদ পেমেন্ট · কার্ড বা পিনের তথ্য আমরা রাখি না
+                <Icon name="lock" size={14} /> নিরাপদ পেমেন্ট, কার্ড বা পিনের তথ্য আমরা রাখি না
               </span>
             </aside>
           </div>

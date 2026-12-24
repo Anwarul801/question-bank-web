@@ -41,7 +41,7 @@ export function ReviewView() {
         const pctDone = list.length ? Math.round((done / list.length) * 100) : 0;
         const finished = list.length > 0 && done === list.length;
         return (
-          <div className={`flex flex-col gap-3 rounded-[20px] border p-4 ${finished ? "border-ok bg-ok-soft" : "border-line bg-surface"}`}>
+          <div className={`flex flex-col gap-3 rounded-xl border p-4 ${finished ? "border-ok bg-ok-soft" : "border-line bg-surface"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <strong className="flex items-center gap-2 text-[15px]">
                 {finished && <Icon name="check" size={18} stroke={3} className="text-ok" />}

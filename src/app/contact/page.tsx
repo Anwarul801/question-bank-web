@@ -5,7 +5,7 @@ import { Html } from "@/components/ui/kit";
 import { getSupport } from "@/lib/api";
 import { getPage } from "@/lib/server-api";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/contact" },
   title: "যোগাযোগ",
   description: "ABC Question Bank-এর সাথে যোগাযোগ করুন: প্রশ্নের ভুল জানানো, প্রশ্ন পাঠানো বা অ্যাকাউন্টের সমস্যা।",
 };
@@ -41,7 +41,7 @@ export default async function Page() {
         </span>
       </>
     );
-    const cls = "flex items-start gap-3.5 rounded-[20px] border border-line bg-surface p-5 transition hover:border-navy";
+    const cls = "flex items-start gap-3.5 rounded-xl border border-line bg-surface p-5 transition hover:border-navy";
     if (r.href.startsWith("/"))
       return (
         <Link key={r.title} href={r.href} className={cls}>
@@ -63,7 +63,7 @@ export default async function Page() {
       </header>
       {direct.length > 0 && <div className="grid gap-3 sm:grid-cols-2">{direct.map(card)}</div>}
       {page && (
-        <article className="rounded-3xl border border-line bg-surface p-6 md:p-8">
+        <article className="rounded-2xl border border-line bg-surface p-6 md:p-8">
           <Html html={page.body} className="text-[16px] leading-loose" />
         </article>
       )}

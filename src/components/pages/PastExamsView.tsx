@@ -25,7 +25,7 @@ function meta(p: PastExamCard) {
     p.duration_minutes ? `${bn(p.duration_minutes)} মিনিট` : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 }
 
 export function PastExamsView() {
@@ -164,7 +164,7 @@ export function PastExamsView() {
             </h2>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {items.map((p) => (
-                <div key={p.id} className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5">
+                <div key={p.id} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
                   <div className="flex items-start gap-3">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-soft text-xs font-bold text-navy">
                       {p.institution?.short_name?.slice(0, 4) || "প্র"}
@@ -173,13 +173,14 @@ export function PastExamsView() {
                       <h3 className="text-base font-bold leading-snug">{p.title}</h3>
                       <span className="text-[13px] text-muted">{meta(p)}</span>
                       {p.post && <span className="text-[13px] text-muted">পদ: {p.post.name}</span>}
+                      {p.cut_off?.mark != null && <span className="text-[13px] font-semibold text-print">কাট-অফ {bn(p.cut_off.mark)}</span>}
                     </div>
                   </div>
                   <div className="mt-auto flex flex-wrap gap-2">
-                    <Link href={`/past-exams/${p.id}`} className={btn.navy}>
+                    <Link href={`/past-exams/${p.slug || p.id}`} className={btn.navy}>
                       প্রশ্ন দেখুন
                     </Link>
-                    <Link href={`/past-exams/${p.id}?practice=1`} className={btn.ghost}>
+                    <Link href={`/past-exams/${p.slug || p.id}?practice=1`} className={btn.ghost}>
                       পরীক্ষা হিসেবে দিন
                     </Link>
                   </div>

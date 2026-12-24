@@ -47,8 +47,13 @@ export type SubjectDetail = {
 
 export type Institution = { id: number; name: string; short_name: string | null; type: string | null; logo: string | null; past_exams: number };
 
+/** Typed in by the admin from the result notice. */
+export type CutOff = { mark: number | null; candidates: number | null; passed: number | null; note: string | null; source: string | null };
+
 export type PastExamCard = {
   id: number;
+  slug?: string | null;
+  cut_off?: CutOff | null;
   title: string;
   label: string | null;
   type: string | null;
@@ -169,6 +174,21 @@ export type CircularDetail = CircularCard & {
   followers: number;
 };
 
+/** GET prep: everything for one post's preparation page. */
+export type PrepTopic = { id: number; name: string; subject_id: number; subject: string; count: number; mcq: number; written: number; paper_percent: number; level: string };
+export type Prep = {
+  name: string;
+  track: { id: number; name: string };
+  post: { key: string; name: string } | null;
+  exam_at: string | null;
+  circular: CircularCard | null;
+  papers: number;
+  questions: number;
+  sections: { key: string; label: string; count: number; percent: number }[];
+  topics: PrepTopic[];
+  recent_papers: PastExamCard[];
+};
+
 /** GET web/home: everything the home page shows for one track. */
 export type WebHome = {
   totals: { mcq: number; written: number; viva: number; past_exams: number; institutions: number };
@@ -179,6 +199,26 @@ export type WebHome = {
   live_exam: ExamCard | null;
   circulars: CircularCard[];
   daily_question: Question | null;
+  /** Admin › Website Home. Missing while the API is older than the website. */
+  settings?: HomeSettings;
+  board?: HomeBoard | null;
+};
+
+export type HomeSettings = {
+  title: [string, string] | null;
+  text: string | null;
+  search_words: string[];
+  notice: { text: string; link: string | null; link_text: string | null; ends_at: string | null } | null;
+  sections: string[];
+  faqs: [string, string][];
+};
+
+/** Fills itself from the question bank, circulars and results; a part with nothing to show is absent. */
+export type HomeBoard = {
+  new?: { questions: number; papers: number; circulars: number };
+  exams?: { slug: string; title: string; exam_at: string }[];
+  top?: { name: string; correct: number; exams: number }[];
+  hard?: { id: number; name: string; subject_id: number; wrong_percent: number }[];
 };
 
 export type User = {

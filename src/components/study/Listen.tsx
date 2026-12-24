@@ -229,7 +229,7 @@ export function ListenBar({ listen, items, title }: { listen: Listen; items: Que
   const iconBtn = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink hover:bg-bg disabled:opacity-35";
   return (
     <div role="region" aria-label="শুনে পড়ুন" className="fixed inset-x-0 bottom-0 z-40 px-3 pb-3 md:pb-5">
-      <div className="mx-auto flex max-w-[860px] flex-col gap-2 rounded-[22px] border border-line bg-surface/95 p-3 shadow-card backdrop-blur md:px-4">
+      <div className="mx-auto flex max-w-[860px] flex-col gap-2 rounded-2xl border border-line bg-surface/95 p-3 shadow-card backdrop-blur md:px-4">
         {!listen.supported ? (
           <p className="text-sm font-semibold text-brand">এই ব্রাউজারে পড়ে শোনানোর সুবিধা নেই। Chrome, Edge বা Safari-র নতুন ভার্সন দিয়ে চেষ্টা করুন।</p>
         ) : (
@@ -251,8 +251,8 @@ export function ListenBar({ listen, items, title }: { listen: Listen; items: Que
           <div className="flex min-w-0 flex-1 flex-col">
             <strong className="truncate text-[13.5px]">
               প্রশ্ন {bn(listen.cur + 1)}
-              {listen.playing && listen.pieces > 1 ? ` · অংশ ${bn(listen.piece + 1)}/${bn(listen.pieces)}` : ""}
-              {title ? <span className="font-normal text-muted"> · {title}</span> : null}
+              {listen.playing && listen.pieces > 1 ? `, অংশ ${bn(listen.piece + 1)}/${bn(listen.pieces)}` : ""}
+              {title ? <span className="font-normal text-muted">, {title}</span> : null}
             </strong>
             <span className="truncate text-xs text-muted">{listen.waiting ? "পরের প্রশ্ন লোড হচ্ছে…" : q ? plainText(q.text) : "—"}</span>
           </div>

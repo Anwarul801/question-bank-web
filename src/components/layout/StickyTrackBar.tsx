@@ -13,7 +13,7 @@ export function StickyTrackBar() {
   return (
     <div data-track-bar className="sticky bottom-0 z-20 border-t border-line bg-surface shadow-[0_-10px_30px_rgba(11,27,51,.12)]">
       <div className="container-x flex items-center gap-x-3 py-2 sm:py-3">
-        <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-navy-soft text-navy sm:flex">
+        <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-soft text-navy sm:flex">
           <Icon name="target" size={18} />
         </span>
         <span className="min-w-0 flex-1 text-[13px] leading-snug sm:text-[15px] sm:leading-normal">

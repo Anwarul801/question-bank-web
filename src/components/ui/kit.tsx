@@ -12,9 +12,8 @@ import { Icon, type IconName } from "./Icon";
 export const ShellCtx = createContext(false);
 export const useInShell = () => useContext(ShellCtx);
 
-/** Breadcrumb, icon, title, one line under it, an action and tabs — the top of every inner page. */
+/** Breadcrumb, title beside the timing marks of an OMR form, one line under it, an action and tabs — the top of every inner page. */
 export function PageHead({
-  icon,
   title,
   sub,
   action,
@@ -22,7 +21,8 @@ export function PageHead({
   tab,
   onTab,
 }: {
-  icon: IconName;
+  /** Names the page kind for readers of the code; not drawn. */
+  icon?: IconName;
   title: string;
   sub?: React.ReactNode;
   action?: React.ReactNode;
@@ -37,9 +37,7 @@ export function PageHead({
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3.5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-soft text-navy">
-              <Icon name={icon} size={23} />
-            </span>
+            <span aria-hidden="true" className="timing-y w-3 shrink-0 self-stretch" />
             <div className="flex min-w-0 flex-col gap-0.5">
               <h1 className="text-[24px] font-bold leading-tight md:text-[28px]">{title}</h1>
               {sub && <p className="text-[15px] leading-normal text-muted">{sub}</p>}
@@ -48,7 +46,7 @@ export function PageHead({
           {action}
         </div>
         {tabs && (
-          <div role="tablist" aria-label={`${title} এর ধরন`} className="flex gap-1 overflow-x-auto rounded-2xl border border-line bg-surface p-1">
+          <div role="tablist" aria-label={`${title} এর ধরন`} className="flex gap-1 overflow-x-auto border-b border-line">
             {tabs.map((t, i) => (
               <button
                 key={t}
@@ -56,7 +54,7 @@ export function PageHead({
                 role="tab"
                 aria-selected={i === tab}
                 onClick={() => onTab?.(i)}
-                className={`h-10 shrink-0 rounded-xl px-4 text-sm font-semibold transition ${i === tab ? "bg-navy text-surface" : "text-muted hover:bg-bg hover:text-ink"}`}
+                className={`h-11 shrink-0 border-b-[3px] px-4 text-[15px] font-semibold ${i === tab ? "border-print text-ink" : "border-transparent text-muted hover:text-ink"}`}
               >
                 {t}
               </button>
@@ -83,9 +81,7 @@ export function PageHead({
         </nav>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-navy-soft text-navy">
-              <Icon name={icon} size={26} />
-            </span>
+            <span aria-hidden="true" className="timing-y w-3 shrink-0 self-stretch" />
             <div className="flex min-w-0 flex-col gap-0.5">
               <h1 className="text-[30px] font-bold leading-tight md:text-[38px]">{title}</h1>
               {sub && <p className="text-base leading-normal text-muted">{sub}</p>}
@@ -102,7 +98,7 @@ export function PageHead({
                 role="tab"
                 aria-selected={i === tab}
                 onClick={() => onTab?.(i)}
-                className={`h-12 border-b-[3px] px-4 text-[15px] font-semibold ${i === tab ? "border-red text-navy" : "border-transparent text-muted hover:text-ink"}`}
+                className={`h-12 border-b-[3px] px-4 text-[15px] font-semibold ${i === tab ? "border-print text-ink" : "border-transparent text-muted hover:text-ink"}`}
               >
                 {t}
               </button>
@@ -124,7 +120,7 @@ export function FilterAside({ children, label: aria = "ফিল্টার" }:
     <aside
       id="filters"
       aria-label={aria}
-      className={`flex min-w-0 flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-4.5 ${
+      className={`flex min-w-0 flex-col gap-3.5 rounded-xl border border-line bg-surface p-4.5 ${
         inShell ? "xl:sticky xl:top-24 xl:w-[280px] xl:shrink-0 xl:self-start" : "lg:sticky lg:top-24 lg:w-[290px] lg:shrink-0 lg:self-start"
       }`}
     >
@@ -211,7 +207,7 @@ export function LoginNote({ text = "লগইন করলে প্রতিট
 
 export function Empty({ title, sub, action }: { title: string; sub?: string; action?: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-2.5 rounded-[20px] border border-dashed border-line bg-surface px-6 py-12 text-center">
+    <div className="flex flex-col items-center gap-2.5 rounded-xl border border-dashed border-line bg-surface px-6 py-12 text-center">
       <strong className="text-lg">{title}</strong>
       {sub && <span className="max-w-md text-[15px] text-muted">{sub}</span>}
       {action}
@@ -249,7 +245,7 @@ export function Skeleton({ rows = 3 }: { rows?: number }) {
   return (
     <div aria-busy="true" aria-label="লোড হচ্ছে" className="flex flex-col gap-3">
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="h-28 animate-pulse rounded-[20px] border border-line bg-surface" />
+        <div key={i} className="h-28 animate-pulse rounded-xl border border-line bg-surface" />
       ))}
     </div>
   );

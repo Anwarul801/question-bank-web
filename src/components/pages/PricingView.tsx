@@ -54,7 +54,7 @@ export function PricingView() {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
-            <div key={p.id} className={`relative flex flex-col gap-4 rounded-[24px] border-2 bg-surface p-6 ${p.is_featured ? "border-red shadow-card" : "border-line"}`}>
+            <div key={p.id} className={`relative flex flex-col gap-4 rounded-2xl border-2 bg-surface p-6 ${p.is_featured ? "border-red shadow-card" : "border-line"}`}>
               {p.is_featured && <span className="absolute -top-3 left-6 rounded-full bg-red px-3 py-1 text-xs font-bold text-white">সবচেয়ে জনপ্রিয়</span>}
               <h2 className="text-2xl font-bold">{p.name}</h2>
               <div className="flex items-baseline gap-2">
@@ -100,7 +100,7 @@ export function PricingView() {
 
         <section aria-label="তুলনা" className="flex flex-col gap-4">
           <h2 className="text-center text-3xl font-bold">ফ্রি আর প্রিমিয়ামে কী কী পাবেন</h2>
-          <div className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+          <div className="overflow-x-auto rounded-xl border border-line bg-surface">
             <table className="w-full min-w-[520px] border-collapse text-left text-[15px]">
               <thead>
                 <tr className="border-b border-line">

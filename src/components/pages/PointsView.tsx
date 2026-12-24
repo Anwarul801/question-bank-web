@@ -77,7 +77,7 @@ function Inner() {
 
   return (
     <>
-      <div className="relative flex flex-col gap-5 overflow-hidden rounded-[28px] bg-deep p-6 text-white md:flex-row md:items-center md:p-8">
+      <div className="relative flex flex-col gap-5 overflow-hidden rounded-2xl bg-deep p-6 text-white md:flex-row md:items-center md:p-8">
         <div aria-hidden="true" className="absolute -right-24 -top-32 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(242,165,22,.35),transparent_65%)]" />
         <div className="relative flex flex-col items-start gap-1 md:flex-1">
           <span className="flex items-center gap-2 text-[#FFC56B]">
@@ -143,7 +143,7 @@ function Inner() {
         {d.history.length === 0 ? (
           <Empty title="এখনো কোনো পয়েন্ট নেই" sub="প্রশ্ন পাঠিয়ে বা বন্ধুকে আমন্ত্রণ জানিয়ে প্রথম পয়েন্ট পান।" action={<Link href="/account/submit" className={btn.navy}>প্রশ্ন পাঠান</Link>} />
         ) : (
-          <div className="overflow-hidden rounded-[20px] border border-line bg-surface">
+          <div className="overflow-hidden rounded-xl border border-line bg-surface">
             {d.history.map((h, i) => (
               <div key={i} className="flex items-center gap-3 border-b border-line px-5 py-3.5 last:border-0">
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${h.points < 0 ? "bg-brand-soft text-brand" : "bg-ok-soft text-ok"}`}>

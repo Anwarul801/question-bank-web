@@ -44,7 +44,7 @@ function List() {
       {p.items.map((s) => {
         const [label, tone, icon] = STATUS[s.status] ?? [s.status, "amber", "clock"];
         return (
-          <article key={s.id} className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5">
+          <article key={s.id} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
             <div className="flex items-start gap-3">
               <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tone === "ok" ? "bg-ok-soft text-ok" : tone === "brand" ? "bg-brand-soft text-brand" : tone === "navy" ? "bg-navy-soft text-navy" : "bg-amber-soft text-amber"}`}>
                 <Icon name={icon} size={20} stroke={2.4} />

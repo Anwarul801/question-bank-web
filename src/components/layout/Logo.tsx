@@ -12,7 +12,7 @@ export function Logo({ height = 50, className = "" }: { height?: number; classNa
         height={320}
         priority
         style={{ height, width: "auto" }}
-        className="block rounded-[10px] bg-white"
+        className="block rounded-lg bg-white"
       />
     </Link>
   );

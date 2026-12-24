@@ -120,20 +120,20 @@ export function ExamRun({ id }: { id: string }) {
   return (
     <div className="flex flex-col gap-4">
       <AppPromo kind={live ? "live" : "exam"} />
-      <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-6">
+      <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-6">
         <h1 className="text-[28px] font-bold leading-tight">{exam.title}</h1>
         <span className="text-[15px] text-muted">{examMeta(exam)}</span>
         {exam.starts_at && (
           <span className="text-[15px]">
             শুরু: <strong>{fmtDate(exam.starts_at)}</strong>
-            {exam.ends_at && <> · শেষ: {fmtDate(exam.ends_at)}</>}
+            {exam.ends_at && <>, শেষ: {fmtDate(exam.ends_at)}</>}
           </span>
         )}
         {exam.sections.length > 1 && (
           <div className="flex flex-wrap gap-1.5">
             {exam.sections.map((s) => (
               <span key={s.name} className="rounded-md bg-bg px-2 py-1 text-[13px]">
-                {s.name} · {bn(s.questions)}টি
+                {s.name}, {bn(s.questions)}টি
               </span>
             ))}
           </div>

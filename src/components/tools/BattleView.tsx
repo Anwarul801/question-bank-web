@@ -170,10 +170,10 @@ function Battle() {
     const tie = me === bot;
     return (
       <>
-        <PageHead icon="bolt" title="কুইজ ব্যাটল" sub="১০ রাউন্ড · প্রতি প্রশ্নে ১৫ সেকেন্ড · দ্রুত সঠিক উত্তরে বেশি পয়েন্ট" />
+        <PageHead icon="bolt" title="কুইজ ব্যাটল" sub="১০ রাউন্ড, প্রতি প্রশ্নে ১৫ সেকেন্ড, দ্রুত সঠিক উত্তরে বেশি পয়েন্ট" />
         <PageBody>
           <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5">
-            <div className="relative overflow-hidden rounded-[24px] bg-linear-to-br from-deep to-deeper p-6 text-white md:p-8">
+            <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-deep to-deeper p-6 text-white md:p-8">
               <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-60 w-60 rounded-full bg-ok/20 blur-2xl" />
               <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-20 h-60 w-60 rounded-full bg-red/25 blur-2xl" />
               <div className="relative flex flex-col items-center gap-5">
@@ -190,11 +190,11 @@ function Battle() {
                   <span className="text-2xl font-black italic text-white/70">VS</span>
                   {side(botName, bot, "bg-red", finished && !won && !tie)}
                 </div>
-                {!finished && <p className="text-center text-[14px] text-white/80">১০ রাউন্ড · প্রতি প্রশ্নে ১৫ সেকেন্ড · দ্রুত সঠিক উত্তরে বেশি পয়েন্ট</p>}
+                {!finished && <p className="text-center text-[14px] text-white/80">১০ রাউন্ড, প্রতি প্রশ্নে ১৫ সেকেন্ড, দ্রুত সঠিক উত্তরে বেশি পয়েন্ট</p>}
               </div>
             </div>
 
-            <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-surface p-6">
+            <div className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-6">
               <ExamSelect />
               <div className="flex flex-col gap-2.5">
                 <span className="text-sm font-bold">প্রতিপক্ষের মান</span>
@@ -206,7 +206,7 @@ function Battle() {
               </button>
             </div>
 
-            <div className="flex items-start gap-3 rounded-[20px] bg-navy-soft p-4.5 text-navy">
+            <div className="flex items-start gap-3 rounded-xl bg-navy-soft p-4.5 text-navy">
               <Icon name="user" size={20} className="mt-0.5 shrink-0" />
               <p className="text-[14px] leading-relaxed">বন্ধুকে চ্যালেঞ্জ আর সাপ্তাহিক লিগ সার্ভারে চালু হলে আসবে। এখন প্র্যাকটিস প্রতিপক্ষের সাথে খেলুন।</p>
             </div>
@@ -233,7 +233,7 @@ function Battle() {
           শেষ করুন
         </button>
       </div>
-      <div className="relative overflow-hidden rounded-[24px] bg-linear-to-br from-deep to-deeper px-4 py-5 text-white">
+      <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-deep to-deeper px-4 py-5 text-white">
         <div className="flex items-center gap-2">
           {side(meName, me, "bg-ok", false)}
           <div className="relative h-[72px] w-[72px] shrink-0">
@@ -252,7 +252,7 @@ function Battle() {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-col gap-4 rounded-[20px] border border-line bg-surface p-5 md:p-6">
+      <div className="mt-4 flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 md:p-6">
         <div className="text-[18px] font-semibold leading-relaxed">
           <Html html={q.text} />
         </div>

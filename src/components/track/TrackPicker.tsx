@@ -7,7 +7,7 @@ import { bn } from "@/lib/bn";
 import { descendants, describe, label } from "@/lib/tracks";
 import { useTrack } from "./TrackProvider";
 
-/** Step 1: job or admission · Step 2: category · Step 3: post / sub-track. */
+/** Step 1: job or admission, Step 2: category, Step 3: post / sub-track. */
 export function TrackPicker() {
   const { groups, picked, pick } = useTrack();
   const [g, setG] = useState(0);
@@ -28,16 +28,15 @@ export function TrackPicker() {
   ];
 
   return (
-    <section id="pick" className="container-x scroll-mt-24 pt-24">
-      <div className="mb-8 flex flex-col items-center gap-2.5 text-center">
-        <span className="rounded-full bg-navy-soft px-3.5 py-1 text-[13px] font-bold text-navy">শুরু এখান থেকে · ঐচ্ছিক</span>
+    <section id="pick" className="reveal container-x scroll-mt-24 pt-24">
+      <div className="mb-8 flex flex-col gap-2.5">
         <h2 className="text-3xl font-bold leading-tight md:text-[40px]">কোন পরীক্ষার প্রস্তুতি নিচ্ছেন?</h2>
         <p className="max-w-[640px] text-[17px] leading-relaxed text-muted">
           ধরন, বিভাগ আর পদ বাছাই করুন। প্রশ্ন, মডেল টেস্ট আর সার্কুলার সেই অনুযায়ী সাজানো হবে। না করলেও সব দেখতে পারবেন।
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-[28px] border border-line bg-surface shadow-card">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
         {/* Top bar: group tabs + stepper */}
         <div className="flex flex-wrap items-center justify-between gap-3.5 border-b border-line px-5 py-4">
           <div role="tablist" aria-label="প্রস্তুতির ধরন" className="flex gap-1.5 rounded-2xl border border-line bg-bg p-1.5">
@@ -59,7 +58,7 @@ export function TrackPicker() {
                 >
                   <Icon name={gr.key === "job" ? "job" : "grad"} size={18} />
                   {gr.name}
-                  <span className={`rounded-full px-2 py-0.5 text-xs ${on ? "bg-navy-soft text-navy" : ""}`}>
+                  <span className={`hidden sm:inline rounded-full px-2 py-0.5 text-xs ${on ? "bg-navy-soft text-navy" : ""}`}>
                     {bn(gr.cats.length)}টি বিভাগ
                   </span>
                 </button>
@@ -95,11 +94,11 @@ export function TrackPicker() {
                   type="button"
                   aria-current={on ? "true" : undefined}
                   onClick={() => setC(i)}
-                  className={`flex min-h-[58px] w-full items-center gap-3 rounded-[14px] border px-2.5 py-2 text-left transition ${
+                  className={`flex min-h-[58px] w-full items-center gap-3 rounded-lg border px-2.5 py-2 text-left transition ${
                     on ? "border-line bg-surface shadow-[0_4px_14px_rgba(11,27,51,.08)]" : "border-transparent hover:bg-surface/60"
                   }`}
                 >
-                  <span className={`flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[10px] ${tone(i)}`}>
+                  <span className={`flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg ${tone(i)}`}>
                     <Icon name={iconFromRemix(ct.icon)} size={18} />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
@@ -117,7 +116,7 @@ export function TrackPicker() {
           {/* Sub-tracks */}
           <div className="flex min-w-0 flex-1 flex-col gap-4.5 p-6">
             <div className="flex items-center gap-3.5">
-              <span className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[14px] ${tone(c)}`}>
+              <span className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-lg ${tone(c)}`}>
                 <Icon name={iconFromRemix(cat.icon)} size={24} />
               </span>
               <span className="flex flex-col gap-0.5">

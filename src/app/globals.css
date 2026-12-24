@@ -17,6 +17,11 @@
   --ok-soft: #e6f6ed;
   --amber: #8a5a00;
   --amber-soft: #fff4db;
+  /* OMR form: red print, blue ballpoint */
+  --print: #c9304d;
+  --print-line: #efb9c3;
+  --paper: #fffdfd;
+  --pen: #1c3f94;
   --shadow: 0 1px 2px rgba(11, 27, 51, 0.04), 0 12px 32px rgba(11, 27, 51, 0.07);
 }
 
@@ -34,6 +39,10 @@
   --ok-soft: #10301e;
   --amber: #f3c35b;
   --amber-soft: #33270c;
+  --print: #ff8a9b;
+  --print-line: #5a2a36;
+  --paper: #12213a;
+  --pen: #8fb4ff;
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
@@ -51,6 +60,10 @@
   --color-ok-soft: var(--ok-soft);
   --color-amber: var(--amber);
   --color-amber-soft: var(--amber-soft);
+  --color-print: var(--print);
+  --color-print-line: var(--print-line);
+  --color-paper: var(--paper);
+  --color-pen: var(--pen);
   /* Fixed brand colours that do not change with the theme */
   --color-deep: #0a2f55;
   --color-deeper: #06182c;
@@ -118,3 +131,37 @@ details[open] .faq-icon {
 html[data-testing] [data-track-bar] {
   display: none;
 }
+
+/* ---- Motion (home page). Everything rests in its finished state when the visitor asked for less motion. ---- */
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes drain { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* pathLength="1" on the path */
+.ink { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ink { animation: draw 0.42s ease-out both; }
+  .marquee { animation: marquee 45s linear infinite; }
+  .marquee-box:hover .marquee, .marquee-box:focus-within .marquee { animation-play-state: paused; }
+  .pop { animation: pop 0.45s ease-out both; animation-delay: var(--d, 0s); }
+  .rise { animation: rise 0.5s ease-out both; animation-delay: var(--d, 0s); }
+  .grow { transform-origin: left; animation: grow-x 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0s); }
+  .wave { animation: wave 0.9s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  /* Sections settle in as they scroll up; browsers without scroll timelines just show them. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee { flex-wrap: wrap; width: auto !important; }
+  .marquee > [aria-hidden] { display: none !important; }
+}
+
+/* Timing marks: the black bars along the edge of an OMR form */
+.timing-x { background: repeating-linear-gradient(90deg, var(--ink) 0 16px, transparent 16px 38px); }
+.timing-y { background: repeating-linear-gradient(180deg, var(--ink) 0 5px, transparent 5px 22px); }

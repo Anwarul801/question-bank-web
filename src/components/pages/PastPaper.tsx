@@ -83,7 +83,7 @@ export function PastPaper({ exam }: { exam: PastExamDetail & { questions_total: 
               type="button"
               aria-pressed={mode === m}
               onClick={() => setMode(m)}
-              className={`h-[38px] rounded-[9px] px-3.5 text-sm font-semibold ${mode === m ? "bg-surface text-navy shadow-card" : "text-muted"}`}
+              className={`h-[38px] rounded-lg px-3.5 text-sm font-semibold ${mode === m ? "bg-surface text-navy shadow-card" : "text-muted"}`}
             >
               {m === "read" ? "পড়ার মোড" : "প্র্যাকটিস মোড"}
             </button>

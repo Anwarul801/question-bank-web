@@ -35,7 +35,7 @@ export function AppCarousel() {
         onMouseLeave={() => setHold(false)}
         className="relative w-[360px] max-w-full"
       >
-        <div className="aspect-[9/16] w-full overflow-hidden rounded-[28px] bg-[#0E3A66] shadow-[0_40px_80px_rgba(0,0,0,.45),0_0_0_1px_rgba(255,255,255,.14)]">
+        <div className="aspect-[9/16] w-full overflow-hidden rounded-2xl bg-[#0E3A66] shadow-[0_40px_80px_rgba(0,0,0,.45),0_0_0_1px_rgba(255,255,255,.14)]">
           <div className="flex h-full transition-transform duration-[600ms] ease-out" style={{ transform: `translateX(-${slide * 100}%)` }}>
             {SLIDES.map(([src, alt], i) => (
               <Image

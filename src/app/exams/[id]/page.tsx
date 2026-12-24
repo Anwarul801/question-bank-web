@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ExamRun } from "@/components/pages/ExamRun";
 import { Skeleton } from "@/components/ui/kit";
 
-export const metadata: Metadata = { title: "পরীক্ষা" };
+export const metadata: Metadata = { title: "পরীক্ষা", robots: { index: false } };
 
 export default function Page({ params }: PageProps<"/exams/[id]">) {
   return (

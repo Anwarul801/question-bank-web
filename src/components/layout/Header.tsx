@@ -189,15 +189,15 @@ export function Header() {
           className="absolute inset-x-0 top-full max-h-[calc(100vh-70px)] overflow-auto border-y border-line bg-surface shadow-[0_28px_56px_rgba(10,47,85,.22)] min-[1241px]:hidden"
         >
           <div className="flex flex-col gap-3 px-4.5 pb-5 pt-3.5">
-            <div className="flex items-center gap-3 rounded-[14px] border border-line bg-bg px-3.5 py-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-navy-soft text-navy">
+            <div className="flex items-center gap-3 rounded-lg border border-line bg-bg px-3.5 py-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-soft text-navy">
                 <Icon name={trackIcon} size={18} />
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-[13px] text-muted">আমার প্রস্তুতি</span>
                 <strong className="text-[15px]">{trackName}</strong>
               </span>
-              <Link href="/#pick" onClick={closeAll} className="flex h-10 shrink-0 items-center rounded-[10px] border border-navy px-3 text-sm font-semibold text-navy">
+              <Link href="/#pick" onClick={closeAll} className="flex h-10 shrink-0 items-center rounded-lg border border-navy px-3 text-sm font-semibold text-navy">
                 {picked ? "বদলান" : "বাছাই করুন"}
               </Link>
             </div>
@@ -205,14 +205,14 @@ export function Header() {
               {sections.map((s, i) => {
                 const open = msec === i;
                 return (
-                  <div key={s.name} className={`rounded-[14px] border ${open ? "border-line bg-bg" : "border-transparent"}`}>
+                  <div key={s.name} className={`rounded-lg border ${open ? "border-line bg-bg" : "border-transparent"}`}>
                     <button
                       type="button"
                       aria-expanded={open}
                       onClick={() => setMsec(open ? -1 : i)}
                       className="flex min-h-[58px] w-full items-center gap-3 px-2.5 py-2 text-left"
                     >
-                      <span className={`flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[10px] ${tone(i)}`}>
+                      <span className={`flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-lg ${tone(i)}`}>
                         <Icon name={s.icon} size={18} />
                       </span>
                       <span className="flex min-w-0 flex-1 flex-col">
@@ -224,15 +224,15 @@ export function Header() {
                     {open && (
                       <div className="flex flex-col gap-1 pb-3 pl-[58px] pr-2.5">
                         {s.ways.map(([t, sub, href]) => (
-                          <Link key={t} href={href} onClick={closeAll} className="flex flex-col rounded-[10px] border border-line bg-surface px-3 py-2">
+                          <Link key={t} href={href} onClick={closeAll} className="flex flex-col rounded-lg border border-line bg-surface px-3 py-2">
                             <strong className="text-sm">{t}</strong>
                             <span className="text-xs text-muted">{sub}</span>
                           </Link>
                         ))}
                         <span className="mt-1 text-xs text-muted">
-                          ফিল্টার: {s.filters.join(" · ")} · {trackCat} অনুযায়ী
+                          ফিল্টার: {s.filters.join(", ")}, {trackCat} অনুযায়ী
                         </span>
-                        <Link href={s.href} onClick={closeAll} className="mt-1 flex h-10 items-center self-start rounded-[10px] bg-navy px-3.5 text-sm font-semibold text-surface">
+                        <Link href={s.href} onClick={closeAll} className="mt-1 flex h-10 items-center self-start rounded-lg bg-navy px-3.5 text-sm font-semibold text-surface">
                           {s.name} পেজে যান
                         </Link>
                       </div>
@@ -308,12 +308,12 @@ function MegaMenu({
     >
       <div className="container-x flex flex-wrap gap-x-9 gap-y-6 pb-5.5 pt-6.5">
         <div className="flex min-w-[220px] flex-[0_1_250px] flex-col gap-3">
-          <span className={`flex h-12 w-12 items-center justify-center rounded-[14px] ${tone(index)}`}>
+          <span className={`flex h-12 w-12 items-center justify-center rounded-lg ${tone(index)}`}>
             <Icon name={s.icon} size={24} />
           </span>
           <strong className="font-display text-2xl leading-tight">{s.name}</strong>
           <span className="text-[15px] leading-relaxed text-muted">{s.desc}</span>
-          <div className="mt-1 flex flex-col gap-1 rounded-[14px] border border-line bg-bg px-3.5 py-3 text-sm">
+          <div className="mt-1 flex flex-col gap-1 rounded-lg border border-line bg-bg px-3.5 py-3 text-sm">
             <span className="text-muted">{trackName ? "এখন দেখাচ্ছে আপনার প্রস্তুতি অনুযায়ী" : "পরীক্ষা বাছাই করেননি, তাই সব দেখাচ্ছে"}</span>
             <strong className="text-[15px]">{trackName ?? "বাছাই করুন"}</strong>
             <Link href="/#pick" onClick={onClose} className="font-semibold text-navy">
@@ -323,7 +323,7 @@ function MegaMenu({
         </div>
 
         <div className="flex min-w-0 flex-[2_1_440px] flex-col gap-2.5">
-          <span className="text-[13px] font-bold tracking-wide text-muted">ধাপ ১ · পরীক্ষা বাছাই করুন</span>
+          <span className="text-[13px] font-bold tracking-wide text-muted">ধাপ ১, পরীক্ষা বাছাই করুন</span>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-1.5">
             {groups.map((g, gi) => (
               <div key={g.key} className="contents">
@@ -346,7 +346,7 @@ function MegaMenu({
                         mine ? "border-navy bg-navy-soft" : "border-transparent hover:bg-bg"
                       }`}
                     >
-                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] ${tone(ci)}`}>
+                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tone(ci)}`}>
                         <Icon name={iconFromRemix(c.icon)} size={16} />
                       </span>
                       <span className="flex min-w-0 flex-1 flex-col">
@@ -363,7 +363,7 @@ function MegaMenu({
         </div>
 
         <div className="flex min-w-[220px] flex-[1_1_230px] flex-col gap-2.5">
-          <span className="text-[13px] font-bold tracking-wide text-muted">ধাপ ২ · {s.waysHead}</span>
+          <span className="text-[13px] font-bold tracking-wide text-muted">ধাপ ২, {s.waysHead}</span>
           <div className="flex flex-col gap-1">
             {s.ways.map(([t, sub, href]) => (
               <Link key={t} href={href} onClick={onClose} className="flex flex-col rounded-xl border border-transparent bg-bg px-3 py-2.5 hover:border-line">

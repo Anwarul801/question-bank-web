@@ -145,7 +145,7 @@ export function IdsStudy({
                       setMode(m);
                       setScore({ done: 0, right: 0 });
                     }}
-                    className={`h-[38px] rounded-[9px] px-3.5 text-sm font-semibold ${mode === m ? "bg-surface text-navy shadow-card" : "text-muted"}`}
+                    className={`h-[38px] rounded-lg px-3.5 text-sm font-semibold ${mode === m ? "bg-surface text-navy shadow-card" : "text-muted"}`}
                   >
                     {m === "read" ? "উত্তরসহ পড়ুন" : "আবার উত্তর দিন"}
                   </button>
@@ -171,7 +171,7 @@ export function IdsStudy({
             )}
             {mode === "practice" && score.done > 0 && (
               <strong className="ml-auto text-sm">
-                উত্তর {bn(score.done)}টি · সঠিক <span className="text-ok">{bn(score.right)}</span>
+                উত্তর {bn(score.done)}টি, সঠিক <span className="text-ok">{bn(score.right)}</span>
               </strong>
             )}
           </div>

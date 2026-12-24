@@ -85,7 +85,7 @@ export function ModelTestsView() {
     const s = subjects.find((x) => x.id === id);
     return s ? s.name_bn || s.name : "";
   };
-  const summary = `${chosen.length ? chosen.map(subjName).join(", ") : "সব বিষয়"} · ${bn(count)}টি প্রশ্ন · ${bn(Math.round(count * 0.6))} মিনিট · নেগেটিভ ${neg ? "০.২৫" : "নেই"}`;
+  const summary = `${chosen.length ? chosen.map(subjName).join(", ") : "সব বিষয়"}, ${bn(count)}টি প্রশ্ন, ${bn(Math.round(count * 0.6))} মিনিট, নেগেটিভ ${neg ? "০.২৫" : "নেই"}`;
 
   if (paper) {
     return (
@@ -152,7 +152,7 @@ export function ModelTestsView() {
         )}
 
         {tab === 2 && (
-          <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-surface p-6">
+          <div className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-6">
             <h2 className="text-2xl font-bold">নিজের মতো টেস্ট বানান</h2>
             <FilterBlock title="বিষয় (একাধিক বাছাই করা যায়)" first>
               <div className="flex flex-wrap gap-1.5">

@@ -10,7 +10,7 @@ import { fmtDate } from "@/components/exam/ExamCardView";
 import { ResultView } from "@/components/exam/TestRunner";
 import { Icon } from "@/components/ui/Icon";
 import { btn, ErrorBox, PageHead, Skeleton } from "@/components/ui/kit";
-import { bn } from "@/lib/bn";
+import { bn, nth } from "@/lib/bn";
 import { api } from "@/lib/client";
 
 function cheer(pct: number) {
@@ -71,7 +71,7 @@ function Inner({ id }: { id: string }) {
         {!r && !error && <Skeleton rows={3} />}
 
         {r && r.result_published === false && (
-          <div className="flex flex-col items-center gap-4 rounded-[24px] border border-line bg-surface px-6 py-12 text-center">
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-line bg-surface px-6 py-12 text-center">
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-soft text-amber">
               <Icon name="clock" size={38} />
             </span>
@@ -136,7 +136,7 @@ function Extra({ r }: { r: FullResult }) {
           <Link href={`/leaderboard/${r.exam.id}`} className="flex items-center gap-3 rounded-2xl bg-amber-soft px-4 py-3 text-ink">
             <Icon name="trophy" size={22} className="text-amber" />
             <span className="flex-1 font-semibold">
-              মেধাতালিকায় {bn(r.rank)}তম · {bn(r.participants ?? 0)} জনের মধ্যে
+              মেধাতালিকায় {nth(r.rank)}, {bn(r.participants ?? 0)} জনের মধ্যে
             </span>
             <span className="text-sm font-bold text-navy">দেখুন →</span>
           </Link>
@@ -153,7 +153,7 @@ function Extra({ r }: { r: FullResult }) {
                 <div className="flex items-center justify-between gap-3 text-[15px]">
                   <span className="font-semibold">{s.name}</span>
                   <span className="text-sm text-muted">
-                    সঠিক {bn(s.correct)} · ভুল {bn(s.wrong)} · মোট {bn(s.questions)}
+                    সঠিক {bn(s.correct)}, ভুল {bn(s.wrong)}, মোট {bn(s.questions)}
                   </span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-bg">
@@ -173,7 +173,7 @@ function Extra({ r }: { r: FullResult }) {
               <Link
                 key={t.id}
                 href={`/practice?topic_id=${t.id}&title=${encodeURIComponent(t.name)}`}
-                className="flex flex-col gap-1 rounded-[18px] border border-line bg-surface p-4 text-ink hover:border-navy"
+                className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-4 text-ink hover:border-navy"
               >
                 <strong className="leading-snug">{t.name}</strong>
                 <span className="text-sm text-muted">

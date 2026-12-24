@@ -10,7 +10,7 @@ import { daysLeft, useStudyPlan } from "./studyPlan";
 export function PlanCountdownCard({ className = "" }: { className?: string }) {
   const plan = useStudyPlan();
   if (plan === undefined) return null;
-  const base = `group flex items-center gap-4 rounded-[20px] border border-line bg-surface p-4.5 text-ink transition hover:border-navy hover:text-ink hover:shadow-sm ${className}`;
+  const base = `group flex items-center gap-4 rounded-xl border border-line bg-surface p-4.5 text-ink transition hover:border-navy hover:text-ink hover:shadow-sm ${className}`;
 
   if (!plan)
     return (
@@ -36,7 +36,7 @@ export function PlanCountdownCard({ className = "" }: { className?: string }) {
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <strong className="truncate text-[17px]">{plan.exam}</strong>
-        <span className="text-[13.5px] text-muted">{d < 0 ? "পরীক্ষা হয়ে গেছে · নতুন তারিখ দিন" : `পরীক্ষা: ${bnDate(plan.date)}`}</span>
+        <span className="text-[13.5px] text-muted">{d < 0 ? "পরীক্ষা হয়ে গেছে, নতুন তারিখ দিন" : `পরীক্ষা: ${bnDate(plan.date)}`}</span>
       </span>
       <Icon name="chevRight" size={18} className="text-muted transition group-hover:translate-x-0.5" />
     </Link>

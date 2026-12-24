@@ -80,7 +80,7 @@ export function StudyLinks({
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(ids)) if (v) q.set(k, String(v));
   const read = (type: string) => `/questions?${q}&type=${type}`;
-  const test = `/practice?${q}&count=20&start=1&title=${encodeURIComponent(`টেস্ট · ${title}`)}`;
+  const test = `/practice?${q}&count=20&start=1&title=${encodeURIComponent(`টেস্ট, ${title}`)}`;
   const chip = (href: string, icon: IconName, label: string) => (
     <Link
       href={href}

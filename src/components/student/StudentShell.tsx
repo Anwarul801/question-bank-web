@@ -147,9 +147,9 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
         <aside aria-label="স্টুডেন্ট মেনু" className="sticky top-[94px] hidden max-h-[calc(100vh-110px)] w-[264px] shrink-0 flex-col gap-4 self-start overflow-y-auto pb-2 [scrollbar-width:thin] lg:flex [&>*]:shrink-0">
           {/* who */}
           {!ready ? (
-            <div className="h-[132px] animate-pulse rounded-[22px] border border-line bg-surface" />
+            <div className="h-[132px] animate-pulse rounded-2xl border border-line bg-surface" />
           ) : user ? (
-            <div className="relative overflow-hidden rounded-[22px] bg-deep p-4 text-white">
+            <div className="relative overflow-hidden rounded-2xl bg-deep p-4 text-white">
               <div aria-hidden="true" className="absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(76,150,220,.5),transparent_65%)]" />
               <div className="relative flex items-center gap-3">
                 <Avatar src={user.avatar} name={user.name} size={46} className="border-2 border-white/70" />
@@ -167,7 +167,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           ) : (
-            <div className="flex flex-col gap-3 rounded-[22px] border border-line bg-surface p-4">
+            <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
               <strong className="text-[15px]">গেস্ট হিসেবে আছেন</strong>
               <span className="text-[13px] leading-relaxed text-muted">লগইন করলে ফলাফল, অগ্রগতি আর বুকমার্ক অ্যাপ ও ওয়েবে একসাথে থাকবে।</span>
               <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="inline-flex h-10 items-center justify-center rounded-xl bg-navy text-sm font-semibold text-surface hover:text-surface">
@@ -177,7 +177,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
           )}
 
           {/* menu */}
-          <nav className="flex flex-col gap-3 rounded-[22px] border border-line bg-surface p-2.5">
+          <nav className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-2.5">
             {STUDENT_NAV.map((g) => (
               <div key={g.title || "home"} className="flex flex-col gap-0.5">
                 {g.title && <span className="px-3 pb-1 pt-1.5 text-[11.5px] font-bold tracking-wide text-muted">{g.title}</span>}
@@ -204,7 +204,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* shortcuts to the public study pages */}
-          <div className="flex flex-col gap-2 rounded-[22px] border border-line bg-surface p-3">
+          <div className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3">
             <span className="px-1 text-[11.5px] font-bold tracking-wide text-muted">দ্রুত যান</span>
             <div className="grid grid-cols-2 gap-1.5">
               {SHORTCUTS.map(([href, label, icon]) => (
@@ -217,7 +217,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
           </div>
 
           {user && !user.is_premium && !freeMode && (
-            <Link href="/pricing" className="group relative flex flex-col gap-1.5 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#FFF4DB] to-[#FDEBEE] p-4 text-[#0b1b33] hover:text-[#0b1b33] dark:from-[#33270c] dark:to-[#3a1520] dark:text-ink">
+            <Link href="/pricing" className="group relative flex flex-col gap-1.5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#FFF4DB] to-[#FDEBEE] p-4 text-[#0b1b33] hover:text-[#0b1b33] dark:from-[#33270c] dark:to-[#3a1520] dark:text-ink">
               <span className="flex items-center gap-2 text-sm font-bold">
                 <Icon name="star" size={16} className="text-[#C27C00]" />
                 প্রিমিয়ামে আপগ্রেড

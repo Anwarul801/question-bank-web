@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { OmrView, type OmrFilters } from "@/components/tools/OmrView";
 import { Skeleton } from "@/components/ui/kit";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/omr" },
   title: "OMR প্র্যাকটিস",
   description: "আসল পরীক্ষার মতো OMR শিটে বৃত্ত ভরাট করে MCQ অনুশীলন। ২৫ থেকে ১০০ প্রশ্ন, সময় ধরে, শেষে নেগেটিভ মার্কিংসহ নম্বর।",
 };

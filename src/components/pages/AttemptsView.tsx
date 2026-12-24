@@ -44,7 +44,7 @@ function List() {
         const ratio = a.score !== null && a.total_marks > 0 ? Math.min(1, Math.max(0, a.score / a.total_marks)) : null;
         const href = running ? `/exams/${a.exam.id}` : `/result/${a.attempt_id}`;
         return (
-          <Link key={a.attempt_id} href={href} className="group flex items-center gap-4 rounded-[20px] border border-line bg-surface p-4 text-ink transition hover:border-navy md:p-5">
+          <Link key={a.attempt_id} href={href} className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-4 text-ink transition hover:border-navy md:p-5">
             {ratio !== null ? (
               <div className="relative flex items-center justify-center">
                 <Ring ratio={ratio} />
@@ -64,7 +64,7 @@ function List() {
             </span>
             <span className="flex shrink-0 flex-col items-end gap-1">
               {running ? (
-                <Pill tone="amber">চলছে · আবার শুরু</Pill>
+                <Pill tone="amber">চলছে, আবার শুরু</Pill>
               ) : a.score !== null ? (
                 <strong className="font-display text-xl text-navy">
                   {num2(a.score)}

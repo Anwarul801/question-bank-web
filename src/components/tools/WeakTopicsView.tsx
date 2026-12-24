@@ -75,11 +75,11 @@ function Weak() {
   return (
     <>
       {hero}
-      <div className="rounded-[20px] border border-line bg-surface p-4.5">
+      <div className="rounded-xl border border-line bg-surface p-4.5">
         <ExamSelect />
       </div>
       {enough.length === 0 ? (
-        <div className="flex items-start gap-3 rounded-[20px] bg-amber-soft p-4.5 text-amber">
+        <div className="flex items-start gap-3 rounded-xl bg-amber-soft p-4.5 text-amber">
           <Icon name="alert" size={22} className="mt-0.5 shrink-0" />
           <p className="text-[15px] font-semibold leading-relaxed">কোনো বিষয়ে অন্তত ৫টি MCQ-র উত্তর দিলে এখানে বিষয়ভিত্তিক নির্ভুলতা দেখা যাবে।</p>
         </div>
@@ -104,7 +104,7 @@ function Weak() {
                 icon="book"
                 toneClass="bg-bg text-muted"
                 title={subjectName(r.s)}
-                sub={`${bn(r.answered)}টি উত্তর · অন্তত ${bn(MIN)}টি দরকার`}
+                sub={`${bn(r.answered)}টি উত্তর, অন্তত ${bn(MIN)}টি দরকার`}
               />
             ))}
           </div>
@@ -118,7 +118,7 @@ function WeakRow({ s, answered, correct, i }: { s: SubjectRow; answered: number;
   const acc = correct / answered;
   const look = acc < 0.5 ? { text: "text-brand", bg: "bg-brand-soft", bar: "bg-brand", label: "দুর্বল" } : acc < 0.75 ? { text: "text-amber", bg: "bg-amber-soft", bar: "bg-amber", label: "মাঝারি" } : { text: "text-ok", bg: "bg-ok-soft", bar: "bg-ok", label: "ভালো" };
   return (
-    <Link href={subjectLink(s)} className="group flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5 text-ink transition hover:border-navy hover:text-ink hover:shadow-sm">
+    <Link href={subjectLink(s)} className="group flex flex-col gap-3 rounded-xl border border-line bg-surface p-5 text-ink transition hover:border-navy hover:text-ink hover:shadow-sm">
       <div className="flex items-center gap-3">
         <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tone(i)}`}>
           <Icon name="book" size={20} />

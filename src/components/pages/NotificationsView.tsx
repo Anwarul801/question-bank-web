@@ -79,7 +79,7 @@ function Inner() {
       <Column>
         {p.error && <ErrorBox text={p.error} onRetry={p.retry} />}
         {p.items.length > 0 && (
-          <ul className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-surface">
+          <ul className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface">
             {p.items.map((n) => (
               <li key={n.id} className="border-b border-line last:border-0">
                 <button type="button" onClick={() => open(n)} className={`flex w-full items-start gap-3.5 px-5 py-4 text-left transition hover:bg-bg ${n.read ? "" : "bg-navy-soft/60"}`}>

@@ -8,7 +8,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { fmtDate } from "@/components/exam/ExamCardView";
 import { Icon } from "@/components/ui/Icon";
 import { btn, Empty, ErrorBox, PageHead, Skeleton } from "@/components/ui/kit";
-import { bn } from "@/lib/bn";
+import { bn, nth } from "@/lib/bn";
 import { api } from "@/lib/client";
 import type { ExamDetail } from "@/lib/types";
 
@@ -51,7 +51,7 @@ export function LeaderboardView({ id }: { id: string }) {
 
         {d?.published && (
           <>
-            <div className="grid grid-cols-3 gap-3 rounded-[24px] bg-deep p-5 text-center text-white md:p-6">
+            <div className="grid grid-cols-3 gap-3 rounded-2xl bg-deep p-5 text-center text-white md:p-6">
               {(
                 [
                   [d.me ? bn(d.me.rank) : "—", "আপনার অবস্থান"],
@@ -74,28 +74,28 @@ export function LeaderboardView({ id }: { id: string }) {
             {podium.length > 0 && (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {podium.map((t) => (
-                  <div key={t.rank} className={`flex flex-col items-center gap-2 rounded-[20px] border p-5 text-center ${t.is_me ? "border-navy bg-navy-soft" : "border-line bg-surface"}`}>
+                  <div key={t.rank} className={`flex flex-col items-center gap-2 rounded-xl border p-5 text-center ${t.is_me ? "border-navy bg-navy-soft" : "border-line bg-surface"}`}>
                     <div className="relative">
                       <Avatar src={t.avatar} name={t.name} size={64} />
                       <span className={`absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white ${MEDAL[t.rank]}`}>{bn(t.rank)}</span>
                     </div>
                     <strong className="line-clamp-1">{t.name}{t.is_me ? " (আপনি)" : ""}</strong>
                     <span className="font-display text-2xl font-bold text-navy">{num2(t.score)}</span>
-                    <span className="text-xs text-muted">সঠিক {bn(t.correct)} · ভুল {bn(t.wrong)} · {clock(t.time_taken_seconds)}</span>
+                    <span className="text-xs text-muted">সঠিক {bn(t.correct)}, ভুল {bn(t.wrong)}, {clock(t.time_taken_seconds)}</span>
                   </div>
                 ))}
               </div>
             )}
 
             {top.length > 3 && (
-              <ol className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-surface">
+              <ol className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface">
                 {top.slice(3).map((t) => (
                   <li key={t.rank} className={`flex items-center gap-3 border-b border-line px-4 py-3 last:border-0 ${t.is_me ? "bg-navy-soft" : ""}`}>
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg text-sm font-bold">{bn(t.rank)}</span>
                     <Avatar src={t.avatar} name={t.name} size={40} />
                     <span className="flex min-w-0 flex-1 flex-col">
                       <strong className="truncate">{t.name}{t.is_me ? " (আপনি)" : ""}</strong>
-                      <span className="text-xs text-muted">সঠিক {bn(t.correct)} · ভুল {bn(t.wrong)} · {clock(t.time_taken_seconds)}</span>
+                      <span className="text-xs text-muted">সঠিক {bn(t.correct)}, ভুল {bn(t.wrong)}, {clock(t.time_taken_seconds)}</span>
                     </span>
                     <strong className="font-display text-lg text-navy">{num2(t.score)}</strong>
                   </li>
@@ -104,9 +104,9 @@ export function LeaderboardView({ id }: { id: string }) {
             )}
             {top.length === 0 && <Empty title="এখনো কেউ অংশ নেয়নি" />}
             {d.me && d.me.rank > top.length && (
-              <div className="flex items-center gap-3 rounded-[20px] border border-navy bg-navy-soft px-4 py-3">
+              <div className="flex items-center gap-3 rounded-xl border border-navy bg-navy-soft px-4 py-3">
                 <Icon name="user" size={20} className="text-navy" />
-                <span className="flex-1 font-semibold">আপনার অবস্থান {bn(d.me.rank)}তম</span>
+                <span className="flex-1 font-semibold">আপনার অবস্থান {nth(d.me.rank)}</span>
                 <strong className="font-display text-lg text-navy">{num2(d.me.score)}</strong>
               </div>
             )}

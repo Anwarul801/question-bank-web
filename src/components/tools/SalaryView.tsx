@@ -62,7 +62,7 @@ export function SalaryView() {
       <PageBody>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_420px]">
           <div className="flex min-w-0 flex-col gap-5">
-            <div className="relative overflow-hidden rounded-[24px] bg-deep p-6 text-white md:p-7">
+            <div className="relative overflow-hidden rounded-2xl bg-deep p-6 text-white md:p-7">
               <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-white/[0.06]" />
               <div className="relative flex flex-col gap-2">
                 <span className="text-[14px] text-white/80">{ORD[grade]} গ্রেডের শুরুর মূল বেতন</span>
@@ -71,11 +71,11 @@ export function SalaryView() {
                   <span className="rounded-full bg-white/15 px-3 py-1 text-[13px] font-semibold">আগে ৳ {tk(old)}</span>
                   <span className="rounded-full bg-[#7FE0B5]/20 px-3 py-1 text-[13px] font-semibold text-[#7FE0B5]">+{bn(rise)}% বেড়েছে</span>
                 </div>
-                <span className="mt-1 text-[12.5px] text-white/65">৯ম জাতীয় বেতন স্কেল ২০২৬ · কার্যকর ১ জুলাই ২০২৬</span>
+                <span className="mt-1 text-[12.5px] text-white/65">৯ম জাতীয় বেতন স্কেল ২০২৬, কার্যকর ১ জুলাই ২০২৬</span>
               </div>
             </div>
 
-            <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-5">
+            <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
               <h2 className="text-lg font-bold">গ্রেড বেছে নিন</h2>
               <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
                 {GRADES.map((g) => (
@@ -86,7 +86,7 @@ export function SalaryView() {
               </div>
             </section>
 
-            <section className="flex flex-col gap-4 rounded-[20px] border border-line bg-surface p-5">
+            <section className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-5">
               <h2 className="text-lg font-bold">মাসিক হিসাব (আনুমানিক)</h2>
               <div className="flex flex-col gap-2">
                 <span className="text-sm font-bold text-muted">বাড়ি ভাড়া (মূল বেতনের %)</span>
@@ -126,7 +126,7 @@ export function SalaryView() {
           </div>
 
           <aside className="flex flex-col gap-3 lg:sticky lg:top-24 lg:self-start">
-            <section className="rounded-[20px] border border-line bg-surface p-5">
+            <section className="rounded-xl border border-line bg-surface p-5">
               <h2 className="mb-2 text-lg font-bold">সব গ্রেড এক নজরে</h2>
               <table className="w-full text-[14.5px]">
                 <thead>

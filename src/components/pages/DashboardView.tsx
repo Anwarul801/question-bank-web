@@ -130,7 +130,7 @@ function Dashboard() {
             <Card title="পড়ার ধারাবাহিকতা" sub="যেদিন অন্তত একটি প্রশ্নের উত্তর দিয়েছেন">
               <ActivityHeatmap days={ready ? progress.days : []} now={now} />
             </Card>
-            <Card title="বিষয়ভিত্তিক দক্ষতা" sub={`${track.name} · প্রশ্ন ব্যাংকের কতটা পড়েছেন`} action={{ href: "/syllabus", label: "বিশ্লেষণ" }}>
+            <Card title="বিষয়ভিত্তিক দক্ষতা" sub={`${track.name}, প্রশ্ন ব্যাংকের কতটা পড়েছেন`} action={{ href: "/syllabus", label: "বিশ্লেষণ" }}>
               {subjects === null ? (
                 <div className="h-[200px] animate-pulse rounded-xl bg-bg" />
               ) : mastery.length ? (
@@ -162,7 +162,7 @@ function Dashboard() {
 
 function Card({ title, sub, action, children, className = "" }: { title: string; sub?: string; action?: { href: string; label: string }; children: React.ReactNode; className?: string }) {
   return (
-    <section aria-label={title} className={`flex min-w-0 flex-col gap-4 rounded-[22px] border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(11,27,51,.03)] ${className}`}>
+    <section aria-label={title} className={`flex min-w-0 flex-col gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(11,27,51,.03)] ${className}`}>
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
           <h2 className="text-[17px] font-bold leading-snug">{title}</h2>
@@ -244,7 +244,7 @@ function Hero({ name, now, trackName, chosen }: { name: string; now: Date | null
   const first = name.trim().split(/\s+/)[0] || name;
 
   return (
-    <section aria-label="আজকের সারসংক্ষেপ" className="relative overflow-hidden rounded-[26px] bg-deep text-white shadow-[0_24px_48px_-24px_rgba(10,47,85,.6)]">
+    <section aria-label="আজকের সারসংক্ষেপ" className="relative overflow-hidden rounded-2xl bg-deep text-white shadow-[0_24px_48px_-24px_rgba(10,47,85,.6)]">
       <div aria-hidden="true" className="absolute -right-24 -top-32 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(76,150,220,.45),transparent_62%)]" />
       <div aria-hidden="true" className="absolute -bottom-40 left-1/3 h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(208,26,58,.22),transparent_65%)]" />
       <div className="relative flex flex-col gap-6 p-6 md:flex-row md:items-center md:p-8">
@@ -305,7 +305,7 @@ function Hero({ name, now, trackName, chosen }: { name: string; now: Date | null
           </div>
         </div>
 
-        <div className="relative grid shrink-0 grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 rounded-[22px] bg-white/[.06] px-5 py-4 ring-1 ring-white/10 md:flex md:flex-col md:gap-2 md:self-center md:px-6 md:py-5">
+        <div className="relative grid shrink-0 grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 rounded-2xl bg-white/[.06] px-5 py-4 ring-1 ring-white/10 md:flex md:flex-col md:gap-2 md:self-center md:px-6 md:py-5">
           <span className="col-start-2 row-start-1 self-end text-[12px] font-bold tracking-wide text-[#C9D8EA]">আজকের লক্ষ্য</span>
           <button type="button" onClick={() => setPicking(!picking)} aria-expanded={picking} aria-label={`আজ ${bn(today)}/${bn(goal)}টি প্রশ্ন। লক্ষ্য বদলাতে চাপুন`} className="relative col-start-1 row-span-2 row-start-1 flex items-center justify-center rounded-full">
             <GoalRing value={goal ? today / goal : 0} done={left === 0} />
@@ -353,7 +353,7 @@ function Hero({ name, now, trackName, chosen }: { name: string; now: Date | null
 
 function Kpi({ icon, tone, label, value, sub, children }: { icon: IconName; tone: string; label: string; value: string; sub?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-3 rounded-[22px] border border-line bg-surface p-4.5">
+    <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-surface p-4.5">
       <div className="flex items-center justify-between gap-2">
         <span className="text-[13.5px] font-semibold text-muted">{label}</span>
         <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${tone}`}>
@@ -394,7 +394,7 @@ function Kpis({ scored, now }: { scored: TrendPoint[]; now: Date | null }) {
   return (
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
       <Kpi icon="check" tone="bg-navy-soft text-navy" label="মোট সমাধান" value={bn(answered)} sub={`আজ ${bn(today)}টি প্রশ্ন`} />
-      <Kpi icon="target" tone="bg-ok-soft text-ok" label="নির্ভুলতা" value={`${bn(acc)}%`} sub={answered ? `${bn(right)} ঠিক · ${bn(answered - right)} ভুল` : "প্র্যাকটিস করলে হিসাব শুরু হবে"}>
+      <Kpi icon="target" tone="bg-ok-soft text-ok" label="নির্ভুলতা" value={`${bn(acc)}%`} sub={answered ? `${bn(right)} ঠিক, ${bn(answered - right)} ভুল` : "প্র্যাকটিস করলে হিসাব শুরু হবে"}>
         <span className="mb-1 h-2 w-16 overflow-hidden rounded-full bg-ok-soft" aria-hidden="true">
           <span className="block h-full rounded-full bg-ok" style={{ width: `${acc}%` }} />
         </span>
@@ -467,7 +467,7 @@ function RecentResults({ attempts }: { attempts: Load<AttemptRow[]> }) {
                     <span className="text-xs text-muted">{fmtDate(a.submitted_at ?? a.started_at, false)}</span>
                   </span>
                   {open ? (
-                    <Pill tone="amber">চলছে · শেষ করুন</Pill>
+                    <Pill tone="amber">চলছে, শেষ করুন</Pill>
                   ) : pct === null ? (
                     <Pill tone="muted">ফলের অপেক্ষায়</Pill>
                   ) : (
@@ -507,7 +507,7 @@ function Today({ live, jobs, verified }: { live: ExamCard[]; jobs: MyJob[]; veri
   ];
   if (due) tasks.push({ icon: "redo", title: `${bn(due)}টি প্রশ্ন রিভিউ করুন`, sub: "ভুল করা প্রশ্ন আবার ফিরে এসেছে", href: "/review", done: false });
   const running = live.find((e) => e.state === "running");
-  if (running) tasks.push({ icon: "live", title: running.title, sub: running.me?.registered === false && running.registration_required ? "লাইভ চলছে · রেজিস্ট্রেশন দরকার" : "লাইভ পরীক্ষা চলছে, এখনই দিন", href: `/exams/${running.id}`, done: false, urgent: true });
+  if (running) tasks.push({ icon: "live", title: running.title, sub: running.me?.registered === false && running.registration_required ? "লাইভ চলছে, রেজিস্ট্রেশন দরকার" : "লাইভ পরীক্ষা চলছে, এখনই দিন", href: `/exams/${running.id}`, done: false, urgent: true });
   const soon = now
     ? jobs.filter((j) => j.next && new Date(j.next.at).getTime() - now.getTime() < 7 * 86400000 && new Date(j.next.at) > now).sort((a, b) => a.next!.at.localeCompare(b.next!.at))[0]
     : undefined;
@@ -573,7 +573,7 @@ function LiveCard({ live }: { live: Load<ExamCard[]> }) {
                   </span>
                   <strong className="line-clamp-2 text-[14.5px] leading-snug">{e.title}</strong>
                   <span className="text-xs text-muted">
-                    {fmtDate(e.starts_at)} · {bn(e.questions_count)} প্রশ্ন · {bn(e.duration_minutes)} মিনিট
+                    {fmtDate(e.starts_at)}, {bn(e.questions_count)} প্রশ্ন, {bn(e.duration_minutes)} মিনিট
                   </span>
                 </Link>
               </li>
@@ -608,7 +608,7 @@ function JobsCard({ jobs }: { jobs: Load<MyJob[]> }) {
                   <span className="flex min-w-0 flex-1 flex-col">
                     <strong className="truncate text-[14px] font-semibold group-hover:text-navy">{j.circular.title}</strong>
                     <span className="truncate text-xs text-muted">
-                      {j.next!.label} · {fmtDate(j.next!.at, false)}
+                      {j.next!.label}, {fmtDate(j.next!.at, false)}
                     </span>
                   </span>
                 </Link>
@@ -631,7 +631,7 @@ function PlanCard() {
   const left = sub && now ? Math.max(0, Math.ceil((new Date(sub.ends_at).getTime() - now.getTime()) / 86400000)) : null;
 
   return (
-    <section aria-label="প্ল্যান ও পয়েন্ট" className="flex flex-col overflow-hidden rounded-[22px] border border-line bg-surface">
+    <section aria-label="প্ল্যান ও পয়েন্ট" className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
       {user.is_premium ? (
         <div className="flex flex-col gap-2 bg-gradient-to-br from-[#FFF4DB] to-[#FFE9C2] p-5 text-[#3a2a00] dark:from-[#33270c] dark:to-[#2a200a] dark:text-ink">
           <span className="flex items-center gap-2 text-sm font-bold">
@@ -641,7 +641,7 @@ function PlanCard() {
           <strong className="text-lg leading-snug">{sub?.package ?? "প্রিমিয়াম"}</strong>
           {sub && (
             <span className="text-[13px] opacity-80">
-              {fmtDate(sub.ends_at, false)} পর্যন্ত{left !== null ? ` · ${bn(left)} দিন বাকি` : ""}
+              {fmtDate(sub.ends_at, false)} পর্যন্ত{left !== null ? `, ${bn(left)} দিন বাকি` : ""}
             </span>
           )}
           <Link href="/account/subscriptions" className="mt-1 self-start text-[13px] font-bold text-[#8A5A00] dark:text-amber">

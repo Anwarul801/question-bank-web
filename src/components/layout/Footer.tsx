@@ -31,6 +31,7 @@ const COLS = [
   {
     title: "ফিচার",
     links: [
+      ["সব বিষয় ও টপিক", "/subjects"],
       ["প্রশ্ন ব্যাংক", "/questions"],
       ["বিগত প্রশ্ন", "/past-exams"],
       ["মডেল টেস্ট", "/exams"],
@@ -71,7 +72,7 @@ export function Footer({ tracks, support }: { tracks: TrackNode[]; support: Supp
               width={611}
               height={320}
               style={{ height: 76, width: "auto" }}
-              className="block rounded-[14px] bg-white px-1.5 py-1"
+              className="block rounded-lg bg-white px-1.5 py-1"
             />
             <span className="text-[13px] text-[#9FB3CB]">চাকরির প্রস্তুতি, এক অ্যাপে</span>
           </Link>
@@ -99,7 +100,7 @@ export function Footer({ tracks, support }: { tracks: TrackNode[]; support: Supp
                 href={href}
                 target="_blank"
                 rel="noopener"
-                className="flex h-10 items-center rounded-[10px] border border-white/20 px-3.5 text-sm font-semibold text-white"
+                className="flex h-10 items-center rounded-lg border border-white/20 px-3.5 text-sm font-semibold text-white"
               >
                 {name}
               </a>
