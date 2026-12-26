@@ -175,10 +175,7 @@ export function Header() {
           trackName={picked ? trackName : null}
           groups={groups}
           pickedRootId={picked?.root.id}
-          onPick={(id) => {
-            pick(id);
-            setMenu(-1);
-          }}
+          onPick={pick} // stays open: the exam is step 1, the visitor goes on to step 2
           onClose={() => setMenu(-1)}
         />
       )}
@@ -323,7 +320,7 @@ function MegaMenu({
         </div>
 
         <div className="flex min-w-0 flex-[2_1_440px] flex-col gap-2.5">
-          <span className="text-[13px] font-bold tracking-wide text-muted">ধাপ ১, পরীক্ষা বাছাই করুন</span>
+          <StepHead n="১" text="প্রথমে পরীক্ষা বাছাই করুন" />
           <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-1.5">
             {groups.map((g, gi) => (
               <div key={g.key} className="contents">
@@ -363,7 +360,7 @@ function MegaMenu({
         </div>
 
         <div className="flex min-w-[220px] flex-[1_1_230px] flex-col gap-2.5">
-          <span className="text-[13px] font-bold tracking-wide text-muted">ধাপ ২, {s.waysHead}</span>
+          <StepHead n="২" text={`তারপর ${s.waysHead}`} />
           <div className="flex flex-col gap-1">
             {s.ways.map(([t, sub, href]) => (
               <Link key={t} href={href} onClick={onClose} className="flex flex-col rounded-xl border border-transparent bg-bg px-3 py-2.5 hover:border-line">
@@ -409,5 +406,15 @@ function MegaMenu({
         </div>
       </div>
     </div>
+  );
+}
+
+/** Numbered heading of a step in the mega menu. */
+function StepHead({ n, text }: { n: string; text: string }) {
+  return (
+    <span className="flex items-center gap-2.5 text-[17px] font-bold leading-snug text-ink">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-lg leading-none text-surface">{n}</span>
+      {text}
+    </span>
   );
 }

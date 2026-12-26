@@ -52,7 +52,7 @@ export function buildSections(p: Profile, trackCat: string): Section[] {
       href: "/exams",
       icon: "clock",
       desc: "সময় ধরে পরীক্ষা দিন, শেষে রেজাল্ট আর ভুলের ব্যাখ্যা।",
-      waysHead: "যে ধরনের টেস্ট",
+      waysHead: "যে ধরনের টেস্ট দেবেন",
       ways: [
         ["পূর্ণাঙ্গ মডেল টেস্ট", "আসল পরীক্ষার মানবণ্টনে", "/exams"],
         ["বিষয়ভিত্তিক টেস্ট", "একটা বিষয় ধরে ছোট টেস্ট", "/exams?tab=1"],
