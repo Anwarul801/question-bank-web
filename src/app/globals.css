@@ -165,3 +165,12 @@ html[data-testing] [data-track-bar] {
 /* Timing marks: the black bars along the edge of an OMR form */
 .timing-x { background: repeating-linear-gradient(90deg, var(--ink) 0 16px, transparent 16px 38px); }
 .timing-y { background: repeating-linear-gradient(180deg, var(--ink) 0 5px, transparent 5px 22px); }
+
+/* Exam routine: "print this week" prints only the week's table (RoutineView › PrintWeek). */
+@media print {
+  body:has(.routine-print) > *:not(main):not(:has(.routine-print)) { display: none !important; }
+  body:has(.routine-print) header, body:has(.routine-print) footer, body:has(.routine-print) aside, body:has(.routine-print) nav { display: none !important; }
+  body:has(.routine-print) { background: #fff !important; color: #000 !important; }
+  .routine-print table { page-break-inside: auto; }
+  .routine-print tr { page-break-inside: avoid; }
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { examMeta, fmtDate } from "@/components/exam/ExamCardView";
+import { RoutineSyllabusBlock } from "@/components/exam/Routine";
 import { TestRunner, type Answers } from "@/components/exam/TestRunner";
 import { AppPromo } from "@/components/ui/AppPromo";
 import { btn, ErrorBox, Html, Skeleton } from "@/components/ui/kit";
@@ -166,6 +167,7 @@ export function ExamRun({ id }: { id: string }) {
           {reason && !canStart && <span className="text-sm text-muted">{reason}</span>}
         </div>
       </div>
+      {exam.routine && <RoutineSyllabusBlock routine={exam.routine} />}
     </div>
   );
 }

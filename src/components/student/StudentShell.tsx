@@ -54,6 +54,7 @@ const SHORTCUTS: [string, string, IconName][] = [
   ["/practice", "প্র্যাকটিস", "target"],
   ["/exams", "মডেল টেস্ট", "clock"],
   ["/live-exams", "লাইভ পরীক্ষা", "live"],
+  ["/routine", "পরীক্ষার রুটিন", "calendar"],
   ["/syllabus", "সিলেবাস", "layers"],
   ["/tools", "টুলস", "tool"],
 ];

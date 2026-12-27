@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { examMeta, fmtDate } from "@/components/exam/ExamCardView";
+import { TodayRoutine } from "@/components/exam/Routine";
 import { useActiveTrack } from "@/components/track/TrackProvider";
 import { AppPromo } from "@/components/ui/AppPromo";
+import { Icon } from "@/components/ui/Icon";
 import { btn, Chip, Empty, ErrorBox, ExamSelect, FilterAside, FilterBlock, LoginNote, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
 import { TabFromUrl } from "@/lib/url-sync";
@@ -134,6 +136,12 @@ export function LiveExamsView() {
         icon="live"
         title="লাইভ পরীক্ষা"
         sub="নির্দিষ্ট সময়ে সবাই একসাথে পরীক্ষা, শেষ হওয়ার পরপরই মেধাতালিকা।"
+        action={
+          <Link href="/routine" className={btn.outline}>
+            <Icon name="calendar" size={16} />
+            রুটিন দেখুন
+          </Link>
+        }
         tabs={["আজকের", "আসন্ন", "শেষ ও মেধাতালিকা"]}
         tab={tab}
         onTab={setTab}
@@ -155,6 +163,7 @@ export function LiveExamsView() {
         }
       >
         <AppPromo kind="live" />
+        {tab === 0 && <TodayRoutine trackId={track.id} />}
         {error && <ErrorBox text={error} onRetry={load} />}
         {loading && <Skeleton rows={2} />}
 

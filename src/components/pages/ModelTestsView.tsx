@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { ExamCardView } from "@/components/exam/ExamCardView";
 import { gradeLocally, TestRunner } from "@/components/exam/TestRunner";
 import { useActiveTrack } from "@/components/track/TrackProvider";
 import { AppPromo } from "@/components/ui/AppPromo";
+import { Icon } from "@/components/ui/Icon";
 import { btn, Chip, Empty, ErrorBox, ExamSelect, FilterAside, FilterBlock, LoginNote, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
 import { TabFromUrl } from "@/lib/url-sync";
@@ -115,6 +117,12 @@ export function ModelTestsView() {
         icon="clock"
         title="মডেল টেস্ট"
         sub={`${track.name} এর আসল পরীক্ষার মতো সময় ধরে টেস্ট, শেষে রেজাল্ট আর ভুলের ব্যাখ্যা।`}
+        action={
+          <Link href="/routine" className={btn.outline}>
+            <Icon name="calendar" size={16} />
+            রুটিন দেখুন
+          </Link>
+        }
         tabs={["পূর্ণাঙ্গ", "বিষয়ভিত্তিক", "নিজে বানান"]}
         tab={tab}
         onTab={setTab}

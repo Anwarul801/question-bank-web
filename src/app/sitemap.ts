@@ -16,7 +16,7 @@ async function data() {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [d, seo] = await Promise.all([data(), getSeoSitemap()]);
   const u = (path: string, at?: string | null) => ({ url: `${SITE.url}${path}`, lastModified: at ?? undefined });
-  const fixed = ["/", "/subjects", "/questions", "/past-exams", "/exams", "/live-exams", "/circulars", "/practice", "/syllabus", "/omr", "/salary", "/discussion", "/prep", "/tools", "/tools/photo", "/tools/typing", "/contact", "/register"].map((p) => u(p));
+  const fixed = ["/", "/subjects", "/questions", "/past-exams", "/exams", "/live-exams", "/routine", "/circulars", "/practice", "/syllabus", "/omr", "/salary", "/discussion", "/prep", "/tools", "/tools/photo", "/tools/typing", "/contact", "/register"].map((p) => u(p));
   if (!d) return fixed;
   return [
     ...fixed,

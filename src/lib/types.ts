@@ -96,6 +96,8 @@ export type ExamCard = {
   registration_required: boolean;
   registration_ends_at: string | null;
   seat_limit: number | null;
+  /** Set for exams made from an exam routine: what to read for it. */
+  routine?: ExamRoutineRef | null;
   me?: ExamMe;
 };
 export type ExamDetail = ExamCard & {
@@ -298,4 +300,61 @@ export type SyllabusDetail = {
   official: OfficialSyllabus | null;
   officials: (OfficialSyllabus & { track_id: number; name: string | null })[];
   subjects: SyllabusSubject[];
+};
+
+/* ------------------------------------------------------------ exam routines (API exam-plans) */
+
+export type RoutineTopic = { id: number; name: string; name_bn: string | null; question_count: number | null };
+export type RoutineSyllabus = { subject_id: number; subject: string | null; subject_bn: string | null; question_count: number; topics: RoutineTopic[] };
+export type RoutineState = "upcoming" | "running" | "ended";
+
+export type RoutineItem = {
+  id: number;
+  kind: "daily" | "weekly";
+  date: string; // YYYY-MM-DD
+  week_no: number;
+  weekday_bn: string | null;
+  title: string;
+  starts_at: string;
+  ends_at: string;
+  question_count: number;
+  duration_minutes: number;
+  subject: { id: number; name: string; name_bn: string | null } | null;
+  syllabus: RoutineSyllabus[];
+  exam_id: number | null;
+  state: RoutineState;
+  me: { done: boolean; last_attempt: { attempt_id: number; score: number; total_marks: number } | null } | null;
+};
+
+export type ExamPlan = {
+  id: number;
+  slug: string;
+  name: string;
+  track: { id: number; name: string; name_bn: string | null } | null;
+  starts_on: string;
+  ends_on: string;
+  weeks: number;
+  current_week: number;
+  access: "free" | "premium";
+  negative_mark: number;
+  daily: { weekdays: number[]; opens: string | null; closes: string | null; question_count: number; duration_minutes: number };
+  weekly: { weekday: number; weekday_bn: string | null; time: string | null; pattern: string | null; question_count: number | null; duration_minutes: number | null };
+  subjects: { id: number; name: string; name_bn: string | null }[];
+};
+
+export type RoutineDay = { date: string; weekday_bn: string | null; items: RoutineItem[] };
+export type RoutineWeek = { week_no: number; from: string; to: string; days: RoutineDay[] };
+export type ExamPlanDetail = ExamPlan & { calendar: RoutineWeek[] };
+export type ExamPlanToday = ExamPlan & { items: RoutineItem[] };
+
+/** The `routine` key of an exam card / detail. */
+export type ExamRoutineRef = {
+  plan_id: number;
+  plan_slug: string | null;
+  plan_name: string | null;
+  item_id: number;
+  kind: "daily" | "weekly";
+  date: string;
+  week_no: number;
+  syllabus: RoutineSyllabus[];
 };

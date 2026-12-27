@@ -36,6 +36,7 @@ const COLS = [
       ["বিগত প্রশ্ন", "/past-exams"],
       ["মডেল টেস্ট", "/exams"],
       ["লাইভ পরীক্ষা", "/live-exams"],
+      ["পরীক্ষার রুটিন", "/routine"],
       ["লিখিত প্রস্তুতি", "/questions?type=written"],
       ["চাকরির সার্কুলার", "/circulars"],
       ["আমার ড্যাশবোর্ড", "/dashboard"],

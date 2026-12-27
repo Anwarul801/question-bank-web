@@ -7,6 +7,7 @@ import type { MyJob } from "@/components/account/types";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { RequireLogin } from "@/components/auth/RequireLogin";
 import { fmtDate } from "@/components/exam/ExamCardView";
+import { TodayRoutine } from "@/components/exam/Routine";
 import { ActivityHeatmap, MasteryBars, ScoreTrend, Sparkline, type MasteryRow, type TrendPoint } from "@/components/student/charts";
 import { GOAL_CHOICES, useDailyGoal } from "@/components/study/goal";
 import { useProgress } from "@/components/study/ProgressProvider";
@@ -148,6 +149,7 @@ function Dashboard() {
           <div className="hidden xl:block">
             <Today live={Array.isArray(live) ? live : []} jobs={Array.isArray(jobs) ? jobs : []} verified={user.email_verified} />
           </div>
+          <TodayRoutine trackId={track.id} />
           <LiveCard live={live} />
           <JobsCard jobs={jobs} />
           <PlanCard />
