@@ -102,12 +102,18 @@ export function TestRunner({
     }
   }, [onSubmit]);
 
-  // Timer
+  // Timer: counted from a fixed end time, so a throttled background tab, or a page left and opened again
+  // (the router keeps it, with its timers stopped), still shows the real time left.
+  const endsAt = useRef<number | null>(null);
   useEffect(() => {
     if (result) return;
-    const t = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000);
+    if (endsAt.current === null) endsAt.current = Date.now() + seconds * 1000;
+    const end = endsAt.current;
+    const tick = () => setLeft(Math.max(0, Math.ceil((end - Date.now()) / 1000)));
+    tick();
+    const t = setInterval(tick, 1000);
     return () => clearInterval(t);
-  }, [result]);
+  }, [result, seconds]);
   useEffect(() => {
     if (left === 0 && !result) submit();
   }, [left, result, submit]);
@@ -127,6 +133,7 @@ export function TestRunner({
     return () => {
       clearInterval(t);
       document.removeEventListener("visibilitychange", onHide);
+      if (!doneRef.current) save(); // leaving the page mid-test: keep the latest answers (not after submitting)
     };
   }, [onSave, result]);
 
@@ -169,6 +176,12 @@ export function TestRunner({
 
   const q = questions[cur];
   const done = Object.keys(answers).length;
+  if (!q)
+    return (
+      <p role="status" className="rounded-xl border border-line bg-surface p-6 text-center text-[15px] text-muted">
+        এই পরীক্ষায় এখনো কোনো প্রশ্ন যোগ করা হয়নি। পরে আবার দেখুন।
+      </p>
+    );
 
   return (
     <div className="flex flex-col gap-4">

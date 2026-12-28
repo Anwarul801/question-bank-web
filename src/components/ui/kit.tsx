@@ -215,8 +215,10 @@ export function Empty({ title, sub, action }: { title: string; sub?: string; act
   );
 }
 
-export function ErrorBox({ text, onRetry }: { text: string; onRetry?: () => void }) {
+export function ErrorBox({ text: raw, onRetry }: { text: string; onRetry?: () => void }) {
   const path = usePathname();
+  // A text with no Bangla in it is a raw English / script error ("Cannot read properties…"): never shown as is.
+  const text = /[\u0980-\u09FF]/.test(raw) ? raw : "কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন।";
   // The API's daily reading limit (429): trying again does not help, signing in (guests) or tomorrow does.
   if (text.includes("প্রশ্ন দেখার সীমা শেষ"))
     return (
@@ -232,7 +234,11 @@ export function ErrorBox({ text, onRetry }: { text: string; onRetry?: () => void
   return (
     <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-brand-soft px-4 py-3.5 text-[15px] text-brand">
       {text}
-      {onRetry && (
+      {text.includes("লগইন করুন") ? (
+        <Link href={`/login?next=${encodeURIComponent(path)}`} className={btn.navy}>
+          লগইন করুন
+        </Link>
+      ) : onRetry && (
         <button type="button" onClick={onRetry} className="h-10 rounded-lg border border-brand px-3.5 font-semibold">
           আবার চেষ্টা করুন
         </button>

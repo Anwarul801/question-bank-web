@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { api } from "@/lib/client";
+import { api, BEFORE_SIGN_OUT_EVENT, type BeforeSignOut } from "@/lib/client";
 import {
   emptyProgress,
   mergeProgress,
@@ -162,6 +162,13 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", flush);
     };
+  }, [flush]);
+
+  // Signing out: send what is pending first (the browser copy is cleared afterwards).
+  useEffect(() => {
+    const onOut = (e: Event) => (e as BeforeSignOut).detail?.wait.push(flush());
+    window.addEventListener(BEFORE_SIGN_OUT_EVENT, onOut);
+    return () => window.removeEventListener(BEFORE_SIGN_OUT_EVENT, onOut);
   }, [flush]);
 
   // Another tab changed it.

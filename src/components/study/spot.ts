@@ -41,7 +41,9 @@ export function saveSpot(p: ListPlace, index: number, label: string) {
   }
 }
 
-export function readLast(): LastStudy | null {
+/** The last list read. Given the current track, a list saved under another track is ignored (it would reopen the old track's questions). */
+export function readLast(track?: number | null): LastStudy | null {
   const v = readJson<LastStudy | null>(LAST, null);
-  return v && typeof v === "object" && "type" in v ? v : null;
+  if (!v || typeof v !== "object" || !("type" in v)) return null;
+  return track === undefined || v.track === track ? v : null;
 }

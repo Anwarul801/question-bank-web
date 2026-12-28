@@ -1,14 +1,39 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useTrack } from "@/components/track/TrackProvider";
 import { SITE } from "@/lib/site";
 
-/** Always-visible bar: pick an exam (optional on the web) + get the app. */
+const KEY = "abc.trackbar"; // "closed" once the visitor has closed the bar
+
+/** Bottom bar: pick an exam (optional on the web) + get the app. Once closed it stays away in this browser. */
 export function StickyTrackBar() {
   const { picked } = useTrack();
   const current = picked?.path[picked.path.length - 1];
+  const [show, setShow] = useState(false); // shown only after this browser's choice is read, so a closed bar never flashes
+
+  useEffect(() => {
+    let closed = false;
+    try {
+      closed = localStorage.getItem(KEY) === "closed";
+    } catch {
+      /* storage blocked: show it */
+    }
+    setShow(!closed);
+  }, []);
+
+  const close = () => {
+    setShow(false);
+    try {
+      localStorage.setItem(KEY, "closed");
+    } catch {
+      /* ignore */
+    }
+  };
+
+  if (!show) return null;
 
   return (
     <div data-track-bar className="sticky bottom-0 z-20 border-t border-line bg-surface shadow-[0_-10px_30px_rgba(11,27,51,.12)]">
@@ -41,6 +66,15 @@ export function StickyTrackBar() {
           <Icon name="download" size={18} />
           অ্যাপ ডাউনলোড
         </a>
+        <button
+          type="button"
+          onClick={close}
+          aria-label="এই বার বন্ধ করুন"
+          title="বন্ধ করুন"
+          className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-muted hover:bg-bg hover:text-ink sm:h-11 sm:w-11"
+        >
+          <Icon name="close" size={18} stroke={2.4} />
+        </button>
       </div>
     </div>
   );

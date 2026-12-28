@@ -135,14 +135,16 @@ type Load<T> = T | null | "error";
 
 /** Today's routine exams (and this week's model test) for the active track. Renders nothing when no routine has any. */
 export function TodayRoutine({ trackId, className = "" }: { trackId: number | null; className?: string }) {
-  const [data, setData] = useState<Load<ExamPlanToday[]>>(null);
+  // Kept with the track it is for: after another track is picked the old track's exams are not shown while the new ones load.
+  const [got, setGot] = useState<{ track: number | null; data: Load<ExamPlanToday[]> } | null>(null);
+  const data: Load<ExamPlanToday[]> = got && got.track === trackId ? got.data : null;
   const now = useNow();
 
   useEffect(() => {
     let alive = true;
     api<ExamPlanToday[]>("exam-plans/today", { query: { track_id: trackId } })
-      .then((d) => alive && setData(d))
-      .catch(() => alive && setData("error"));
+      .then((d) => alive && setGot({ track: trackId, data: d }))
+      .catch(() => alive && setGot({ track: trackId, data: "error" }));
     return () => {
       alive = false;
     };

@@ -110,10 +110,13 @@ export function QuestionBankView() {
     .join(" › ");
 
   // Subjects of the track. Another track picked: a subject it does not have is cleared.
+  // Waits for the saved track (not the IT Jobs fallback), else a subject from the link could be dropped as "not in this track".
   useEffect(() => {
-    if (!track.id) return;
+    if (!track.id || !track.ready) return;
+    let live = true;
     api<TrackDetail>(`tracks/${track.id}`)
       .then((t) => {
+        if (!live) return;
         setSubjects(t.subjects);
         if (subjectRef.current && !t.subjects.some((x) => x.id === subjectRef.current)) {
           setSubject(null);
@@ -121,8 +124,11 @@ export function QuestionBankView() {
           setSubTopic(null);
         }
       })
-      .catch(() => setSubjects([]));
-  }, [track.id]);
+      .catch(() => live && setSubjects([]));
+    return () => {
+      live = false;
+    };
+  }, [track.id, track.ready]);
 
   // Opened from a link: /questions?subject_id=3&topic_id=12&sub_topic_id=5&type=written
   const fromUrl = useCallback((sp: URLSearchParams, reset: boolean) => {
@@ -144,9 +150,13 @@ export function QuestionBankView() {
 
   useEffect(() => {
     if (!subject) return setTopics([]);
+    let live = true;
     api<SubjectDetail>(`subjects/${subject}`, { query: { track_id: track.id } })
-      .then((s) => setTopics(s.topics.filter((t) => t.questions > 0)))
-      .catch(() => setTopics([]));
+      .then((s) => live && setTopics(s.topics.filter((t) => t.questions > 0)))
+      .catch(() => live && setTopics([]));
+    return () => {
+      live = false;
+    };
   }, [subject, track.id]);
 
   const pickSubject = (id: number | null) => {
@@ -302,11 +312,11 @@ export function QuestionBankView() {
     [],
   );
   useEffect(() => {
-    if (resumed.current || !lastStudy || !track.id || lastStudy.track !== track.id) return;
+    if (resumed.current || !lastStudy || !track.id || !track.ready || lastStudy.track !== track.id) return;
     if (new URLSearchParams(location.search).get("resume") !== "1") return;
     resumed.current = true;
     applyLast(lastStudy);
-  }, [lastStudy, track.id, applyLast]);
+  }, [lastStudy, track.id, track.ready, applyLast]);
 
   const offerLast = !!lastStudy && lastStudy.track === track.id && placeKey(lastStudy) !== placeKey(place) && (lastStudy.index > 0 || lastStudy.subject !== null);
 

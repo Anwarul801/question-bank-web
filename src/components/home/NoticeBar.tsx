@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { webLink } from "@/components/account/shared";
 import { Icon } from "@/components/ui/Icon";
 import type { HomeSettings } from "@/lib/types";
 
@@ -34,18 +35,20 @@ export function NoticeBar({ notice }: { notice: HomeSettings["notice"] | undefin
     }
   };
   const link = "font-bold text-white underline underline-offset-4 hover:text-white";
+  // Admin link: a site path opens here, a full address in a new tab, an empty / broken one shows no link.
+  const to = webLink(notice.link);
   return (
     <div className="bg-red text-white">
       <div className="container-x flex items-center gap-4 py-2">
         <p className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-4 text-center text-[15px]">
           <span>{notice.text}</span>
-          {notice.link &&
-            (notice.link.startsWith("/") ? (
-              <Link href={notice.link} className={link}>
+          {to &&
+            (!to.external ? (
+              <Link href={to.href} className={link}>
                 {notice.link_text || "বিস্তারিত"}
               </Link>
             ) : (
-              <a href={notice.link} target="_blank" rel="noopener" className={link}>
+              <a href={to.href} target="_blank" rel="noopener" className={link}>
                 {notice.link_text || "বিস্তারিত"}
               </a>
             ))}

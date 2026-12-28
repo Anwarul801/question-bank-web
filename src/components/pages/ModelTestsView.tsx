@@ -55,10 +55,14 @@ export function ModelTestsView() {
 
   useEffect(() => {
     if (!track.id) return;
+    let live = true;
     setChosen([]);
     api<TrackDetail>(`tracks/${track.id}`)
-      .then((t) => setSubjects(t.subjects.filter((s) => s.mcq > 0)))
-      .catch(() => setSubjects([]));
+      .then((t) => live && setSubjects(t.subjects.filter((s) => s.mcq > 0)))
+      .catch(() => live && setSubjects([]));
+    return () => {
+      live = false;
+    };
   }, [track.id]);
 
   const make = async () => {

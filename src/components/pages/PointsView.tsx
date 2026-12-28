@@ -9,7 +9,7 @@ import { fmtDate } from "@/components/exam/ExamCardView";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { btn, Empty, ErrorBox, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
-import { apiPage } from "@/lib/client";
+import { apiJson } from "@/lib/client";
 
 type PointsPage = { data: PointsData; meta?: { current_page: number; last_page: number } };
 
@@ -36,8 +36,9 @@ function Inner() {
     setLoading(true);
     setError(null);
     try {
-      const r = (await apiPage<never>("me/points", { query: { page: p } })) as unknown as PointsPage;
-      setD((cur) => (p === 1 || !cur ? r.data : { ...r.data, history: [...cur.history, ...r.data.history] }));
+      const r = await apiJson<PointsPage>("me/points", { query: { page: p } });
+      const got = { ...r.data, earn: r.data?.earn ?? {}, history: Array.isArray(r.data?.history) ? r.data.history : [] };
+      setD((cur) => (p === 1 || !cur ? got : { ...got, history: [...cur.history, ...got.history] }));
       setPage(p);
       setLast(r.meta?.last_page ?? 1);
     } catch (e) {

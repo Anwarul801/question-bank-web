@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useTrack } from "@/components/track/TrackProvider";
-import { api, ApiError, getToken, TOKEN_KEY } from "@/lib/client";
+import { api, ApiError, BEFORE_SIGN_OUT_EVENT, getToken, SIGNED_OUT_EVENT, TOKEN_KEY } from "@/lib/client";
 import { syncGuestAttempts } from "@/lib/guest-attempts";
 import type { User } from "@/lib/types";
 
@@ -29,7 +29,7 @@ const Ctx = createContext<AuthCtx | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
-  const { picked, pick } = useTrack();
+  const { picked, pick, ready: trackReady } = useTrack();
 
   const refresh = useCallback(async () => {
     if (!getToken()) {
@@ -59,6 +59,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     refresh().finally(() => setReady(true));
   }, [refresh]);
 
+  // A signed-in learner picks another track here: save it to the account too, else the next sign-in (or the app)
+  // brings the old track back. Only a change made after both have loaded counts (not the restore on page load).
+  const pickedId = picked?.id ?? null;
+  const userId = user?.id ?? null;
+  const accountTrack = user?.preferred_track_id ?? null;
+  const seenPick = useRef<number | null | undefined>(undefined);
+  useEffect(() => {
+    if (!ready || !trackReady) return;
+    const before = seenPick.current;
+    seenPick.current = pickedId;
+    if (before === undefined || before === pickedId || !userId || !pickedId || pickedId === accountTrack) return;
+    api("me", { method: "PUT", body: { preferred_track_id: pickedId } })
+      .then(() => setUser((cur) => (cur && cur.id === userId ? { ...cur, preferred_track_id: pickedId } : cur)))
+      .catch(() => {});
+  }, [ready, trackReady, pickedId, userId, accountTrack]);
+
+  // Any call answered 401 (token expired or revoked elsewhere): show the signed-out state at once, not a stale account.
+  useEffect(() => {
+    const out = () => setUser(null);
+    window.addEventListener(SIGNED_OUT_EVENT, out);
+    return () => window.removeEventListener(SIGNED_OUT_EVENT, out);
+  }, []);
+
   /** After sign-in: the account's saved track wins; else push the visitor's pick up. Then save guest mock tests. */
   const signIn = useCallback(
     (token: string, u: User) => {
@@ -76,6 +99,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
+    // Let unsaved study progress reach the account first (it is cleared from this browser on sign-out).
+    const wait: Promise<unknown>[] = [];
+    window.dispatchEvent(new CustomEvent(BEFORE_SIGN_OUT_EVENT, { detail: { wait } }));
+    await Promise.all(wait.map((p) => p.catch(() => {})));
     await api("auth/logout", { method: "POST" }).catch(() => {});
     try {
       localStorage.removeItem(TOKEN_KEY);

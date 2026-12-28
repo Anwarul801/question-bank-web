@@ -169,13 +169,14 @@ export function Header() {
 
       {menu >= 0 && (
         <MegaMenu
+          key={menu}
           section={sections[menu]}
           index={menu}
           trackCat={trackCat}
           trackName={picked ? trackName : null}
           groups={groups}
           pickedRootId={picked?.root.id}
-          onPick={pick} // stays open: the exam is step 1, the visitor goes on to step 2
+          onPick={pick} // stays open: after the exam the visitor goes on to the links of the section
           onClose={() => setMenu(-1)}
         />
       )}
@@ -295,6 +296,13 @@ function MegaMenu({
   onClose: () => void;
 }) {
   const crumbs = [s.name, trackCat, ...s.tail];
+  // The exam is asked for once. After that the menu holds only its links, and the list opens on "পরীক্ষা বদলান".
+  const [changing, setChanging] = useState(false);
+  const choosing = !trackName || changing;
+  const choose = (id: number) => {
+    if (id !== pickedRootId) onPick(id); // the same exam again: keep the post picked inside it
+    setChanging(false);
+  };
 
   return (
     <div
@@ -313,55 +321,66 @@ function MegaMenu({
           <div className="mt-1 flex flex-col gap-1 rounded-lg border border-line bg-bg px-3.5 py-3 text-sm">
             <span className="text-muted">{trackName ? "এখন দেখাচ্ছে আপনার প্রস্তুতি অনুযায়ী" : "পরীক্ষা বাছাই করেননি, তাই সব দেখাচ্ছে"}</span>
             <strong className="text-[15px]">{trackName ?? "বাছাই করুন"}</strong>
-            <Link href="/#pick" onClick={onClose} className="font-semibold text-navy">
-              {trackName ? "পরীক্ষা বদলান" : "আমার পরীক্ষা বাছাই করি"}
+            {trackName ? (
+              <button type="button" aria-expanded={changing} onClick={() => setChanging(!changing)} className="self-start font-semibold text-navy">
+                {changing ? "না, এটাই থাক" : "পরীক্ষা বদলান"}
+              </button>
+            ) : (
+              <Link href="/#pick" onClick={onClose} className="font-semibold text-navy">
+                আমার পরীক্ষা বাছাই করি
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {choosing && (
+          <div className="flex min-w-0 flex-[2_1_440px] flex-col gap-2.5">
+            <StepHead n="১" text="প্রথমে পরীক্ষা বাছাই করুন" />
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-1.5">
+              {groups.map((g, gi) => (
+                <div key={g.key} className="contents">
+                  <span
+                    className={`col-span-full flex items-center gap-2 border-b border-line pb-1.5 text-[15px] font-bold text-navy ${gi ? "mt-3" : ""}`}
+                  >
+                    <Icon name={g.key === "job" ? "job" : "grad"} size={18} />
+                    {g.name}
+                    <span className="text-[13px] font-medium text-muted">{bn(g.cats.length)}টি</span>
+                  </span>
+                  {g.cats.map((c, ci) => {
+                    const mine = c.id === pickedRootId;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => choose(c.id)}
+                        aria-current={mine ? "true" : undefined}
+                        className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-left ${
+                          mine ? "border-navy bg-navy-soft" : "border-transparent hover:bg-bg"
+                        }`}
+                      >
+                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tone(ci)}`}>
+                          <Icon name={iconFromRemix(c.icon)} size={16} />
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <strong className="text-sm leading-snug">{label(c)}</strong>
+                          {describe(c) && <span className="text-xs leading-snug text-muted">{describe(c)}</span>}
+                        </span>
+                        {mine && <span className="shrink-0 rounded-full bg-navy px-2 py-0.5 text-[11px] font-bold text-surface">আপনার</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+            <Link href="/#pick" onClick={onClose} className="self-start text-sm font-semibold text-navy">
+              নির্দিষ্ট পদ বা ভাগ বাছাই করুন ›
             </Link>
           </div>
-        </div>
-
-        <div className="flex min-w-0 flex-[2_1_440px] flex-col gap-2.5">
-          <StepHead n="১" text="প্রথমে পরীক্ষা বাছাই করুন" />
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-1.5">
-            {groups.map((g, gi) => (
-              <div key={g.key} className="contents">
-                <span
-                  className={`col-span-full flex items-center gap-2 border-b border-line pb-1.5 text-[15px] font-bold text-navy ${gi ? "mt-3" : ""}`}
-                >
-                  <Icon name={g.key === "job" ? "job" : "grad"} size={18} />
-                  {g.name}
-                  <span className="text-[13px] font-medium text-muted">{bn(g.cats.length)}টি</span>
-                </span>
-                {g.cats.map((c, ci) => {
-                  const mine = c.id === pickedRootId;
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => onPick(c.id)}
-                      aria-current={mine ? "true" : undefined}
-                      className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-left ${
-                        mine ? "border-navy bg-navy-soft" : "border-transparent hover:bg-bg"
-                      }`}
-                    >
-                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tone(ci)}`}>
-                        <Icon name={iconFromRemix(c.icon)} size={16} />
-                      </span>
-                      <span className="flex min-w-0 flex-1 flex-col">
-                        <strong className="text-sm leading-snug">{label(c)}</strong>
-                        {describe(c) && <span className="text-xs leading-snug text-muted">{describe(c)}</span>}
-                      </span>
-                      {mine && <span className="shrink-0 rounded-full bg-navy px-2 py-0.5 text-[11px] font-bold text-surface">আপনার</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
+        )}
 
         <div className="flex min-w-[220px] flex-[1_1_230px] flex-col gap-2.5">
-          <StepHead n="২" text={`তারপর ${s.waysHead}`} />
-          <div className="flex flex-col gap-1">
+          {choosing ? <StepHead n="২" text={`তারপর ${s.waysHead}`} /> : <strong className="text-[17px] leading-snug">{s.waysHead}</strong>}
+          <div className={choosing ? "flex flex-col gap-1" : "grid grid-cols-2 gap-2"}>
             {s.ways.map(([t, sub, href]) => (
               <Link key={t} href={href} onClick={onClose} className="flex flex-col rounded-xl border border-transparent bg-bg px-3 py-2.5 hover:border-line">
                 <strong className="text-sm">{t}</strong>

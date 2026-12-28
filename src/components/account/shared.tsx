@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useInShell } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
-import { ApiError, apiPage, getToken, TOKEN_KEY } from "@/lib/client";
+import { ApiError, apiPage, dropToken, getToken, statusMessage } from "@/lib/client";
 
 export const card = "rounded-xl border border-line bg-surface p-5";
 
@@ -80,9 +80,15 @@ export function timeLeft(iso: string) {
 }
 
 /** Links in notifications are the app's routes: turn them into this site's. */
-export function webLink(link: string | null | undefined): { href: string; external: boolean } | null {
-  if (!link) return null;
-  if (/^https?:\/\//.test(link)) return { href: link, external: true };
+export function webLink(raw: string | null | undefined): { href: string; external: boolean } | null {
+  const link = (raw ?? "").trim();
+  // Empty, "#" or a script / app-only scheme (javascript:, intent:, …): nothing to open.
+  if (!link || link === "#" || /^#/.test(link)) return null;
+  if (/^https?:\/\//i.test(link)) return { href: link, external: true };
+  if (link.startsWith("//")) return { href: `https:${link}`, external: true };
+  if (/^(mailto|tel):/i.test(link)) return { href: link, external: true };
+  if (/^[a-z][a-z0-9+.-]*:/i.test(link)) return null;
+  if (/^www\./i.test(link)) return { href: `https://${link}`, external: true };
   const map: [RegExp, (m: RegExpMatchArray) => string][] = [
     [/^\/exam\/(\d+)/, (m) => `/exams/${m[1]}`],
     [/^\/exam\/?$/, () => "/exams"],
@@ -132,15 +138,11 @@ export async function postForm<T>(path: string, form: FormData): Promise<{ data:
   }
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 401 && token) {
-      try {
-        localStorage.removeItem(TOKEN_KEY);
-      } catch {
-        /* ignore */
-      }
-    }
-    const fallback = res.status === 413 ? "ফাইল অনেক বড়। ছোট ফাইল দিন।" : "কিছু একটা সমস্যা হয়েছে।";
-    throw new ApiError(json.message || fallback, res.status, json.errors);
+    if (res.status === 401 && token) dropToken(token);
+    const fallback = res.status === 413 ? "ফাইল অনেক বড়। ছোট ফাইল দিন।" : statusMessage(res.status);
+    // An English server text ("Unauthenticated.", "Server Error") is replaced; 422 validation messages stay.
+    const own = typeof json.message === "string" && (res.status === 422 || /[\u0980-\u09FF]/.test(json.message));
+    throw new ApiError((own && json.message) || fallback, res.status, json.errors);
   }
   return { data: json.data as T, message: json.message };
 }

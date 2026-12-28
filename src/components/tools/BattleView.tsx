@@ -56,7 +56,14 @@ function Battle() {
     t.later.forEach(clearTimeout);
     timers.current = { later: [] };
   };
-  useEffect(() => clearAll, []);
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      clearAll();
+    };
+  }, []);
 
   const later = (fn: () => void, ms: number) => timers.current.later.push(setTimeout(fn, ms));
 
@@ -116,6 +123,7 @@ function Battle() {
     setLoading(true);
     try {
       const list = await practiceSet({ track_id: track.id }, ROUNDS);
+      if (!alive.current) return; // left the page while the set loaded: start no timers
       if (!list.length) return toast.show("এই ট্র্যাকে যথেষ্ট MCQ নেই।", true);
       r.current = { i: 0, left: SECS, picked: null, botPick: null, qs: list, level };
       setQs(list);

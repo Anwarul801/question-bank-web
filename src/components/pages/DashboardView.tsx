@@ -56,14 +56,19 @@ function Dashboard() {
       .catch(() => setNotes("error"));
   }, []);
 
+  // Another track picked: only the newest track's answers are shown (a slower answer for the old one is dropped).
   useEffect(() => {
     if (!track.id) return;
+    let live = true;
     apiPage<ExamCard>("exams", { query: { mode: "live", when: "current", track_id: track.id, per_page: 3 } })
-      .then((r) => setLive(r.data))
-      .catch(() => setLive("error"));
+      .then((r) => live && setLive(r.data))
+      .catch(() => live && setLive("error"));
     api<TrackDetail>(`tracks/${track.id}`)
-      .then((t) => setSubjects(t.subjects))
-      .catch(() => setSubjects("error"));
+      .then((t) => live && setSubjects(t.subjects))
+      .catch(() => live && setSubjects("error"));
+    return () => {
+      live = false;
+    };
   }, [track.id]);
 
   // Scored tests, oldest → newest.
@@ -104,7 +109,7 @@ function Dashboard() {
   if (!user) return null;
   return (
     <div className="flex flex-col gap-6">
-      <Hero name={user.name} now={now} trackName={track.name} chosen={track.chosen} />
+      <Hero name={user.name} now={now} trackId={track.id} trackName={track.name} chosen={track.chosen} />
       <Kpis scored={scored} now={now} />
       {/* phones / tablets: today's list right after the numbers (desktop: top of the right column) */}
       <div className="xl:hidden">
@@ -230,13 +235,13 @@ function GoalRing({ value, size = 128, done }: { value: number; size?: number; d
   );
 }
 
-function Hero({ name, now, trackName, chosen }: { name: string; now: Date | null; trackName: string; chosen: boolean }) {
+function Hero({ name, now, trackId, trackName, chosen }: { name: string; now: Date | null; trackId: number | null; trackName: string; chosen: boolean }) {
   const { progress, ready } = useProgress();
   const [goal, setGoal] = useDailyGoal();
   const [picking, setPicking] = useState(false);
   const [last, setLast] = useState<LastStudy | null>(null);
   const plan = useStudyPlan();
-  useEffect(() => setLast(readLast()), []);
+  useEffect(() => setLast(readLast(trackId)), [trackId]); // another track picked: its old place no longer applies
 
   const today = now && progress.todayDate === dayKey(now) ? progress.today : 0;
   const left = Math.max(0, goal - today);
@@ -268,6 +273,7 @@ function Hero({ name, now, trackName, chosen }: { name: string; now: Date | null
             <Link href="/#pick" className="flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 font-semibold text-white ring-1 ring-white/15 hover:bg-white/15 hover:text-white">
               <Icon name="target" size={14} />
               {chosen ? trackName : "পরীক্ষা বাছাই করুন"}
+              {chosen && <span className="border-l border-white/30 pl-1.5 underline underline-offset-2">বদলান</span>}
             </Link>
             <span className="flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 font-semibold ring-1 ring-white/15">
               <Icon name="bolt" size={14} className="text-[#FFC56B]" />

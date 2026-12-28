@@ -34,7 +34,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
     const load = () => {
       if (document.visibilityState === "hidden") return;
       api<{ unread: number }>("notifications/unread-count")
-        .then((r) => alive && setCount(r.unread))
+        .then((r) => alive && setCount(Number(r?.unread) || 0))
         .catch(() => {});
     };
     load();

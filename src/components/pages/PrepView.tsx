@@ -25,7 +25,10 @@ const testHref = (t: PrepTopic) => `/practice?subject_id=${t.subject_id}&topic_i
 export function PrepView({ circular, track, post }: { circular: string | null; track: string | null; post: string | null }) {
   const active = useActiveTrack();
   const trackId = track ?? (active.id ? String(active.id) : null);
-  const [d, setD] = useState<Prep | null>(null);
+  // Kept with what it was asked for: after another track is picked the old track's plan is not shown while the new one loads.
+  const want = `${circular ?? ""}|${trackId ?? ""}|${post ?? ""}`;
+  const [got, setGot] = useState<{ want: string; d: Prep } | null>(null);
+  const d = got && got.want === want ? got.d : null;
   const [error, setError] = useState<string | null>(null);
   const [missing, setMissing] = useState(false);
   const [run, setRun] = useState(0);
@@ -35,13 +38,14 @@ export function PrepView({ circular, track, post }: { circular: string | null; t
     if (!circular && !trackId) return;
     let live = true;
     setError(null);
+    setMissing(false); // another track / post: an earlier "not found" no longer applies
     api<Prep>("prep", { query: circular ? { circular } : { track_id: trackId, post } })
-      .then((x) => live && setD(x))
+      .then((x) => live && setGot({ want, d: x }))
       .catch((e: Error) => live && (e instanceof ApiError && e.status === 404 ? setMissing(true) : setError(e.message)));
     return () => {
       live = false;
     };
-  }, [circular, trackId, post, run]);
+  }, [circular, trackId, post, run, want]);
 
   if (test && d)
     return (

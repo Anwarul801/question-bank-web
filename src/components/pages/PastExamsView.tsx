@@ -51,13 +51,18 @@ export function PastExamsView() {
     const linked = Number(new URLSearchParams(location.search).get("institution_id")) || null;
     setOrg(linked);
     setYear(null);
+    let live = true;
     api<Institution[]>("institutions", { query: { track_id: track.id } })
       .then((x) => {
+        if (!live) return;
         const list = x.filter((i) => i.past_exams > 0);
         setOrgs(list);
         if (linked && !list.some((i) => i.id === linked)) setOrg((cur) => (cur === linked ? null : cur));
       })
-      .catch(() => setOrgs([]));
+      .catch(() => live && setOrgs([]));
+    return () => {
+      live = false;
+    };
   }, [track.id]);
 
   const req = useRef(0); // only the newest answer counts (quick filter changes)

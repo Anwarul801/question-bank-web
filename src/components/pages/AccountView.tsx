@@ -179,7 +179,7 @@ export function AccountView() {
   }, []);
 
   const logout = async () => {
-    if (!confirm("লগ আউট করবেন? আপনার পড়ার অগ্রগতি এই ব্রাউজারে থেকে যাবে।")) return;
+    if (!confirm("লগ আউট করবেন? আপনার পড়ার অগ্রগতি অ্যাকাউন্টে সেভ থাকবে, আবার লগইন করলে ফিরে পাবেন।")) return;
     await signOut();
     router.push("/");
   };

@@ -36,6 +36,27 @@ function deviceId(): string {
   }
 }
 
+/**
+ * Fired just before signing out, while the token still works. A listener may push a promise into
+ * `detail.wait` (e.g. sending unsaved study progress); sign-out waits for those.
+ */
+export const BEFORE_SIGN_OUT_EVENT = "abc:before-sign-out";
+export type BeforeSignOut = CustomEvent<{ wait: Promise<unknown>[] }>;
+
+/** Fired when the server no longer accepts the saved token, so the page can show its signed-out state. */
+export const SIGNED_OUT_EVENT = "abc:signed-out";
+
+/** A 401 for this token: forget it (unless a newer sign-in already replaced it) and tell the page. */
+export function dropToken(token: string) {
+  try {
+    if (localStorage.getItem(TOKEN_KEY) !== token) return;
+    localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    return;
+  }
+  window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
+}
+
 type Query = Record<string, string | number | boolean | null | undefined>;
 type Opts = { method?: string; body?: unknown; query?: Query };
 
@@ -61,19 +82,26 @@ async function call(path: string, { method = "GET", body, query }: Opts = {}) {
   }
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 401 && token) {
-      try {
-        localStorage.removeItem(TOKEN_KEY);
-      } catch {
-        /* ignore */
-      }
-    }
-    const fallback = res.status === 429 ? "একটু বেশি চেষ্টা হয়ে গেছে, এক মিনিট পরে আবার চেষ্টা করুন।" : "কিছু একটা সমস্যা হয়েছে।";
-    // Laravel's own 429 / 5xx texts are English ("Too Many Attempts."): show ours instead.
-    const own = typeof json.message === "string" && ((res.status !== 429 && res.status < 500) || /[\u0980-\u09FF]/.test(json.message));
-    throw new ApiError((own && json.message) || fallback, res.status, json.errors);
+    if (res.status === 401 && token) dropToken(token);
+    // Laravel's own texts are English ("Unauthenticated.", "Too Many Attempts.", "No query results for model …"):
+    // a message with no Bangla in it is replaced by ours. 422 validation messages are kept as they are.
+    const own = typeof json.message === "string" && (res.status === 422 || /[\u0980-\u09FF]/.test(json.message));
+    const ours = res.status === 401 && !token ? "এটি দেখতে বা করতে লগইন করুন।" : statusMessage(res.status);
+    throw new ApiError((own && json.message) || ours, res.status, json.errors);
   }
   return json;
+}
+
+/** Bangla text for an HTTP error the server did not explain in Bangla. */
+export function statusMessage(status: number): string {
+  if (status === 401) return "আপনার লগইনের মেয়াদ শেষ হয়েছে, আবার লগইন করুন।";
+  if (status === 403) return "এই কাজটি করার অনুমতি আপনার নেই।";
+  if (status === 404) return "যা খুঁজছেন তা পাওয়া যায়নি।";
+  if (status === 419) return "পাতার মেয়াদ শেষ হয়েছে, পাতাটি রিফ্রেশ করে আবার চেষ্টা করুন।";
+  if (status === 422) return "দেওয়া তথ্য ঠিক নেই, একবার দেখে আবার চেষ্টা করুন।";
+  if (status === 429) return "একটু বেশি চেষ্টা হয়ে গেছে, এক মিনিট পরে আবার চেষ্টা করুন।";
+  if (status >= 500) return "সার্ভারে সাময়িক সমস্যা হচ্ছে, একটু পরে আবার চেষ্টা করুন।";
+  return "কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন।";
 }
 
 /** `data` of the answer. */
@@ -81,7 +109,14 @@ export async function api<T>(path: string, opts?: Opts): Promise<T> {
   return (await call(path, opts)).data as T;
 }
 
+/** The whole answer as sent (e.g. an object `data` with paging `meta`). */
+export async function apiJson<T>(path: string, opts?: Opts): Promise<T> {
+  return (await call(path, opts)) as T;
+}
+
 /** A paged list: `{data, meta}`. */
 export async function apiPage<T>(path: string, opts?: Opts): Promise<Paged<T>> {
-  return (await call(path, opts)) as Paged<T>;
+  const json = (await call(path, opts)) as Paged<T>;
+  // A list is always an array (an odd answer would otherwise crash `.map` on the page).
+  return { ...json, data: Array.isArray(json?.data) ? json.data : [] };
 }

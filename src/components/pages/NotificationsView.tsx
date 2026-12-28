@@ -95,7 +95,7 @@ function Inner() {
                     )}
                     <span className="mt-1 text-xs text-muted">{fmtDate(n.created_at)}</span>
                   </span>
-                  {!n.read ? <span aria-label="নতুন" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-red" /> : n.link ? <Icon name="chevRight" size={18} className="mt-3 shrink-0 text-muted" /> : null}
+                  {!n.read ? <span aria-label="নতুন" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-red" /> : webLink(n.link) ? <Icon name="chevRight" size={18} className="mt-3 shrink-0 text-muted" /> : null}
                 </button>
               </li>
             ))}

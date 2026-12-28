@@ -156,7 +156,12 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
                 <Avatar src={user.avatar} name={user.name} size={46} className="border-2 border-white/70" />
                 <div className="flex min-w-0 flex-col">
                   <strong className="truncate text-[15px]">{user.name}</strong>
-                  <span className="truncate text-xs text-[#C9D8EA]">{track.name}</span>
+                  <span className="flex min-w-0 items-center gap-1.5 text-xs text-[#C9D8EA]">
+                    <span className="truncate">{track.chosen ? track.name : "পরীক্ষা বাছাই করেননি"}</span>
+                    <Link href="/#pick" aria-label="প্রস্তুতির পরীক্ষা বদলান" className="shrink-0 font-semibold text-white underline underline-offset-2 hover:text-white">
+                      {track.chosen ? "বদলান" : "বাছাই করুন"}
+                    </Link>
+                  </span>
                 </div>
               </div>
               <div className="relative mt-3.5 flex items-center justify-between gap-2 border-t border-white/15 pt-3 text-xs">

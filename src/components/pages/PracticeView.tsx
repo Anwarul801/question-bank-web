@@ -47,10 +47,13 @@ export function PracticeView() {
     subjectRef.current = subject;
   }, [subject]);
 
+  // Wait for the saved track (not the IT Jobs fallback), else a subject from the link could be dropped as "not in this track".
   useEffect(() => {
-    if (!track.id) return;
+    if (!track.id || !track.ready) return;
+    let live = true;
     api<TrackDetail>(`tracks/${track.id}`)
       .then((t) => {
+        if (!live) return;
         setSubjects(t.subjects.filter((s) => s.mcq > 0));
         // Another track picked: a subject from the old one no longer applies.
         if (subjectRef.current && !t.subjects.some((s) => s.id === subjectRef.current)) {
@@ -58,15 +61,31 @@ export function PracticeView() {
           setTopic(null);
         }
       })
-      .catch(() => setSubjects([]));
-  }, [track.id]);
+      .catch(() => live && setSubjects([]));
+    return () => {
+      live = false;
+    };
+  }, [track.id, track.ready]);
 
   useEffect(() => {
     if (!subject) return setTopics([]);
+    let live = true;
     api<SubjectDetail>(`subjects/${subject}`, { query: { track_id: track.id } })
-      .then((s) => setTopics(s.topics.filter((t) => (t.mcq ?? t.questions) > 0)))
-      .catch(() => setTopics([]));
+      .then((s) => live && setTopics(s.topics.filter((t) => (t.mcq ?? t.questions) > 0)))
+      .catch(() => live && setTopics([]));
+    return () => {
+      live = false;
+    };
   }, [subject, track.id]);
+
+  // Another track picked mid-practice: the old track's questions are put away (back to the setup).
+  const shownTrack = useRef(track.id);
+  useEffect(() => {
+    if (shownTrack.current === track.id) return;
+    shownTrack.current = track.id;
+    setQs(null);
+    setFinished(false);
+  }, [track.id]);
 
   const start = useCallback(async () => {
     setBusy(true);
@@ -96,10 +115,11 @@ export function PracticeView() {
   }, [track.id, subject, topic, subTopic, count]);
 
   useEffect(() => {
-    if (autoStarted.current || params.get("start") !== "1" || !track.id) return;
+    // ?start=1: only once the saved track is known, so the set is not drawn from the fallback track
+    if (autoStarted.current || params.get("start") !== "1" || !track.id || !track.ready) return;
     autoStarted.current = true;
     start();
-  }, [params, track.id, start]);
+  }, [params, track.id, track.ready, start]);
 
   const subjName = subjects.find((s) => s.id === subject);
   const topicName = topics.find((t) => t.id === topic)?.name;

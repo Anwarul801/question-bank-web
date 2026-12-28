@@ -33,22 +33,38 @@ export function RoutineView({ slug: fixedSlug }: { slug?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const fromUrl = useRef<{ plan: string | null; week: number | null }>({ plan: null, week: null });
 
-  // routines of the track
+  // routines of the track (only the newest answer counts: a slower one for the old track is dropped)
+  const plansReq = useRef(0);
+  const slugRef = useRef(slug);
+  useEffect(() => {
+    slugRef.current = slug;
+  }, [slug]);
   const loadPlans = useCallback(() => {
+    const n = ++plansReq.current;
     setPlans(null);
     setPlansError(null);
     api<ExamPlan[]>("exam-plans", { query: { track_id: track.id } })
       .then((list) => {
+        if (n !== plansReq.current) return;
         setPlans(list);
-        setSlug((cur) => {
-          if (fixedSlug) return cur ?? fixedSlug;
-          const want = fromUrl.current.plan;
-          if (cur && list.some((p) => p.slug === cur)) return cur;
-          if (want && list.some((p) => p.slug === want)) return want;
-          return list[0]?.slug ?? null;
-        });
+        const cur = slugRef.current;
+        const want = fromUrl.current.plan;
+        const next = fixedSlug
+          ? (cur ?? fixedSlug)
+          : cur && list.some((p) => p.slug === cur)
+            ? cur
+            : want && list.some((p) => p.slug === want)
+              ? want
+              : (list[0]?.slug ?? null);
+        // Another track picked whose routines do not include the one on screen: drop the old routine's week.
+        if (cur && next !== cur) {
+          setDetail(null);
+          setWeek(null);
+          setOpen(null);
+        }
+        setSlug(next);
       })
-      .catch((e) => setPlansError((e as Error).message));
+      .catch((e) => n === plansReq.current && setPlansError((e as Error).message));
   }, [track.id, fixedSlug]);
 
   useEffect(() => {
@@ -57,9 +73,10 @@ export function RoutineView({ slug: fixedSlug }: { slug?: string }) {
 
   // one week of the chosen routine
   const req = useRef(0);
-  const loaded = useRef<string | null>(null); // "slug:week" on screen (a week picked from the answer is not asked again)
+  const loaded = useRef<string | null>(null); // "slug:week:user" on screen (a week picked from the answer is not asked again)
+  const uid = user?.id ?? 0; // signed in / out: the learner's own scores in the routine change, so ask again
   const loadWeek = useCallback(async () => {
-    if (!slug || (week && loaded.current === `${slug}:${week}`)) return;
+    if (!slug || (week && loaded.current === `${slug}:${week}:${uid}`)) return;
     const n = ++req.current;
     setLoading(true);
     setError(null);
@@ -68,7 +85,7 @@ export function RoutineView({ slug: fixedSlug }: { slug?: string }) {
       if (n !== req.current) return;
       // no week asked: the API sends this week and the next; keep this one
       const w = week ?? d.current_week;
-      loaded.current = `${slug}:${w}`;
+      loaded.current = `${slug}:${w}:${uid}`;
       if (!week) {
         d.calendar = d.calendar.filter((c) => c.week_no === w);
         setWeek(w);
@@ -79,7 +96,7 @@ export function RoutineView({ slug: fixedSlug }: { slug?: string }) {
     } finally {
       if (n === req.current) setLoading(false);
     }
-  }, [slug, week]);
+  }, [slug, week, uid]);
 
   useEffect(() => {
     loadWeek();

@@ -55,7 +55,17 @@ export function useListen(opts: Opts) {
     o.current = opts;
   });
 
-  useEffect(() => () => reader.current?.dispose(), []);
+  // Leaving the page (or the router hiding it): stop speaking, drop a queued "next question", and show it stopped on return.
+  useEffect(
+    () => () => {
+      gen.current++;
+      s.current.playing = false;
+      setPlaying(false);
+      reader.current?.dispose();
+      reader.current = null;
+    },
+    [],
+  );
 
   function getReader() {
     if (!reader.current) reader.current = new Reader();

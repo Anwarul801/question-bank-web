@@ -9,6 +9,7 @@ import { accuracy, answeredCount, dayKey, dueReviews, mistakes, streak } from "@
 import { GOAL_CHOICES, useDailyGoal } from "./goal";
 import { useProgress } from "./ProgressProvider";
 import { readLast, type LastStudy } from "./spot";
+import { useActiveTrack } from "@/components/track/TrackProvider";
 
 const DAYS = ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"];
 
@@ -57,10 +58,12 @@ export function StudyStats({ compact = false, className = "" }: { compact?: bool
   const [goal, setGoal] = useDailyGoal();
   const [picking, setPicking] = useState(false);
   const [last, setLast] = useState<LastStudy | null>(null);
+  const trackId = useActiveTrack().id;
 
+  // Only a place in the current track (another track picked: the old place would open the old track's list).
   useEffect(() => {
-    setLast(readLast());
-  }, []);
+    setLast(readLast(trackId));
+  }, [trackId]);
 
   const now = useNow();
   const today = now && progress.todayDate === dayKey(now) ? progress.today : 0;

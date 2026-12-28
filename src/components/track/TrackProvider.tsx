@@ -11,6 +11,8 @@ type TrackCtx = {
   groups: TrackGroup[];
   picked: Picked;
   pick: (id: number | null) => void;
+  /** false until the saved pick has been read from this browser (before that the IT Jobs fallback is shown) */
+  ready: boolean;
 };
 
 const Ctx = createContext<TrackCtx | null>(null);
@@ -22,6 +24,7 @@ const KEY = "abc.track";
  */
 export function TrackProvider({ tracks, children }: { tracks: TrackNode[]; children: React.ReactNode }) {
   const [picked, setPicked] = useState<Picked>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -33,6 +36,7 @@ export function TrackProvider({ tracks, children }: { tracks: TrackNode[]; child
     } catch {
       /* storage blocked: keep no selection */
     }
+    setReady(true);
   }, [tracks]);
 
   const pick = useCallback(
@@ -50,7 +54,7 @@ export function TrackProvider({ tracks, children }: { tracks: TrackNode[]; child
     [tracks],
   );
 
-  return <Ctx.Provider value={{ groups: groupTracks(tracks), picked, pick }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ groups: groupTracks(tracks), picked, pick, ready }}>{children}</Ctx.Provider>;
 }
 
 /**
@@ -58,11 +62,11 @@ export function TrackProvider({ tracks, children }: { tracks: TrackNode[]; child
  * `chosen` is false for the fallback, so a page can ask the visitor to pick.
  */
 export function useActiveTrack() {
-  const { groups, picked } = useTrack();
-  if (picked) return { id: picked.id, name: picked.path[picked.path.length - 1], rootName: picked.root.name, chosen: true };
+  const { groups, picked, ready } = useTrack();
+  if (picked) return { id: picked.id, name: picked.path[picked.path.length - 1], rootName: picked.root.name, chosen: true, ready };
   const roots = groups.flatMap((g) => g.cats);
   const it = findByName(roots, "IT Jobs") ?? roots[0];
-  return { id: it?.id ?? null, name: it ? label(it) : "সব", rootName: it?.name ?? null, chosen: false };
+  return { id: it?.id ?? null, name: it ? label(it) : "সব", rootName: it?.name ?? null, chosen: false, ready };
 }
 
 export function useTrack() {
