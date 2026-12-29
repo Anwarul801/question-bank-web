@@ -75,6 +75,8 @@ export function QuestionBankView() {
   const [query, setQuery] = useState(""); // submitted search
   const [show, setShow] = useState<Show>("all");
   const [mode, setMode] = useState<"read" | "practice">("read");
+  // Written only: real written answers (লিখিত) or answered in a word or a line (এক কথায়), listed apart.
+  const [form, setForm] = useState<"long" | "short">("long");
   const [list, setList] = useState<Question[]>([]);
   const [page, setPage] = useState(1);
   const [last, setLast] = useState(1);
@@ -88,6 +90,7 @@ export function QuestionBankView() {
   const [jump, setJump] = useState<number | null>(null);
   const [lastStudy, setLastStudy] = useState<LastStudy | null>(null);
   const type = TYPES[tab];
+  const listForm = type === "written" ? form : undefined;
 
   const progRef = useRef(progress);
   useLayoutEffect(() => {
@@ -101,7 +104,7 @@ export function QuestionBankView() {
   }, [subject]);
   const resumed = useRef(false);
 
-  const place: ListPlace = { track: track.id, subject, topic, type };
+  const place: ListPlace = { track: track.id, subject, topic, type, form: listForm };
   const resumable = show === "all" && !query && !diff && !subTopic;
   const subjName = subjects.find((s) => s.id === subject);
   const topicRow = topics.find((t) => t.id === topic);
@@ -196,6 +199,7 @@ export function QuestionBankView() {
             topic_id: topic,
             sub_topic_id: subTopic,
             type,
+            form: only ? null : listForm,
             search: query,
             ids: only ? only.slice(0, 300).join(",") : null,
             page: p,
@@ -208,7 +212,7 @@ export function QuestionBankView() {
           setScore({ done: 0, right: 0 });
           const want = autoJump.current;
           autoJump.current = null;
-          const spot = show === "all" && !query && !subTopic ? readSpot({ track: track.id, subject, topic, type }) : 0;
+          const spot = show === "all" && !query && !subTopic ? readSpot({ track: track.id, subject, topic, type, form: listForm }) : 0;
           if (want !== null && want > 0) setJump(want);
           else if (spot > 0) setHint(spot);
         }
@@ -221,7 +225,7 @@ export function QuestionBankView() {
         if (me === req.current) setLoading(false);
       }
     },
-    [track.id, subject, topic, subTopic, type, query, show],
+    [track.id, subject, topic, subTopic, type, listForm, query, show],
   );
 
   useEffect(() => {
@@ -249,7 +253,7 @@ export function QuestionBankView() {
   useEffect(() => {
     listen.close();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the list changes
-  }, [track.id, subject, topic, subTopic, type, query, show]);
+  }, [track.id, subject, topic, subTopic, type, listForm, query, show]);
 
   // Jump to a saved spot once enough pages are in.
   useEffect(() => {
@@ -300,6 +304,7 @@ export function QuestionBankView() {
       }
       autoJump.current = l.index;
       setTab(Math.max(0, TYPES.indexOf(l.type)));
+      setForm(l.form === "short" ? "short" : "long");
       setSubject(l.subject);
       setTopic(l.topic);
       setSubTopic(null);
@@ -523,6 +528,21 @@ export function QuestionBankView() {
               <Icon name="download" size={16} />
               অফলাইনে পড়তে ডাউনলোড
             </button>
+            {type === "written" && (
+              <div role="group" aria-label="উত্তরের ধরন" className="flex gap-1 rounded-xl bg-bg p-1">
+                {(["long", "short"] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    aria-pressed={form === f}
+                    onClick={() => setForm(f)}
+                    className={`h-[38px] rounded-lg px-3.5 text-sm font-semibold ${form === f ? "bg-surface text-navy shadow-card" : "text-muted"}`}
+                  >
+                    {f === "long" ? "লিখিত" : "এক কথায়"}
+                  </button>
+                ))}
+              </div>
+            )}
             {type === "mcq" && (
               <div role="group" aria-label="মোড" className="flex gap-1 rounded-xl bg-bg p-1">
                 {(["read", "practice"] as const).map((m) => (

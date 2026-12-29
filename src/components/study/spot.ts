@@ -6,10 +6,17 @@
 const SPOTS = "abc.study.spots";
 const LAST = "abc.study.last";
 
-export type ListPlace = { track: number | null; subject: number | null; topic: number | null; type: "mcq" | "written" | "viva" };
+export type ListPlace = {
+  track: number | null;
+  subject: number | null;
+  topic: number | null;
+  type: "mcq" | "written" | "viva";
+  /** Written: "short" = the এক কথায় list (kept apart from লিখিত). */
+  form?: "long" | "short";
+};
 export type LastStudy = ListPlace & { index: number; label: string; at: number };
 
-export const placeKey = (p: ListPlace) => `${p.track ?? ""}|${p.subject ?? ""}|${p.topic ?? ""}|${p.type}`;
+export const placeKey = (p: ListPlace) => `${p.track ?? ""}|${p.subject ?? ""}|${p.topic ?? ""}|${p.type}${p.form === "short" ? "|short" : ""}`;
 
 function readJson<T>(key: string, fallback: T): T {
   try {
