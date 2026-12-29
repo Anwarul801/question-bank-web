@@ -282,7 +282,8 @@ export type SyllabusNode = {
 export type SyllabusTopic = SyllabusNode & { sub_topics: SyllabusNode[] };
 export type SyllabusSubject = SyllabusNode & { topics: SyllabusTopic[] };
 export type OfficialPart = { title: string; marks: number; percent: number; key: string; subject_id: number | null; subject: string | null; items: string[] };
-export type OfficialSyllabus = { total: number; parts: OfficialPart[] };
+/** kind: which questions it is studied with (BCS লিখিত = written, ভাইভা = viva, else MCQ). */
+export type OfficialSyllabus = { total: number; parts: OfficialPart[]; kind?: "mcq" | "written" | "viva" };
 export type SyllabusPosts = {
   id: number;
   name: string;

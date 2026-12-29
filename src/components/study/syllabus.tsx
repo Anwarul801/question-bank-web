@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { createContext, useContext } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { bn } from "@/lib/bn";
 import type { SyllabusLevel, SyllabusSection } from "@/lib/types";
@@ -67,6 +68,12 @@ export function LevelPill({ level }: { level: SyllabusLevel }) {
   );
 }
 
+/**
+ * The official syllabus on screen (BCS প্রিলিমিনারি / লিখিত / ভাইভা …) decides what the study links open:
+ * "mcq" = MCQ and a test, "written" = written questions only, "viva" = viva questions; null = MCQ and written.
+ */
+export const SyllabusKind = createContext<"mcq" | "written" | "viva" | null>(null);
+
 /** Where to study a subject / topic / sub-topic: read MCQ, read written, take a test. */
 export function StudyLinks({
   ids,
@@ -77,6 +84,7 @@ export function StudyLinks({
   title: string;
   written?: boolean;
 }) {
+  const kind = useContext(SyllabusKind);
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(ids)) if (v) q.set(k, String(v));
   const read = (type: string) => `/questions?${q}&type=${type}`;
@@ -92,9 +100,17 @@ export function StudyLinks({
   );
   return (
     <div className="flex flex-wrap gap-2">
-      {chip(read("mcq"), "check", "MCQ পড়ুন")}
-      {written && chip(read("written"), "pen", "লিখিত")}
-      {chip(test, "clock", "টেস্ট দিন")}
+      {kind === "written" ? (
+        chip(read("written"), "pen", "লিখিত প্রশ্ন পড়ুন")
+      ) : kind === "viva" ? (
+        chip(read("viva"), "pen", "ভাইভা প্রশ্ন পড়ুন")
+      ) : (
+        <>
+          {chip(read("mcq"), "check", "MCQ পড়ুন")}
+          {written && kind === null && chip(read("written"), "pen", "লিখিত")}
+          {chip(test, "clock", "টেস্ট দিন")}
+        </>
+      )}
     </div>
   );
 }

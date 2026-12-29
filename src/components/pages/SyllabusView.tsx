@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { LevelPill, LEVELS, PART_COLORS, PercentRing, SectionBar, StudyLinks } from "@/components/study/syllabus";
+import { useContext, useEffect, useState } from "react";
+import { LevelPill, LEVELS, PART_COLORS, PercentRing, SectionBar, StudyLinks, SyllabusKind } from "@/components/study/syllabus";
 import { Icon } from "@/components/ui/Icon";
 import { btn, Chip, Empty, ErrorBox, PageBody, PageHead, Skeleton } from "@/components/ui/kit";
 import { bn } from "@/lib/bn";
@@ -49,7 +49,7 @@ export function SyllabusView({ id, post, title }: { id: string; post?: string | 
   const name = data?.name ?? title ?? "সিলেবাস";
 
   return (
-    <>
+    <SyllabusKind.Provider value={official?.kind ?? null}>
       <PageHead
         icon="chart"
         title={name}
@@ -124,7 +124,7 @@ export function SyllabusView({ id, post, title }: { id: string; post?: string | 
           )}
         </div>
       </PageBody>
-    </>
+    </SyllabusKind.Provider>
   );
 }
 
@@ -234,6 +234,8 @@ function Subject({
 }
 
 function Topic({ s, t, ranked, open, toggle }: { s: SyllabusSubject; t: SyllabusTopic; ranked: boolean; open: Set<string>; toggle: (k: string) => void }) {
+  const kind = useContext(SyllabusKind);
+  const readType = kind === "written" || kind === "viva" ? kind : "mcq";
   const key = `t${t.id}`;
   const isOpen = open.has(key);
   const color = ranked ? (LEVELS[t.level] ?? LEVELS.none)[1] : "var(--line)";
@@ -266,7 +268,7 @@ function Topic({ s, t, ranked, open, toggle }: { s: SyllabusSubject; t: Syllabus
                 return (
                   <div key={st.id} className="flex items-center gap-2.5 border-t border-line py-2 first:border-t-0">
                     <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: ranked ? c : "var(--muted)" }} />
-                    <Link href={`/questions?${q}&type=mcq`} className="flex min-w-0 flex-1 flex-col text-ink hover:text-navy">
+                    <Link href={`/questions?${q}&type=${readType}`} className="flex min-w-0 flex-1 flex-col text-ink hover:text-navy">
                       <span className="text-[14px]">{st.name}</span>
                       {ranked && (
                         <span className="text-[11.5px] text-muted">
@@ -274,14 +276,16 @@ function Topic({ s, t, ranked, open, toggle }: { s: SyllabusSubject; t: Syllabus
                         </span>
                       )}
                     </Link>
-                    <Link
-                      href={`/practice?${q}&count=20&start=1&title=${encodeURIComponent(`টেস্ট, ${st.name}`)}`}
-                      title="টেস্ট দিন"
-                      aria-label={`${st.name}: টেস্ট দিন`}
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-navy hover:bg-surface"
-                    >
-                      <Icon name="clock" size={17} />
-                    </Link>
+                    {readType === "mcq" && (
+                      <Link
+                        href={`/practice?${q}&count=20&start=1&title=${encodeURIComponent(`টেস্ট, ${st.name}`)}`}
+                        title="টেস্ট দিন"
+                        aria-label={`${st.name}: টেস্ট দিন`}
+                        className="flex h-9 w-9 items-center justify-center rounded-full text-navy hover:bg-surface"
+                      >
+                        <Icon name="clock" size={17} />
+                      </Link>
+                    )}
                     <Icon name="chevRight" size={16} className="text-muted" />
                   </div>
                 );
